@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Spiel-Rundgang</title>
+<style>
+  html,body{margin:0;width:1440px;height:900px;overflow:hidden;background:#111}
+  img{position:absolute;inset:0;width:1440px;height:900px;object-fit:cover;opacity:0;transform:scale(1);transition:opacity .6s ease}
+  img.on{opacity:1;transform:scale(1.045);transition:opacity .6s ease,transform 9s cubic-bezier(.25,.1,.25,1)}
+  img.out{opacity:0;transform:scale(1.045)}
+  @media (prefers-reduced-motion: reduce){img.on,img.out{transform:none}}
+</style>
+</head>
+<body>
+<img id="a" alt=""><img id="b" alt="">
+<script>
+  // Screenshots aus den Spielen. Die Spiele selbst laden Bibliotheken von fremden Servern (CDN),
+  // darum zeigt das Portfolio Standbilder mit langsamer Kamerafahrt statt der echten App.
+  const SETS = {
+    lochfrass: ['lf-1-menu', 'lf-2-klein', 'lf-3-gross', 'lf-4-boss', 'lf-5-mond'],
+    schrottschleuder: ['ss-1-garage', 'ss-2-aim', 'ss-3-flug', 'ss-4-fahrt', 'ss-5-ergebnis'],
+  };
+  const set = SETS[new URLSearchParams(location.search).get('set')] || SETS.lochfrass;
+  const imgs = [document.getElementById('a'), document.getElementById('b')];
+  let flip = 0, current = -1;
+  window.showPage = n => new Promise(resolve => {
+    if (n === current) return resolve();
+    current = n;
+    const next = imgs[flip ^= 1], prev = imgs[flip ^ 1];
+    next.classList.remove('on', 'out');
+    next.onload = () => { void next.offsetWidth; next.classList.add('on'); if (prev.classList.contains('on')) prev.classList.replace('on', 'out'); setTimeout(resolve, 600); };
+    next.src = '../../img/spiele/' + set[n] + '.jpg';
+  });
+  showPage(0);
+</script>
+</body>
+</html>

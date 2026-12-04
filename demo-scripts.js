@@ -355,6 +355,10 @@ window.DEMO_SCRIPTS = {
     ],
   },
 
+  // ------------------------------------------------------------------ Spiele (Standbilder mit langsamer Kamerafahrt)
+  loch: { chapters: [0, 1, 2, 3, 4].map(n => ({ dur: 6500, run: async p => { await p.call(`showPage(${n})`); } })) },
+  schleuder: { chapters: [0, 1, 2, 3, 4].map(n => ({ dur: 6000, run: async p => { await p.call(`showPage(${n})`); } })) },
+
   // ------------------------------------------------------------------ rolle. (echte App im Demo-Modus mit Beispieldaten)
   // Die App hat eine strenge Sicherheitsregel ohne eval – deshalb nur Klicks, kein p.call.
   // Die Sprünge Fahren/Fertig usw. liegen auf der unsichtbaren Demo-Leiste der App (data-go).
