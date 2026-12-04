@@ -442,10 +442,9 @@ window.CONTENT = {
       title: "Lochfrass!",
       status: "live",
       tint: "#cdeee4", accent: "#2ad3b0",
-      url: "https://wordenbeck.github.io/lochfrass/",
       preview: { device: "desktop", stills: ["img/spiele/lf-3-gross.jpg", "img/spiele/lf-2-klein.jpg", "img/spiele/lf-5-mond.jpg", "img/spiele/lf-1-menu.jpg"] },
       stack: ["JavaScript", "Three.js", "Rapier", "Web Audio", "PWA", "Claude Code"],
-      demo: { src: "demos/spiel/index.html?set=lochfrass", device: "desktop", width: 1440, height: 900, url: "wordenbeck.github.io/lochfrass" },
+      demo: { src: "demos/spiel/index.html?set=lochfrass", device: "desktop", width: 1440, height: 900 },
       de: {
         tagline: "Ein Loch, das die Stadt verschluckt. Ohne Werbung.",
         chapters: ["Welt wählen", "Klein anfangen", "Wachsen", "Endboss", "Fünf Welten"],
@@ -483,10 +482,9 @@ window.CONTENT = {
       title: "Schrottschleuder",
       status: "live",
       tint: "#f2dcc4", accent: "#ff7a1a",
-      url: "https://wordenbeck.github.io/schrottschleuder/",
       preview: { device: "desktop", stills: ["img/spiele/ss-1-garage.jpg", "img/spiele/ss-3-flug.jpg", "img/spiele/ss-4-fahrt.jpg", "img/spiele/ss-5-ergebnis.jpg"] },
       stack: ["JavaScript", "Three.js", "Web Audio", "PWA", "Claude Code"],
-      demo: { src: "demos/spiel/index.html?set=schrottschleuder", device: "desktop", width: 1440, height: 900, url: "wordenbeck.github.io/schrottschleuder" },
+      demo: { src: "demos/spiel/index.html?set=schrottschleuder", device: "desktop", width: 1440, height: 900 },
       de: {
         tagline: "Vom Rosthaufen zur Rakete. Ohne Werbung.",
         chapters: ["Garage", "Zielen", "Abflug", "Fahrt", "Ergebnis"],
