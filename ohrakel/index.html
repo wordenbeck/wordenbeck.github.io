@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Ohrakel</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--sub:#6a6a70;--line:#dcdce1;--fill:#e8e8ed;--acc:#d6322a;--seg:#fff;--plinth:#fdfdfd;--plinth2:#e6e6ea;--metal:#b9bac0}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--sub:#a1a1a8;--line:#38383c;--fill:#2c2c2f;--acc:#dd3a31;--seg:#5b5b61;--plinth:#2b2b2e;--plinth2:#1d1d20;--metal:#8c8d94}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Inter,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+main{max-width:520px;min-height:100%;margin:auto;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+#head,#app{display:flex;flex-direction:column;gap:16px}#app{flex:1;padding-top:20px}#head:empty{display:none}
+h1,h2,p{margin:0}h1{font-size:40px;line-height:1.1;font-weight:700;letter-spacing:-.022em}h2{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.018em;overflow-wrap:anywhere}
+.lead{color:var(--sub);margin-top:6px}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{border:0;border-radius:12px;min-height:50px;padding:0 16px;background:var(--fill);font-weight:600;cursor:pointer;touch-action:manipulation;transition:transform .16s,opacity .16s}
+button:active:not(:disabled){transform:scale(.97);opacity:.8}button:disabled{color:var(--sub);opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #0a7aff;outline-offset:2px}
+.go{width:100%;background:var(--acc);color:#fff}.go:disabled{background:var(--fill);color:var(--sub);opacity:1}
+.link{background:none;color:var(--acc);min-height:44px;padding:0}@media(prefers-color-scheme:dark){.link{color:#ff6b62}}
+.foot{position:sticky;bottom:0;margin:auto -20px 0;padding:12px 20px max(16px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 8px;font-weight:600}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:11px;padding:2px}.seg+.seg{margin-top:10px}
+.pick{position:relative;display:block}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:grid;place-items:center;text-align:center;min-height:42px;padding:4px 6px;border-radius:9px;font-size:15px;line-height:1.2;font-weight:500}
+.pick input:checked+span{background:var(--seg);font-weight:600;box-shadow:0 1px 3px #0002}.pick input:focus-visible+span{outline:3px solid #0a7aff}
+.tog{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tog .pick span{min-height:46px;background:var(--fill);color:var(--sub);border-radius:12px}.tog .pick input:checked+span{background:var(--ink);color:var(--bg);box-shadow:none}
+.list{background:var(--card);border-radius:14px;overflow:hidden}.list>*{min-height:50px;display:flex;align-items:center;padding-left:16px}.list>*+*{box-shadow:inset 0 1px var(--line)}
+.list input{flex:1;border:0;background:none;height:50px;padding:0;outline-offset:-3px}.list button{background:none;border-radius:0;width:50px;padding:0;color:var(--sub);font-weight:400;font-size:22px}.list .add{width:100%;justify-content:flex-start;font-size:17px;color:var(--acc);font-weight:500;padding-left:16px}
+.val{justify-content:space-between;padding-right:16px}.val span{color:var(--sub);font-variant-numeric:tabular-nums}
+.hint{color:var(--sub);font-size:14px;margin-top:8px}.note{background:var(--card);border-radius:14px;padding:14px 16px;font-size:15px}.note strong{display:block}
+.who{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.who span{color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.score{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}.score span{flex:none}.score .on{color:var(--ink);font-weight:600}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}.bar button{flex:none;min-height:44px;background:none;padding:0;color:var(--sub);font-weight:500;font-size:15px}
+/* Plattenregal und Spieler */
+#stage{position:relative;margin-top:16px}
+.shelf{display:flex;align-items:flex-end;gap:1px;height:92px;padding:0 4px;border-bottom:7px solid var(--metal);border-radius:0 0 3px 3px}
+.shelf i{flex:var(--w) 0 0;height:var(--h);background:linear-gradient(90deg,#fff3,#0000 35%,#0003),var(--c);border-radius:1px}
+.deck{position:relative;aspect-ratio:350/206;margin-top:18px;border-radius:20px;background:linear-gradient(var(--plinth),var(--plinth2));box-shadow:inset 0 0 0 1px var(--line),0 10px 24px #00000014}
+.platter{position:absolute;left:4.6%;top:50%;height:88%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,#4a4a4e 0 2%,#28282b 2.6% 94%,var(--metal) 95%)}
+.rec{position:absolute;inset:3.5%;border-radius:50%;background:repeating-radial-gradient(circle,#111113 0 1.5px,#1e1e21 2px 3px);opacity:0}
+.rec::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 25deg,#fff0 0 6%,#ffffff2e 11%,#fff0 17% 55%,#ffffff24 61%,#fff0 67%)}
+.rec b{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,#111 0 6%,#0000 7%),linear-gradient(#fff5,#fff5) 50% 24%/36% 5% no-repeat,linear-gradient(#fff5,#fff5) 50% 76%/24% 5% no-repeat,var(--l,#d6322a)}
+.spin .rec b{animation:s 1.8s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
+.arm{position:absolute;left:63.5%;top:10%;width:9%;aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#e9e9ec,#97989f);box-shadow:0 2px 5px #0004}
+.arm::before{content:"";position:absolute;left:50%;top:50%;width:4px;margin-left:-2px;height:405%;border-radius:3px;background:linear-gradient(90deg,#d8d9dd,#8d8e95);transform-origin:50% 0;transform:rotate(var(--a,2deg));transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.arm::before{clip-path:none;border-bottom:16px solid #3a3a3e;width:6px;margin-left:-3px}
+.arm::after{content:"";position:absolute;inset:26%;border-radius:50%;background:#55565c}
+#play{position:absolute;right:6%;bottom:9%;width:64px;height:64px;min-height:0;border-radius:50%;padding:0;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+#play:disabled{opacity:1;background:var(--metal)}#play svg{width:26px;fill:currentColor}#play .ring{position:absolute;inset:-6px;width:76px;fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:round;transform:rotate(-90deg)}
+.fly{position:absolute;left:0;top:0;border-radius:4px;background:radial-gradient(circle,#0000 0 22%,#ffffff47 22.6% 30%,#0000 30.6%),var(--c);box-shadow:0 8px 20px #0004;pointer-events:none;opacity:0;transform-origin:0 0;z-index:2}
+.nodeck .deck,.noshelf .shelf{display:none}.noshelf .deck{margin-top:0}
+/* Zeitleiste */
+.line{display:flex;gap:8px;overflow-x:auto;margin-inline:-20px;padding:2px 20px 6px;scrollbar-width:none}.line::-webkit-scrollbar{display:none}
+.card{flex:none;width:116px;height:116px;border-radius:14px;padding:12px;background:var(--card);display:flex;flex-direction:column;font-size:13px;line-height:1.25}
+.card b{font-size:26px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:auto}.card strong,.card span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.card strong{font-weight:600}.card span{color:var(--sub);-webkit-line-clamp:1}.new{box-shadow:inset 0 0 0 3px var(--acc)}
+.gap{flex:none;width:44px;height:116px;min-height:0;padding:0;border-radius:14px;font-size:24px;font-weight:400;color:var(--sub)}.gap[aria-pressed=true]{width:116px;background:var(--acc);color:#fff;font-size:40px;font-weight:700}
+.acts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.acts button{min-height:56px;padding:4px;font-size:15px;line-height:1.2}.acts small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+.res{text-align:center;display:grid;gap:2px}.res .ver{color:var(--sub)}#stage .arm{z-index:1}.res b{font-size:76px;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin-block:4px 8px}.res strong{font-size:22px;line-height:1.2}.res a{color:var(--sub);font-size:14px;padding:5px 10px;justify-self:center}
+select,.field{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--card);padding:0 16px}ol{margin:0;padding-left:22px;display:grid;gap:8px;font-size:15px}code{display:block;background:var(--card);padding:10px 12px;border-radius:10px;overflow-wrap:anywhere;user-select:all;margin-top:6px}a{color:inherit}.stack{display:grid;gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.groups{display:grid;gap:26px}
+@media(max-width:350px){.res b{font-size:72px}h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main id="root"><header id="head"></header><section id="stage" aria-label="Plattenspieler"><div class="shelf" id="shelf" aria-hidden="true"></div><div class="deck"><div class="platter"><div class="rec" id="rec"><b></b></div></div><div class="arm" id="arm"></div><button id="play" data-a="play"></button></div><div class="fly" id="fly"></div></section><div id="app"></div></main>
+<script type="text/plain" id="songs">1970|Black Sabbath|Paranoid
+1970|Elton John|Your Song
+1970|Mungo Jerry|In the Summertime
+1970|Simon & Garfunkel|Bridge over Troubled Water
+1970|The Beatles|Let It Be
+1970|The Jackson 5|ABC
+1971|Bill Withers|Ain't No Sunshine
+1971|David Bowie|Life on Mars?
+1971|John Denver|Take Me Home, Country Roads
+1971|John Lennon|Imagine
+1971|Led Zeppelin|Stairway to Heaven
+1971|Middle of the Road|Chirpy Chirpy Cheep Cheep
+1971|T. Rex|Get It On
+1971|The Doors|Riders on the Storm
+1971|The Rolling Stones|Brown Sugar
+1972|America|A Horse with No Name
+1972|David Bowie|Starman
+1972|Deep Purple|Smoke on the Water
+1972|Elton John|Crocodile Rock
+1972|Elton John|Rocket Man
+1972|Juliane Werding|Am Tag, als Conny Kramer starb
+1972|Lou Reed|Walk on the Wild Side
+1972|Stevie Wonder|Superstition
+1973|Billy Joel|Piano Man
+1973|Bob Dylan|Knockin' on Heaven's Door
+1973|Dolly Parton|Jolene
+1973|Pink Floyd|Money
+1973|The Rolling Stones|Angie
+1973|Udo Lindenberg|Cello
+1974|ABBA|Waterloo
+1974|Carl Douglas|Kung Fu Fighting
+1974|Lynyrd Skynyrd|Sweet Home Alabama
+1974|Nina Hagen|Du hast den Farbfilm vergessen
+1974|Queen|Killer Queen
+1974|Terry Jacks|Seasons in the Sun
+1974|Udo Jürgens|Griechischer Wein
+1975|ABBA|Mamma Mia
+1975|ABBA|SOS
+1975|Bob Marley & The Wailers|No Woman, No Cry
+1975|Hot Chocolate|You Sexy Thing
+1975|Marianne Rosenberg|Er gehört zu mir
+1975|Pink Floyd|Wish You Were Here
+1975|Queen|Bohemian Rhapsody
+1975|Rod Stewart|Sailing
+1976|ABBA|Dancing Queen
+1976|ABBA|Fernando
+1976|ABBA|Money, Money, Money
+1976|Boney M.|Daddy Cool
+1976|Boney M.|Sunny
+1976|Costa Cordalis|Anita
+1976|Fleetwood Mac|Go Your Own Way
+1976|Jürgen Drews|Ein Bett im Kornfeld
+1976|Smokie|Living Next Door to Alice
+1976|Udo Jürgens|Aber bitte mit Sahne
+1977|ABBA|Take a Chance on Me
+1977|ABBA|Thank You for the Music
+1977|Baccara|Yes Sir, I Can Boogie
+1977|Bee Gees|How Deep Is Your Love
+1977|Bee Gees|Night Fever
+1977|Bee Gees|Stayin' Alive
+1977|Bonnie Tyler|It's a Heartache
+1977|David Bowie|"Heroes"
+1977|Donna Summer|I Feel Love
+1977|Eagles|Hotel California
+1977|Eric Clapton|Cocaine
+1977|Eric Clapton|Wonderful Tonight
+1977|Fleetwood Mac|Dreams
+1977|Howard Carpendale|Ti amo
+1977|Queen|We Are the Champions
+1977|Queen|We Will Rock You
+1977|Status Quo|Rockin' All Over the World
+1977|Udo Jürgens|Mit 66 Jahren
+1978|Bob Marley & The Wailers|Is This Love
+1978|Boney M.|Rasputin
+1978|Boney M.|Rivers of Babylon
+1978|Chic|Le Freak
+1978|Dire Straits|Sultans of Swing
+1978|Earth, Wind & Fire|September
+1978|Gerry Rafferty|Baker Street
+1978|Gloria Gaynor|I Will Survive
+1978|John Travolta|Summer Nights
+1978|John Travolta|You're the One That I Want
+1978|Kate Bush|Wuthering Heights
+1978|Patrick Hernandez|Born to Be Alive
+1978|Queen|Don't Stop Me Now
+1978|Rod Stewart|Da Ya Think I'm Sexy?
+1978|The Police|Roxanne
+1978|Toto|Hold the Line
+1978|Village People|Y.M.C.A.
+1978|Westernhagen|Mit Pfefferminz bin ich dein Prinz
+1979|ABBA|Chiquitita
+1979|ABBA|Does Your Mother Know
+1979|ABBA|Gimme! Gimme! Gimme! (A Man After Midnight)
+1979|ABBA|Voulez-Vous
+1979|AC/DC|Highway to Hell
+1979|Bee Gees|Tragedy
+1979|Blondie|Heart of Glass
+1979|Donna Summer|Hot Stuff
+1979|Dschinghis Khan|Dschinghis Khan
+1979|Earth, Wind & Fire|Boogie Wonderland
+1979|Kiss|I Was Made for Lovin' You
+1979|Michael Jackson|Don't Stop 'Til You Get Enough
+1979|Pink Floyd|Another Brick in the Wall, Pt. 2
+1979|Queen|Crazy Little Thing Called Love
+1979|Sister Sledge|We Are Family
+1979|Supertramp|The Logical Song
+1979|The Buggles|Video Killed the Radio Star
+1979|The Clash|London Calling
+1979|The Cure|Boys Don't Cry
+1979|The Knack|My Sharona
+1979|The Police|Message in a Bottle
+1979|Village People|In the Navy
+1980|ABBA|Super Trouper
+1980|ABBA|The Winner Takes It All
+1980|AC/DC|Back in Black
+1980|AC/DC|Hells Bells
+1980|AC/DC|You Shook Me All Night Long
+1980|Blondie|Call Me
+1980|Bob Marley & The Wailers|Could You Be Loved
+1980|Extrabreit|Hurra, hurra, die Schule brennt
+1980|Lipps Inc.|Funkytown
+1980|Orchestral Manoeuvres in the Dark|Enola Gay
+1980|Peter Maffay|Über sieben Brücken musst du geh'n
+1980|Queen|Another One Bites the Dust
+1981|BAP|Verdamp lang her
+1981|Depeche Mode|Just Can't Get Enough
+1981|Falco|Der Kommissar
+1981|Journey|Don't Stop Believin'
+1981|Kim Carnes|Bette Davis Eyes
+1981|Kim Wilde|Cambodia
+1981|Kim Wilde|Kids in America
+1981|Phil Collins|In the Air Tonight
+1981|Queen|Under Pressure
+1981|Soft Cell|Tainted Love
+1981|Spider Murphy Gang|Skandal im Sperrbezirk
+1981|The Human League|Don't You Want Me
+1981|The Rolling Stones|Start Me Up
+1982|Culture Club|Do You Really Want to Hurt Me
+1982|Dexys Midnight Runners|Come On Eileen
+1982|Duran Duran|Hungry Like the Wolf
+1982|Joan Jett & the Blackhearts|I Love Rock 'n' Roll
+1982|Markus|Ich will Spaß
+1982|Michael Jackson|Thriller
+1982|Nena|Nur geträumt
+1982|Nicole|Ein bisschen Frieden
+1982|Survivor|Eye of the Tiger
+1982|The Weather Girls|It's Raining Men
+1982|Toto|Africa
+1982|Trio|Da Da Da
+1982|Udo Jürgens|Ich war noch niemals in New York
+1983|Billy Joel|Uptown Girl
+1983|Bonnie Tyler|Total Eclipse of the Heart
+1983|Culture Club|Karma Chameleon
+1983|Cyndi Lauper|Girls Just Want to Have Fun
+1983|Cyndi Lauper|Time After Time
+1983|David Bowie|Let's Dance
+1983|Eurythmics|Sweet Dreams (Are Made of This)
+1983|Frankie Goes to Hollywood|Relax
+1983|Irene Cara|Flashdance... What a Feeling
+1983|Michael Jackson|Beat It
+1983|Michael Jackson|Billie Jean
+1983|Nena|99 Luftballons
+1983|Nena|Leuchtturm
+1983|New Order|Blue Monday
+1983|Peter Schilling|Major Tom (Völlig losgelöst)
+1983|The Police|Every Breath You Take
+1983|Udo Lindenberg|Sonderzug nach Pankow
+1983|Van Halen|Jump
+1983|ZZ Top|Gimme All Your Lovin'
+1984|Alphaville|Big in Japan
+1984|Alphaville|Forever Young
+1984|Band Aid|Do They Know It's Christmas?
+1984|Bronski Beat|Smalltown Boy
+1984|Bruce Springsteen|Born in the U.S.A.
+1984|Bruce Springsteen|Dancing in the Dark
+1984|Duran Duran|The Wild Boys
+1984|Foreigner|I Want to Know What Love Is
+1984|George Michael|Careless Whisper
+1984|Herbert Grönemeyer|Alkohol
+1984|Herbert Grönemeyer|Männer
+1984|Kenny Loggins|Footloose
+1984|Laura Branigan|Self Control
+1984|Limahl|The NeverEnding Story
+1984|Madonna|Like a Virgin
+1984|Madonna|Material Girl
+1984|Modern Talking|You're My Heart, You're My Soul
+1984|Nena|Irgendwie, irgendwo, irgendwann
+1984|Prince|Purple Rain
+1984|Queen|I Want to Break Free
+1984|Queen|Radio Ga Ga
+1984|Ray Parker Jr.|Ghostbusters
+1984|S.T.S.|Fürstenfeld
+1984|Scorpions|Rock You Like a Hurricane
+1984|Tina Turner|What's Love Got to Do with It
+1984|U2|Pride (In the Name of Love)
+1984|Wham!|Last Christmas
+1984|Wham!|Wake Me Up Before You Go-Go
+1985|Bryan Adams|Summer of '69
+1985|Dire Straits|Brothers in Arms
+1985|Dire Straits|Money for Nothing
+1985|Dire Straits|Walk of Life
+1985|Eurythmics|There Must Be an Angel (Playing with My Heart)
+1985|Falco|Jeanny
+1985|Falco|Rock Me Amadeus
+1985|Falco|Vienna Calling
+1985|Huey Lewis & The News|The Power of Love
+1985|Kate Bush|Running Up That Hill (A Deal with God)
+1985|Madonna|Into the Groove
+1985|Modern Talking|Cheri, Cheri Lady
+1985|Münchener Freiheit|Ohne dich (schlaf' ich heut' Nacht nicht ein)
+1985|Opus|Live Is Life
+1985|Pet Shop Boys|West End Girls
+1985|Sandra|Maria Magdalena
+1985|Simple Minds|Don't You (Forget About Me)
+1985|Tears for Fears|Everybody Wants to Rule the World
+1985|Tears for Fears|Shout
+1985|Whitney Houston|How Will I Know
+1985|a-ha|Take on Me
+1986|Bangles|Walk Like an Egyptian
+1986|Berlin|Take My Breath Away
+1986|Bon Jovi|Livin' on a Prayer
+1986|Bon Jovi|Wanted Dead or Alive
+1986|Bon Jovi|You Give Love a Bad Name
+1986|Chris Rea|Driving Home for Christmas
+1986|Chris de Burgh|The Lady in Red
+1986|Cutting Crew|(I Just) Died in Your Arms
+1986|Desireless|Voyage voyage
+1986|Europe|The Final Countdown
+1986|Madonna|La Isla Bonita
+1986|Madonna|Papa Don't Preach
+1986|Modern Talking|Brother Louie
+1986|Paul Simon|You Can Call Me Al
+1986|Prince|Kiss
+1986|Queen|A Kind of Magic
+1986|Rio Reiser|Junimond
+1986|Rio Reiser|König von Deutschland
+1986|Run-DMC|Walk This Way
+1986|Status Quo|In the Army Now
+1986|Udo Lindenberg|Hinterm Horizont
+1987|Belinda Carlisle|Heaven Is a Place on Earth
+1987|Bill Medley|(I've Had) The Time of My Life
+1987|Fleetwood Mac|Everywhere
+1987|Gipsy Kings|Bamboléo
+1987|Guns N' Roses|Sweet Child O' Mine
+1987|Los Lobos|La Bamba
+1987|Michael Jackson|Bad
+1987|Michael Jackson|Man in the Mirror
+1987|Michael Jackson|Smooth Criminal
+1987|Michael Jackson|The Way You Make Me Feel
+1987|Midnight Oil|Beds Are Burning
+1987|Pet Shop Boys|Always on My Mind
+1987|Pet Shop Boys|It's a Sin
+1987|Rick Astley|Never Gonna Give You Up
+1987|U2|I Still Haven't Found What I'm Looking For
+1987|U2|Where the Streets Have No Name
+1987|U2|With or Without You
+1987|Vanessa Paradis|Joe le taxi
+1987|Westernhagen|Freiheit
+1987|Whitney Houston|I Wanna Dance with Somebody (Who Loves Me)
+1988|Bobby McFerrin|Don't Worry Be Happy
+1988|David Hasselhoff|Looking for Freedom
+1988|Die Toten Hosen|Hier kommt Alex
+1988|Die Ärzte|Westerland
+1988|Guns N' Roses|Paradise City
+1988|Rainhard Fendrich|Macho Macho
+1988|The Proclaimers|I'm Gonna Be (500 Miles)
+1988|Tracy Chapman|Fast Car
+1989|Alice Cooper|Poison
+1989|Billy Joel|We Didn't Start the Fire
+1989|Depeche Mode|Personal Jesus
+1989|Kaoma|Lambada
+1989|Madonna|Like a Prayer
+1989|Phil Collins|Another Day in Paradise
+1989|Roxette|Listen to Your Heart
+1989|Roxette|The Look
+1989|Technotronic|Pump Up the Jam
+1989|Tina Turner|The Best
+1990|AC/DC|Thunderstruck
+1990|Depeche Mode|Enjoy the Silence
+1990|Enigma|Sadeness
+1990|MC Hammer|U Can't Touch This
+1990|Madonna|Vogue
+1990|Matthias Reim|Verdammt, ich lieb' dich
+1990|Scorpions|Wind of Change
+1990|Sinéad O'Connor|Nothing Compares 2 U
+1990|Snap!|The Power
+1990|Vanilla Ice|Ice Ice Baby
+1991|Bryan Adams|(Everything I Do) I Do It for You
+1991|Extreme|More Than Words
+1991|Metallica|Enter Sandman
+1991|Metallica|The Unforgiven
+1991|Michael Jackson|Black or White
+1991|Michael Jackson|Heal the World
+1991|Nirvana|Come as You Are
+1991|Nirvana|Smells Like Teen Spirit
+1991|Pur|Lena
+1991|Queen|The Show Must Go On
+1991|R.E.M.|Losing My Religion
+1991|Roxette|Joyride
+1991|Salt-N-Pepa|Let's Talk About Sex
+1992|Ace of Base|All That She Wants
+1992|Die Fantastischen Vier|Die da!?!
+1992|Dr. Alban|It's My Life
+1992|Dr. Alban|Sing Hallelujah!
+1992|Eric Clapton|Tears in Heaven
+1992|Guns N' Roses|November Rain
+1992|House of Pain|Jump Around
+1992|Metallica|Nothing Else Matters
+1992|Radiohead|Creep
+1992|Rage Against the Machine|Killing in the Name
+1992|Red Hot Chili Peppers|Under the Bridge
+1992|Snap!|Rhythm Is a Dancer
+1992|The Cure|Friday I'm in Love
+1992|Whitney Houston|I Will Always Love You
+1992|Wolfgang Petry|Verlieben, verloren, vergessen, verzeihen
+1993|2 Unlimited|No Limit
+1993|4 Non Blondes|What's Up?
+1993|Ace of Base|The Sign
+1993|Bryan Adams|Please Forgive Me
+1993|Corona|The Rhythm of the Night
+1993|Culture Beat|Mr. Vain
+1993|Die Prinzen|Alles nur geklaut
+1993|Die Toten Hosen|Alles aus Liebe
+1993|Die Ärzte|Schrei nach Liebe
+1993|Haddaway|What Is Love
+1993|Lenny Kravitz|Are You Gonna Go My Way
+1993|Meat Loaf|I'd Do Anything for Love (But I Won't Do That)
+1993|Sting|Fields of Gold
+1994|Bon Jovi|Always
+1994|East 17|Stay Another Day
+1994|Elton John|Can You Feel the Love Tonight
+1994|Green Day|Basket Case
+1994|Lucilectric|Mädchen
+1994|Mariah Carey|All I Want for Christmas Is You
+1994|Rednex|Cotton Eye Joe
+1994|Scooter|Hyper Hyper
+1994|The Cranberries|Zombie
+1994|Wet Wet Wet|Love Is All Around
+1995|2Pac|California Love
+1995|Alanis Morissette|Ironic
+1995|Coolio|Gangsta's Paradise
+1995|Die Fantastischen Vier|Sie ist weg
+1995|Faithless|Insomnia
+1995|Fools Garden|Lemon Tree
+1995|Michael Jackson|Earth Song
+1995|Michael Jackson|They Don't Care About Us
+1995|Michael Jackson|You Are Not Alone
+1995|Oasis|Don't Look Back in Anger
+1995|Oasis|Wonderwall
+1995|Pur|Abenteuerland
+1995|Scatman John|Scatman (Ski-Ba-Bop-Ba-Dop-Bop)
+1995|Shaggy|Boombastic
+1995|Take That|Back for Good
+1995|The Rembrandts|I'll Be There for You
+1996|Die Toten Hosen|Zehn kleine Jägermeister
+1996|Fugees|Killing Me Softly With His Song
+1996|Mr. President|Coco Jamboo
+1996|No Doubt|Don't Speak
+1996|Spice Girls|2 Become 1
+1996|Spice Girls|Wannabe
+1996|Tic Tac Toe|Verpiss' dich
+1997|Aqua|Barbie Girl
+1997|Backstreet Boys|As Long as You Love Me
+1997|Backstreet Boys|Everybody (Backstreet's Back)
+1997|Blur|Song 2
+1997|Chumbawamba|Tubthumping
+1997|Céline Dion|My Heart Will Go On
+1997|Daft Punk|Around the World
+1997|Foo Fighters|Everlong
+1997|Freundeskreis|A-N-N-A
+1997|Hanson|MMMBop
+1997|Natalie Imbruglia|Torn
+1997|Puff Daddy|I'll Be Missing You
+1997|Rammstein|Du hast
+1997|Rammstein|Engel
+1997|Robbie Williams|Angels
+1997|Robbie Williams|Let Me Entertain You
+1997|Shania Twain|Man! I Feel Like a Woman!
+1997|Shania Twain|That Don't Impress Me Much
+1997|The Verve|Bitter Sweet Symphony
+1997|Will Smith|Men in Black
+1998|Aerosmith|I Don't Want to Miss a Thing
+1998|Britney Spears|...Baby One More Time
+1998|Cher|Believe
+1998|Die Ärzte|Männer sind Schweine
+1998|Eiffel 65|Blue (Da Ba Dee)
+1998|Falco|Out of the Dark
+1998|Goo Goo Dolls|Iris
+1998|Loona|Bailando
+1998|Madonna|Frozen
+1998|Oli. P|Flugzeuge im Bauch
+1998|Scooter|How Much Is the Fish?
+1998|The Offspring|Pretty Fly (For a White Guy)
+1998|Vengaboys|Boom, Boom, Boom, Boom!!
+1998|Vengaboys|We Like to Party! (The Vengabus)
+1999|Backstreet Boys|I Want It That Way
+1999|Blink-182|All the Small Things
+1999|Bloodhound Gang|The Bad Touch
+1999|Christina Aguilera|Genie in a Bottle
+1999|Die Fantastischen Vier|MfG
+1999|Echt|Du trägst keine Liebe in dir
+1999|Gigi D'Agostino|L'amour toujours
+1999|Lou Bega|Mambo No. 5 (A Little Bit of...)
+1999|Red Hot Chili Peppers|Scar Tissue
+1999|Ricky Martin|Livin' la Vida Loca
+1999|Santana|Smooth
+1999|TLC|No Scrubs
+2000|Anastacia|I'm Outta Love
+2000|Bon Jovi|It's My Life
+2000|Britney Spears|Oops!... I Did It Again
+2000|Coldplay|Yellow
+2000|Daft Punk|One More Time
+2000|Eminem|Stan
+2000|Eminem|The Real Slim Shady
+2000|Enya|Only Time
+2000|Reamonn|Supergirl
+2000|Robbie Williams|Rock DJ
+2000|U2|Beautiful Day
+2001|Afroman|Because I Got High
+2001|Kylie Minogue|Can't Get You Out of My Head
+2001|Linkin Park|In the End
+2001|Nickelback|How You Remind Me
+2001|No Angels|Daylight in Your Eyes
+2001|P!nk|Get the Party Started
+2001|Rammstein|Sonne
+2001|Sarah Connor|From Sarah with Love
+2001|Seeed|Dickes B
+2001|Shakira|Whenever, Wherever
+2002|Avril Lavigne|Complicated
+2002|Christina Aguilera|Beautiful
+2002|Coldplay|Clocks
+2002|Eminem|Lose Yourself
+2002|Eminem|Without Me
+2002|Herbert Grönemeyer|Mensch
+2002|Las Ketchup|The Ketchup Song (Aserejé)
+2002|Robbie Williams|Feel
+2002|Sportfreunde Stiller|Ein Kompliment
+2002|Vanessa Carlton|A Thousand Miles
+2002|t.A.T.u.|All the Things She Said
+2003|50 Cent|In Da Club
+2003|Beyoncé|Crazy in Love
+2003|Black Eyed Peas|Shut Up
+2003|Black Eyed Peas|Where Is the Love?
+2003|Britney Spears|Toxic
+2003|Evanescence|Bring Me to Life
+2003|Evanescence|My Immortal
+2003|Linkin Park|Numb
+2003|O-Zone|Dragostea din tei
+2003|OutKast|Hey Ya!
+2003|The Killers|Mr. Brightside
+2003|The White Stripes|Seven Nation Army
+2003|Wir sind Helden|Denkmal
+2003|Yvonne Catterfeld|Für dich
+2004|Eric Prydz|Call on Me
+2004|Green Day|American Idiot
+2004|Green Day|Boulevard of Broken Dreams
+2004|Green Day|Wake Me Up When September Ends
+2004|Juli|Geile Zeit
+2004|Juli|Perfekte Welle
+2004|Keane|Somewhere Only We Know
+2004|Maroon 5|This Love
+2004|Natasha Bedingfield|Unwritten
+2004|Oomph!|Augen auf!
+2004|Rosenstolz|Liebe ist alles
+2004|Sido|Mein Block
+2004|Silbermond|Symphonie
+2004|Snoop Dogg|Drop It Like It's Hot
+2004|Söhne Mannheims|Und wenn ein Lied
+2004|Usher|Yeah!
+2005|Coldplay|Fix You
+2005|Daniel Powter|Bad Day
+2005|Fettes Brot|Emanuela
+2005|Gorillaz|Feel Good Inc.
+2005|James Blunt|You're Beautiful
+2005|Kanye West|Gold Digger
+2005|Madonna|Hung Up
+2005|Nickelback|Rockstar
+2005|Seeed|Aufstehn!
+2005|Seeed|Ding
+2005|The Fray|How to Save a Life
+2005|The Pussycat Dolls|Don't Cha
+2005|Tokio Hotel|Durch den Monsun
+2005|Wir sind Helden|Nur ein Wort
+2005|Xavier Naidoo|Dieser Weg
+2006|Amy Winehouse|Back to Black
+2006|Amy Winehouse|Rehab
+2006|Deichkind|Remmidemmi (Yippie Yippie Yeah)
+2006|Gnarls Barkley|Crazy
+2006|Justin Timberlake|SexyBack
+2006|Shakira|Hips Don't Lie
+2006|Silbermond|Das Beste
+2006|Snow Patrol|Chasing Cars
+2006|Sportfreunde Stiller|'54, '74, '90, 2006
+2006|Sunrise Avenue|Fairytale Gone Bad
+2006|Take That|Patience
+2007|Alicia Keys|No One
+2007|Amy Macdonald|This Is the Life
+2007|Culcha Candela|Hamma!
+2007|DJ Ötzi|Ein Stern (... der deinen Namen trägt)
+2007|Die Ärzte|Junge
+2007|Flo Rida|Low
+2007|Ich + Ich|Vom selben Stern
+2007|Kanye West|Stronger
+2007|Leona Lewis|Bleeding Love
+2007|Monrose|Hot Summer
+2007|Plain White T's|Hey There Delilah
+2007|Rihanna|Don't Stop the Music
+2007|Rihanna|Umbrella
+2007|Timbaland|Apologize
+2008|Beyoncé|Halo
+2008|Beyoncé|If I Were a Boy
+2008|Beyoncé|Single Ladies (Put a Ring on It)
+2008|Coldplay|Viva la Vida
+2008|Duffy|Mercy
+2008|Jason Mraz|I'm Yours
+2008|Katy Perry|Hot n Cold
+2008|Katy Perry|I Kissed a Girl
+2008|Kid Cudi|Day 'n' Nite
+2008|Kid Rock|All Summer Long
+2008|Kings of Leon|Sex on Fire
+2008|Lady Gaga|Just Dance
+2008|Lady Gaga|Poker Face
+2008|P!nk|So What
+2008|Peter Fox|Alles neu
+2008|Peter Fox|Haus am See
+2008|Peter Fox|Schwarz zu blau
+2008|Rihanna|Disturbia
+2008|Taylor Swift|Love Story
+2009|Black Eyed Peas|I Gotta Feeling
+2009|David Guetta|Sexy Bitch
+2009|Edward Maya|Stereo Love
+2009|Gossip|Heavy Cross
+2009|Jay-Z|Empire State of Mind
+2009|K'naan|Wavin' Flag
+2009|Ke$ha|TiK ToK
+2009|Lady Gaga|Bad Romance
+2009|Lady Gaga|Paparazzi
+2009|Mando Diao|Dance with Somebody
+2009|Michael Bublé|Haven't Met You Yet
+2009|Miley Cyrus|Party in the U.S.A.
+2009|Owl City|Fireflies
+2009|Silbermond|Irgendwas bleibt
+2009|Train|Hey, Soul Sister
+2010|Adele|Rolling in the Deep
+2010|Bruno Mars|Grenade
+2010|Bruno Mars|Just the Way You Are
+2010|Cee Lo Green|Forget You
+2010|Eminem|Love the Way You Lie
+2010|Justin Bieber|Baby
+2010|Katy Perry|Firework
+2010|Lena|Satellite
+2010|Revolverheld|Halt dich an mir fest
+2010|Shakira|Waka Waka (This Time for Africa)
+2010|Stromae|Alors on danse
+2010|Unheilig|Geboren um zu leben
+2010|Yolanda Be Cool|We No Speak Americano
+2011|Adele|Someone Like You
+2011|Avicii|Levels
+2011|Calvin Harris|Feel So Close
+2011|Coldplay|Paradise
+2011|David Guetta|Titanium
+2011|Ed Sheeran|The A Team
+2011|Foster the People|Pumped Up Kicks
+2011|Gotye|Somebody That I Used to Know
+2011|LMFAO|Party Rock Anthem
+2011|Lana Del Rey|Video Games
+2011|Lykke Li|I Follow Rivers
+2011|Maroon 5|Moves Like Jagger
+2011|Michel Teló|Ai Se Eu Te Pego
+2011|Of Monsters and Men|Little Talks
+2011|One Direction|What Makes You Beautiful
+2011|Rihanna|We Found Love
+2011|Tim Bendzko|Nur noch kurz die Welt retten
+2011|fun.|We Are Young
+2012|Adele|Skyfall
+2012|Asaf Avidan|One Day / Reckoning Song (Wankelmut Remix)
+2012|Bruno Mars|Locked Out of Heaven
+2012|Carly Rae Jepsen|Call Me Maybe
+2012|Cro|Easy
+2012|Cro|Einmal um die Welt
+2012|Die Toten Hosen|Tage wie diese
+2012|Imagine Dragons|Radioactive
+2012|Loreen|Euphoria
+2012|Macklemore & Ryan Lewis|Thrift Shop
+2012|Nicki Minaj|Starships
+2012|PSY|Gangnam Style
+2012|Passenger|Let Her Go
+2012|Rihanna|Diamonds
+2012|The Lumineers|Ho Hey
+2012|Tom Odell|Another Love
+2013|Adel Tawil|Lieder
+2013|Avicii|Wake Me Up
+2013|Daft Punk|Get Lucky
+2013|Ed Sheeran|I See Fire
+2013|Helene Fischer|Atemlos durch die Nacht
+2013|Hozier|Take Me to Church
+2013|John Legend|All of Me
+2013|Katy Perry|Roar
+2013|Lorde|Royals
+2013|Martin Garrix|Animals
+2013|Miley Cyrus|Wrecking Ball
+2013|Milky Chance|Stolen Dance
+2013|One Direction|Story of My Life
+2013|OneRepublic|Counting Stars
+2013|Pharrell Williams|Happy
+2013|Revolverheld|Ich lass für dich das Licht an
+2013|Sportfreunde Stiller|Applaus, Applaus
+2013|Stromae|Papaoutai
+2013|Ylvis|The Fox (What Does the Fox Say?)
+2014|Andreas Bourani|Auf uns
+2014|Calvin Harris|Summer
+2014|Clean Bandit|Rather Be
+2014|Cro|Traum
+2014|Ed Sheeran|Photograph
+2014|Ed Sheeran|Thinking Out Loud
+2014|Enrique Iglesias|Bailando
+2014|George Ezra|Budapest
+2014|Lilly Wood & The Prick|Prayer in C (Robin Schulz Remix)
+2014|Mark Forster|Au revoir
+2014|Mark Ronson|Uptown Funk
+2014|Meghan Trainor|All About That Bass
+2014|OMI|Cheerleader (Felix Jaehn Remix)
+2014|Sam Smith|Stay with Me
+2014|Sia|Chandelier
+2014|Taylor Swift|Shake It Off
+2014|WALK THE MOON|Shut Up and Dance
+2015|Adele|Hello
+2015|Alan Walker|Faded
+2015|Glasperlenspiel|Geiles Leben
+2015|Imany|Don't Be So Shy (Filatov & Karas Remix)
+2015|Justin Bieber|Sorry
+2015|Justin Bieber|What Do You Mean?
+2015|K.I.Z|Hurra die Welt geht unter
+2015|Major Lazer|Lean On
+2015|Namika|Lieblingsmensch
+2015|Sarah Connor|Wie schön du bist
+2015|Shawn Mendes|Stitches
+2015|Twenty One Pilots|Stressed Out
+2015|Wiz Khalifa|See You Again
+2016|Drake|One Dance
+2016|Justin Timberlake|Can't Stop the Feeling!
+2016|Mark Forster|Chöre
+2016|Max Giesinger|80 Millionen
+2016|Max Giesinger|Wenn sie tanzt
+2016|Rag'n'Bone Man|Human
+2016|Rihanna|Work
+2016|Sia|Cheap Thrills
+2016|The Chainsmokers|Closer
+2016|The Weeknd|Starboy
+2016|Wincent Weiss|Musik sein
+2017|Adel Tawil|Ist da jemand
+2017|Bausa|Was du Liebe nennst
+2017|Camila Cabello|Havana
+2017|Charlie Puth|Attention
+2017|Dua Lipa|New Rules
+2017|Ed Sheeran|Perfect
+2017|Ed Sheeran|Shape of You
+2017|Helene Fischer|Herzbeben
+2017|Imagine Dragons|Believer
+2017|Imagine Dragons|Thunder
+2017|J Balvin|Mi Gente
+2017|Luis Fonsi|Despacito
+2017|Nico Santos|Rooftop
+2017|Shawn Mendes|There's Nothing Holdin' Me Back
+2018|Ava Max|Sweet but Psycho
+2018|Calvin Harris|One Kiss
+2018|El Profesor|Bella ciao (HUGEL Remix)
+2018|George Ezra|Shotgun
+2018|Lady Gaga|Shallow
+2018|Lewis Capaldi|Someone You Loved
+2018|Namika|Je ne parle pas français
+2018|Panic! At the Disco|High Hopes
+2018|Post Malone|Sunflower
+2019|Apache 207|Roller
+2019|Billie Eilish|bad guy
+2019|Doja Cat|Say So
+2019|Harry Styles|Watermelon Sugar
+2019|Johannes Oerding|An guten Tagen
+2019|Lewis Capaldi|Before You Go
+2019|Master KG|Jerusalema
+2019|Rammstein|Deutschland
+2019|Shawn Mendes|Señorita
+2019|Taylor Swift|Cruel Summer
+2019|The Weeknd|Blinding Lights
+2019|Tones And I|Dance Monkey
+2020|24kGoldn|Mood
+2020|Apache 207|Bläulich
+2020|Ava Max|Kings & Queens
+2020|BTS|Dynamite
+2020|Billie Eilish|Therefore I Am
+2020|Chappell Roan|Pink Pony Club
+2020|Dua Lipa|Levitating
+2020|Glass Animals|Heat Waves
+2020|Jawsh 685|Savage Love (Laxed - Siren Beat)
+2020|The Weeknd|Save Your Tears
+2021|Adele|Easy on Me
+2021|Bruno Mars|Leave the Door Open
+2021|Doja Cat|Kiss Me More
+2021|Ed Sheeran|Bad Habits
+2021|Ed Sheeran|Shivers
+2021|Elton John|Cold Heart (PNAU Remix)
+2021|GAYLE|abcdefu
+2021|Imagine Dragons|Enemy
+2021|Justin Bieber|Peaches
+2021|Lost Frequencies|Where Are You Now
+2021|Måneskin|I WANNA BE YOUR SLAVE
+2021|Nathan Evans|Wellerman
+2021|Olivia Rodrigo|deja vu
+2021|Olivia Rodrigo|drivers license
+2021|Olivia Rodrigo|good 4 u
+2021|Riton|Friday
+2021|The Kid LAROI|STAY
+2022|DJ Robin & Schürze|Layla
+2022|David Guetta|I'm Good (Blue)
+2022|Djo|End of Beginning
+2022|Ed Sheeran|Celestial
+2022|Harry Styles|As It Was
+2022|Lewis Capaldi|Forget Me
+2022|Lizzo|About Damn Time
+2022|Nina Chuba|Wildberry Lillet
+2022|Noah Kahan|Stick Season
+2022|OneRepublic|I Ain't Worried
+2022|Peter Fox|Zukunft Pink
+2022|Rema|Calm Down
+2022|SZA|Kill Bill
+2022|Sam Smith|Unholy
+2022|Taylor Swift|Anti-Hero
+2023|Billie Eilish|What Was I Made For?
+2023|CYRIL|Stumblin' In
+2023|Doja Cat|Paint The Town Red
+2023|Dua Lipa|Dance the Night
+2023|Dua Lipa|Houdini
+2023|Ed Sheeran|Eyes Closed
+2023|Kylie Minogue|Padam Padam
+2023|Miley Cyrus|Flowers
+2023|Ski Aggu|Friesenjung
+2023|Tate McRae|greedy
+2023|The Beatles|Now and Then
+2023|Tyla|Water
+2023|Udo Lindenberg|Komet
+2024|Benson Boone|Beautiful Things
+2024|Beyoncé|TEXAS HOLD 'EM
+2024|Billie Eilish|BIRDS OF A FEATHER
+2024|Lady Gaga|Die With A Smile
+2024|Mark Ambor|Belong Together
+2024|Myles Smith|Stargazing
+2024|ROSÉ|APT.
+2024|Sabrina Carpenter|Espresso
+2024|Shaboozey|A Bar Song (Tipsy)
+2024|Shirin David|Bauch Beine Po
+2024|sombr|back to friends
+2025|Alex Warren|Ordinary
+2025|HUNTR/X|Golden
+2025|Justin Bieber|DAISIES
+2025|Lady Gaga|Abracadabra
+2025|Taylor Swift|The Fate of Ophelia</script>
+<script>
+{
+const SONGS=document.getElementById('songs').textContent.trim().split('\n').map((l,i)=>{const [y,a,t]=l.split('|');return{i,y:+y,a,t}});
+const DEC=[1970,1980,1990,2000,2010,2020],$=id=>document.getElementById(id),app=$('app'),root=$('root'),head=$('head'),stage=$('stage');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const O={names:['Team 1','Team 2'],mode:'line',goal:10,dec:DEC,src:'preview',start:'begin',len:30,cid:'',dev:'',...load('rj-opt',{})};
+const KEY='rj-game-'+SONGS.length;let heard=load('rj-heard',[]);let G=load(KEY,null),view=G?'resume':'setup',ready=null,seq=0,note='',playing=false,timer=0,wake=null;
+const keep=()=>{save('rj-opt',O);save(KEY,G)};
+const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss').replace(/ø/g,'o').replace(/\$/g,'s').replace(/p!nk/g,'pink').replace(/\(.*?\)/g,'').replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+const BAD=/karaoke|tribute|\bcovers?\b|made famous|instrumental|\blive\b|re-?recorded|sped up|slowed|8d/i;
+
+/* Treffer nur, wenn Interpret UND Titel passen, sonst nächster Song */
+function best(song,list){
+  const T=norm(song.t),A=norm(song.a).replace(/^(the|die)/,'');
+  const c=list.filter(r=>{const t=norm(r.t),a=norm(r.a).replace(/^(the|die)/,'');
+    return T&&A&&a&&(t.startsWith(T)||(t.length>3&&T.startsWith(t)))&&(a===A||Math.min(a.length,A.length)>3&&(a.includes(A)||A.includes(a)))});
+  const bad=r=>BAD.test(r.full+' '+r.a)&&!BAD.test(song.t),wantMix=/remix/i.test(song.t),cost=r=>(/remix|\bmix\b/i.test(r.full)!==wantMix?2:0)+(norm(r.t)===T?0:1);
+  return c.filter(r=>!bad(r)).sort((x,y)=>cost(x)-cost(y))[0];
+}
+/* --- Quelle 1: Deezer-Vorschau, ohne Login --- */
+function jsonp(url){return new Promise((ok,no)=>{const n='rj'+(++seq)+Date.now(),s=document.createElement('script');
+  const end=()=>{clearTimeout(t);s.remove();window[n]=()=>{}};const t=setTimeout(()=>{end();no(Error('net'))},9000);
+  window[n]=d=>{end();d.error?no(Error('api')):ok(d)};s.onerror=()=>{end();no(Error('net'))};
+  s.src=url+(url.includes('?')?'&':'?')+'output=jsonp&callback='+n;document.head.append(s)})}
+async function findPreview(s){
+  const t=s.t.replace(/\(.*?\)/g,'').replace(/"/g,'').trim();
+  for(const q of [`artist:"${s.a}" track:"${t}"`,`${s.a} ${t}`]){
+    const d=await jsonp('https://api.deezer.com/search?limit=15&q='+encodeURIComponent(q));
+    const r=best(s,(d.data||[]).filter(x=>x.preview).map(x=>({t:x.title_short||x.title,full:x.title+' '+(x.title_version||''),a:x.artist.name,url:x.preview,id:x.id})));
+    if(r)return{url:r.url,at:Date.now(),link:'https://www.deezer.com/track/'+Number(r.id)}}
+  return null}
+const audio=new Audio();audio.preload='auto';
+/* --- Quelle 2: Spotify Premium, ganzer Song --- */
+const HERE=location.origin+location.pathname;let tok=load('rj-tok',null),sdk=null,sdkDev='';
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+async function login(){const v=b64(crypto.getRandomValues(new Uint8Array(48))),st=b64(crypto.getRandomValues(new Uint8Array(12)));
+  save('rj-pkce',{v,st});const c=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+  location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:O.cid,response_type:'code',redirect_uri:HERE,state:st,code_challenge_method:'S256',code_challenge:c,scope:'streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state'})}
+async function token(p){const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',body:new URLSearchParams({client_id:O.cid,...p})});
+  if(!r.ok){if(r.status<500){tok=null;save('rj-tok',null)}throw Error('login')}const d=await r.json();
+  tok={a:d.access_token,r:d.refresh_token||tok?.r,x:Date.now()+(d.expires_in-60)*1e3};save('rj-tok',tok)}
+let refreshing=null;
+async function access(){if(!tok)throw Error('login');if(Date.now()>tok.x)await(refreshing??=token({grant_type:'refresh_token',refresh_token:tok.r}).finally(()=>refreshing=null));return tok.a}
+async function sp(path,opt={}){const r=await fetch('https://api.spotify.com/v1'+path,{...opt,headers:{Authorization:'Bearer '+await access()}});
+  if(!r.ok)throw Error('sp'+r.status);const x=await r.text();try{return JSON.parse(x)}catch{return{}}}
+async function findSpotify(s){const t=s.t.replace(/\(.*?\)/g,'').replace(/"/g,'').trim();
+  const d=await sp('/search?type=track&limit=10&market=from_token&q='+encodeURIComponent(`track:"${t}" artist:"${s.a}"`));
+  const r=best(s,(d.tracks?.items||[]).filter(x=>x.is_playable!==false).map(x=>({t:x.name.split(' - ')[0],full:x.name,a:x.artists.map(a=>a.name).join(' '),uri:x.uri,id:x.id,ms:x.duration_ms})));
+  if(!r)return null;const third=Math.max(0,Math.min(r.ms/3,r.ms-35e3));
+  return{uri:r.uri,rnd:Math.floor(Math.random()*third),at:Date.now(),link:'https://open.spotify.com/track/'+encodeURIComponent(r.id)}}
+function initSdk(){if(sdk||!tok||O.src!=='spotify')return;sdk='wait';
+  window.onSpotifyWebPlaybackSDKReady=()=>{sdk=new Spotify.Player({name:'Ohrakel',volume:1,getOAuthToken:cb=>access().then(cb,()=>{})});
+    sdk.addListener('ready',e=>{sdkDev=e.device_id;render()});sdk.addListener('not_ready',()=>sdkDev='');
+    for(const e of ['initialization_error','authentication_error','account_error','playback_error'])sdk.addListener(e,()=>{note='Der Spotify-Player im Browser meldet einen Fehler. Wähle unter „Abspielen über“ die Spotify-App als Gerät.';render()});
+    sdk.connect()};
+  const s=document.createElement('script');s.src='https://sdk.scdn.co/spotify-player.js';document.head.append(s)}
+
+/* --- Song vorbereiten und abspielen --- */
+const pool=()=>SONGS.filter(s=>O.dec.includes(Math.floor(s.y/10)*10)&&!G.used.includes(s.i));
+function draw(){let p=pool();if(!p.length){G.used=G.players.flatMap(x=>x.cards);heard=[];p=pool();if(!p.length)p=SONGS}
+  const ds=[...new Set(p.map(s=>Math.floor(s.y/10)))],d=ds[Math.floor(Math.random()*ds.length)];p=p.filter(s=>Math.floor(s.y/10)===d);
+  const s=p[Math.floor(Math.random()*p.length)];G.used.push(s.i);heard=[...heard.filter(k=>k!==s.i),s.i];save('rj-heard',heard);return s}
+const find=s=>O.src==='spotify'?findSpotify(s):findPreview(s);
+let ahead=null;
+const peek=()=>{const s=draw();ahead={i:s.i,src:O.src,p:find(s).catch(()=>undefined)}};
+async function prepare(){const my=++prep;ready=null;note='';render();pull();let bad=0;
+  for(let n=0;n<14;n++){let r,s;
+    try{if(G.song==null&&ahead&&ahead.src===O.src){s=SONGS[ahead.i];G.song=s.i;const p=ahead.p;ahead=null;keep();r=await p;if(r===undefined)r=await find(s)}
+      else{s=G.song!=null?SONGS[G.song]:draw();G.song=s.i;keep();r=await find(s)}
+      if(my!==prep)return;if(r){ready=r;if(r.url){audio.src=r.url;audio.load()}return render()}G.song=null}
+    catch(e){if(my!==prep)return;if(e.message==='login'){note='Bitte in den Einstellungen neu bei Spotify anmelden.';return render()}
+      if(++bad>2){G.song=null;keep();note='Der Song ließ sich nicht laden. Prüfe die Internetverbindung und schalte Werbeblocker für diese Seite aus.';return render()}
+      if(e.message==='api')G.song=null;await new Promise(f=>setTimeout(f,1200*bad));if(my!==prep)return}}
+  G.song=null;keep();note='Gerade wird kein passender Song gefunden.';render()}
+let prep=0;
+function tick(){cancelAnimationFrame(timer);const t0=performance.now(),max=O.len*1e3;const f=()=>{if(!playing)return;const p=(performance.now()-t0)/max;
+  ring(O.len?Math.min(1,p):0);if(O.len&&p>=1)return stop();timer=requestAnimationFrame(f)};
+  f();clearTimeout(tick.t);if(O.len)tick.t=setTimeout(()=>playing&&stop(),max+150)}
+async function play(){if(!ready)return;note='';
+  try{wake??=await navigator.wakeLock?.request('screen').then(w=>(w.addEventListener('release',()=>wake=null),w)).catch(()=>null)}catch{}
+}
+let busy=false;
+async function start(){if(!ready||!landed||playing||busy)return;busy=true;const my=prep;
+  try{
+    if(ready.url){if(Date.now()-ready.at>6e5||ready.broken){const r=await findPreview(SONGS[G.song]);if(r){ready=r;audio.src=r.url}}
+      audio.currentTime=0;const p=audio.play();neutral();await p;if(my!==prep)return audio.pause()}
+    else{sdk?.activateElement?.();const dev=O.dev||sdkDev;if(!dev)throw Error('dev');
+      await sp('/me/player/play?device_id='+encodeURIComponent(dev),{method:'PUT',body:JSON.stringify({uris:[ready.uri],position_ms:O.start==='third'?ready.rnd:0})});neutral()}
+    playing=true;note='';render();tick();play()
+  }catch(e){if(my!==prep)return;if(ready?.url)ready.broken=true;note=e.message==='dev'?'Der Spotify-Player ist noch nicht bereit. Warte kurz oder wähle ein anderes Gerät.':e.message==='sp404'?'Das Spotify-Gerät schläft. Öffne dort kurz Spotify und tippe noch einmal.':e.message==='sp403'?'Spotify lehnt das Abspielen ab. Dafür braucht der Account Premium.':'Das Abspielen hat nicht geklappt. Tippe noch einmal.';render()}finally{busy=false}}
+function stop(){if(!playing)return;playing=false;clearTimeout(tick.t);audio.pause();if(ready?.uri)sp('/me/player/pause?device_id='+encodeURIComponent(O.dev||sdkDev),{method:'PUT'}).catch(()=>{});render()}
+audio.onended=stop;
+/* Sperrbildschirm bekommt nur neutralen Text */
+function neutral(){try{navigator.mediaSession.metadata=new MediaMetadata({title:'Welcher Song ist das?',artist:'Ohrakel'})}catch{}}
+
+/* --- Spielregeln --- */
+const me=()=>G.players[G.cur],sorted=p=>p.cards.map(i=>SONGS[i]).sort((a,b)=>a.y-b.y||a.i-b.i);
+function newGame(){ahead=null;G={mode:O.mode,goal:O.goal,used:heard.filter(k=>k<SONGS.length),players:[],cur:0,song:null,gap:null,phase:'guess',ok:null,bonus:false,tip:'',round:1};
+  if(O.mode==='line')G.players=O.names.map((n,k)=>({name:n.trim()||'Team '+(k+1),chips:2,cards:[draw().i]}));view='game';keep();prepare()}
+function reveal(){if(G.mode==='line'){const L=sorted(me()),s=SONGS[G.song],g=G.gap;if(g==null)return;
+    G.ok=(g===0||L[g-1].y<=s.y)&&(g===L.length||s.y<=L[g].y);if(G.ok)me().cards.push(s.i)}
+  G.phase='shown';G.bonus=false;peek();keep();render();scrollTo(0,0)}
+function next(){stop();const L=G.mode==='line';
+  if(L&&G.cur===G.players.length-1&&G.players.some(p=>p.cards.length>=G.goal)){const m=Math.max(...G.players.map(p=>p.cards.length));
+    if(G.players.filter(p=>p.cards.length===m).length===1){G.phase='won';keep();return render()}}
+  if(L){G.cur=(G.cur+1)%G.players.length;if(!G.cur)G.round++}else G.round++;
+  Object.assign(G,{song:null,gap:null,phase:'guess',ok:null,bonus:false,tip:''});keep();prepare()}
+const act={
+  play:()=>playing?stop():start(),gap:v=>{G.gap=G.gap===+v?null:+v;keep();render()},reveal,next,
+  bonus(){G.bonus=!G.bonus;me().chips+=G.bonus?1:-1;keep();render()},
+  skip(){if(G.mode==='line'){if(me().chips<1)return;me().chips--}stop();G.song=null;G.gap=null;G.tip='';keep();prepare()},
+  tip(){if(!ready||G.tip||G.mode==='line'&&me().chips<1)return;if(G.mode==='line')me().chips--;const s=SONGS[G.song],w=s.t.replace(/\(.*?\)/g,'').trim().split(/\s+/).length,c=s.a.replace(/^(the|die) /i,'').match(/[\p{L}\d]/u)[0].toUpperCase();
+    G.tip=`Der Interpret beginnt mit ${c}, der Titel hat ${w} ${w===1?'Wort':'Wörter'}.`;keep();render()},
+  buy(){if(me().chips<3)return;me().chips-=3;me().cards.push(draw().i);G.gap=null;keep();render()},
+  retry:()=>prepare(),add(){O.names.push('Team '+(O.names.length+1));keep();render()},
+  del(v){O.names.splice(+v,1);keep();render()},start(){if(!O.dec.length)return;
+    if(O.src==='spotify'&&!tok){note='Melde dich zuerst bei Spotify an oder wähle die Vorschau.';return render()}newGame()},
+  resume(){view='game';initSdk();G.phase==='guess'?prepare():render()},quit(){stop();view='sure';render()},back(){view='game';render()},
+  end(){stop();prep++;G=null;view='setup';note='';keep();render()},login:()=>login(),logout(){tok=null;save('rj-tok',null);render()},
+  async devs(){try{devices=(await sp('/me/player/devices')).devices||[];note=devices.length?'':'Kein Gerät gefunden. Öffne kurz die Spotify-App und suche noch einmal.'}catch{note='Die Geräte ließen sich nicht laden.'}render()}
+};let devices=[];
+
+/* --- Regal und Plattenspieler --- */
+const CO=['#c9483b','#e0a13a','#3f6f8f','#22333f','#d9cdb8','#5d7f6b','#8d4a5c','#e2765a','#6b6f9c','#b8b2a7','#2f5d62','#efe6d5'];
+{let k=7;const rnd=()=>(k=k*16807%2147483647)/2147483647;$('shelf').innerHTML=Array.from({length:38},()=>`<i style="--w:${(6+rnd()*7).toFixed(1)};--h:${64+Math.round(rnd()*4)*3}px;--c:${CO[Math.floor(rnd()*CO.length)]}"></i>`).join('')}
+let landed=true,pulls=0,spine=null;const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const ICON={play:'<path d="M8 4.5v15l12-7.5z"/>',stop:'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>',wait:'<circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/>'};
+function ring(p){const c=stage.querySelector('.ring circle');if(c){c.style.strokeDashoffset=214*(1-p);c.style.opacity=p?1:0}const A=(playing?28+Math.floor(p*13):-3)+'deg',m=$('arm').style;if(m.getPropertyValue('--a')!==A)m.setProperty('--a',A)}
+let icon='';
+function deck(){const g=view==='game'&&G&&G.phase!=='won';stage.hidden=!(g||view==='setup'||view==='resume');stage.className=(g?'':'nodeck ')+(g&&G.phase==='shown'?'noshelf ':'')+(playing?'spin':'');
+  const b=$('play'),ok=ready&&landed,i=playing?'stop':ok?'play':'wait';b.disabled=!ok;b.setAttribute('aria-label',playing?'Stoppen':ok?'Song abspielen':'Song wird geholt');
+  if(i!==icon){icon=i;b.innerHTML=`<svg class="ring" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34" stroke-dasharray="214" stroke-dashoffset="214" opacity="0"/></svg><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[i]}</svg>`}
+  if(!playing)ring(0)}
+/* Platte aus dem Regal ziehen und auflegen. Die Farbe ist Zufall und verrät nichts. */
+async function pull(){const my=++pulls,rec=$('rec'),fly=$('fly');landed=false;deck();
+  for(const e of [rec,fly,spine])e?.getAnimations().forEach(a=>a.cancel());
+  const list=$('shelf').children,sp=spine=list[4+Math.floor(Math.random()*(list.length-8))],c=sp.style.getPropertyValue('--c');
+  const done=()=>{if(my!==pulls)return;rec.style.setProperty('--l',c);rec.style.opacity=1;landed=true;deck()};
+  if(calm.matches||stage.hidden||!sp.offsetWidth)return done();
+  const run=(e,k,o)=>e.animate(k,{fill:'forwards',easing:'cubic-bezier(.3,0,.15,1)',...o}).finished;
+  try{const S=stage.getBoundingClientRect(),a=sp.getBoundingClientRect(),p=stage.querySelector('.platter').getBoundingClientRect(),w=p.width;
+    if(rec.style.opacity==='1'){await run(rec,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-14px) scale(.96)'}],{duration:220});rec.style.opacity=0}
+    if(my!==pulls)return;rec.style.setProperty('--l',c);fly.style.cssText=`width:${w}px;height:${w}px;--c:${c}`;
+    const from=`translate(${a.left-S.left}px,${a.top-S.top-16}px) scale(${a.width/w},${a.height/w})`,to=`translate(${p.left-S.left}px,${p.top-S.top-26}px) scale(1)`,mid=`translate(${(a.left+p.left)/2-S.left}px,${a.top-S.top+4}px) scale(.62)`;
+    await run(sp,[{transform:'none'},{transform:'translateY(-16px)'}],{duration:260});if(my!==pulls)return;
+    sp.animate([{opacity:0},{opacity:0}],{duration:1,fill:'forwards'});
+    await run(fly,[{opacity:1,transform:from},{opacity:1,transform:mid,offset:.45},{opacity:1,transform:to}],{duration:640});if(my!==pulls)return;
+    run(rec,[{opacity:1,transform:'translateY(-26px) scale(.94)'},{opacity:1,transform:'none'}],{duration:460}).catch(()=>{});
+    await run(fly,[{opacity:1,transform:to},{opacity:1,transform:mid,offset:.6},{opacity:0,transform:from}],{duration:560});if(my!==pulls)return;
+    sp.getAnimations().forEach(x=>x.cancel());rec.style.opacity=1;rec.getAnimations().forEach(x=>x.cancel());fly.getAnimations().forEach(x=>x.cancel());done()
+  }catch{done()}}
+
+/* --- Ansichten --- */
+const pick=(n,v,l,on,type='radio')=>`<label class="pick"><input type="${type}" name="${n}" value="${v}" ${on?'checked':''}><span>${l}</span></label>`;
+const seg=h=>`<div class="seg">${h}</div>`,set=(t,h)=>`<fieldset><legend>${t}</legend>${h}</fieldset>`,foot=h=>`<div class="foot">${h}</div>`;
+const err=()=>note?`<p class="note" role="alert">${esc(note)}</p>`:'';
+const card=(s,n)=>`<div class="card ${n?'new':''}"><b>${s.y}</b><strong>${esc(s.t)}</strong><span>${esc(s.a)}</span></div>`;
+const intro=t=>`<div><h1>Ohrakel</h1><p class="lead">${t}</p></div>`;
+function vSetup(){const S=O.src==='spotify';head.innerHTML=intro('Song hören, Jahr schätzen, richtig einordnen.');
+return `${err()}<div class="groups">${set('Spielart',seg(pick('mode','line','In der App',O.mode==='line')+pick('mode','table','Mit Zetteln',O.mode==='table'))+(O.mode==='table'?'<p class="hint">Ihr schreibt das Jahr auf einen Zettel und legt ihn auf dem Tisch in eure Reihe.</p>':''))}
+${O.mode==='line'?set('Teams',`<div class="list">${O.names.map((n,i)=>`<div><input type="text" id="n${i}" data-n="${i}" maxlength="18" autocomplete="off" aria-label="Name von Team ${i+1}" value="${esc(n)}">${O.names.length>1?`<button data-a="del" data-v="${i}" aria-label="${esc(n)} entfernen">×</button>`:''}</div>`).join('')}${O.names.length<8?'<button class="add" data-a="add">Team hinzufügen</button>':''}</div>`)+set('Karten bis zum Sieg',seg([5,7,10].map(g=>pick('goal',g,g,O.goal===g)).join(''))):''}
+${set('Jahrzehnte',`<div class="tog">${DEC.map(d=>pick('dec',d,d<2000?d%100+'er':d+'er',O.dec.includes(d),'checkbox')).join('')}</div>`)}
+${set('Musik',seg(pick('src','preview','Ohne Login',!S)+pick('src','spotify','Spotify Premium',S))+(S?seg(pick('start','begin','Von Anfang an',O.start==='begin')+pick('start','third','Im ersten Drittel',O.start==='third')):'')+seg(pick('len',20,'20 Sek.',O.len===20)+pick('len',30,'30 Sek.',O.len===30)+(S?pick('len',0,'Ganzer Song',O.len===0):''))+(S?'':'<p class="hint">Die Ausschnitte kommen von Deezer. Eine eigene Startstelle geht nur mit Spotify Premium.</p>'))}
+${S?vSpotify():''}</div>${foot(`<button class="go" data-a="start" ${O.dec.length?'':'disabled'}>${O.dec.length?'Spiel starten':'Wähle ein Jahrzehnt'}</button>`)}`}
+function vSpotify(){return tok?`<div class="stack"><label for="dev"><strong>Abspielen über</strong></label><select id="dev"><option value="">Dieser Browser</option>${devices.filter(d=>d.id&&d.id!==sdkDev).map(d=>`<option value="${esc(d.id)}" ${O.dev===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select><div class="two"><button data-a="devs">Geräte suchen</button><button data-a="logout">Abmelden</button></div></div>`:
+`<div class="stack"><strong>Spotify einmalig verbinden</strong><ol><li>Öffne <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a> und lege eine App mit „Web API“ und „Web Playback SDK“ an.</li><li>Trage diese Redirect URI ein:<code>${esc(HERE)}</code></li><li>Kopiere die Client ID hierher.</li></ol><input class="field" type="text" id="cid" aria-label="Client ID" placeholder="Client ID" autocomplete="off" value="${esc(O.cid)}"><button data-a="login" ${/^[a-z0-9]{32}$/i.test(O.cid)&&location.protocol==='https:'?'':'disabled'}>Bei Spotify anmelden</button><p class="hint">Spotifys Entwicklerregeln erlauben keine Spiele. Der Zugang kann deshalb gesperrt werden.</p></div>`}
+function line(){const p=me(),L=sorted(p),g=G.phase==='guess';let h='';for(let i=0;i<=L.length;i++){
+    if(g)h+=`<button class="gap" data-a="gap" data-v="${i}" aria-pressed="${G.gap===i}" aria-label="${i===0?'Vor '+L[0].y:i===L.length?'Nach '+L[i-1].y:'Zwischen '+L[i-1].y+' und '+L[i].y}">${G.gap===i?'?':'+'}</button>`;
+    if(L[i])h+=card(L[i],!g&&G.ok&&L[i].i===G.song)}return `<div class="line" id="line">${h}</div>`}
+const chips=n=>n+(n===1?' Chip':' Chips');
+function vGame(){const L=G.mode==='line',p=L?me():null,s=SONGS[G.song],P=(t,c)=>L?`${t}<small>${chips(c)}</small>`:t;
+  head.innerHTML=`<div class="bar">${L?`<div class="score">${G.players.map((q,i)=>`<span class="${i===G.cur?'on':''}">${esc(q.name)} ${q.cards.length}/${G.goal}</span>`).join('')}</div>`:'<span></span>'}<button data-a="quit">Beenden</button></div><div class="who"><h2>${L?esc(p.name):'Song '+G.round}</h2>${L?`<span>${chips(p.chips)}</span>`:''}</div>`;
+  if(G.phase==='guess')return err()+(note&&!ready?'<button data-a="retry">Noch einmal versuchen</button>':'')+(G.tip?`<p class="note tip" role="status"><strong>Das Ohrakel spricht</strong>${esc(G.tip)}</p>`:'')+(L?line():'')+
+    `<div class="acts"><button data-a="tip" ${G.tip||!ready||L&&p.chips<1?'disabled':''}>${P('Tipp holen',1)}</button><button data-a="skip" ${L&&p.chips<1||!ready?'disabled':''}>${P('Neuer Song',1)}</button>${L?`<button data-a="buy" ${p.chips<3?'disabled':''}>${P('Karte kaufen',3)}</button>`:''}</div>`+
+    foot(`<button class="go" data-a="reveal" ${ready&&(!L||G.gap!=null)?'':'disabled'}>${L&&G.gap==null?'Wähle eine Stelle':L?'Hier einordnen':'Auflösen'}</button>`);
+  return `<div class="res">${L?`<span class="ver" role="status">${G.ok?'Richtig, die Karte gehört euch.':'Leider falsch, die Karte ist weg.'}</span>`:''}<b>${s.y}</b><strong>${esc(s.t)}</strong><span>${esc(s.a)}</span>${ready?.link?`<a href="${esc(ready.link)}" target="_blank" rel="noopener">${O.src==='spotify'?'Auf Spotify öffnen':'Auf Deezer öffnen'}</a>`:''}</div>`+
+    (L?`<button data-a="bonus" aria-pressed="${G.bonus}">${G.bonus?'Chip wieder abziehen':'Titel und Interpret gewusst: +1 Chip'}</button>${line()}`:'')+foot(`<button class="go" data-a="next">${L&&G.players.length>1?'Nächstes Team':'Nächster Song'}</button>`)}
+function vWon(){const r=[...G.players].sort((a,b)=>b.cards.length-a.cards.length);head.innerHTML=`<div><h1>${esc(r[0].name)} gewinnt</h1><p class="lead">Mit ${r[0].cards.length} richtig eingeordneten Karten.</p></div>`;return `<div class="line">${sorted(r[0]).map(s=>card(s)).join('')}</div><div class="list">${r.map(p=>`<div class="val">${esc(p.name)}<span>${p.cards.length} Karten, ${chips(p.chips)}</span></div>`).join('')}</div>${foot('<button class="go" data-a="end">Neues Spiel</button>')}`}
+function ask(t,d,a,b){head.innerHTML=t;return `<p class="lead">${d}</p>`+foot(`<div class="stack">${a}${b}</div>`)}
+function render(){const x=$('line')?.scrollLeft,f=document.activeElement?.id,y=scrollY,fa=document.activeElement?.dataset;
+  const again='<button data-a="end">Neues Spiel</button>';
+  app.innerHTML=view==='setup'?vSetup():view==='resume'?ask(intro('Song hören, Jahr schätzen, richtig einordnen.'),'Ihr habt noch ein angefangenes Spiel.','<button class="go" data-a="resume">Weiterspielen</button>',again):view==='sure'?ask('<h2>Spiel beenden?</h2>','Der Spielstand geht verloren.','<button class="go" data-a="back">Weiterspielen</button>','<button data-a="end">Spiel beenden</button>'):G.phase==='won'?vWon():vGame();deck();
+  const l=$('line');if(l){if(x!=null)l.scrollLeft=x;const m=l.querySelector('[aria-pressed=true],.new');if(m)l.scrollLeft=m.offsetLeft-l.offsetLeft-(l.clientWidth-m.offsetWidth)/2}
+  if(f)$(f)?.focus({preventScroll:true});else if(fa?.a)root.querySelector(`[data-a="${fa.a}"]${fa.v!=null?`[data-v="${fa.v}"]`:''}`)?.focus({preventScroll:true});scrollTo(0,y)}
+root.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act[b.dataset.a](b.dataset.v)});
+app.addEventListener('input',e=>{const t=e.target;if(t.dataset.n!=null){O.names[+t.dataset.n]=t.value;save('rj-opt',O)}});
+app.addEventListener('change',e=>{const t=e.target;if(t.dataset.n!=null)return;note='';
+  if(t.id==='cid')O.cid=t.value.trim();else if(t.id==='dev')O.dev=t.value;
+  else if(t.name==='dec'){const d=+t.value;O.dec=t.checked?[...O.dec,d]:O.dec.filter(x=>x!==d)}
+  else if(t.name){O[t.name]=['goal','len'].includes(t.name)?+t.value:t.value;if(O.src==='preview'&&!O.len)O.len=30}
+  save('rj-opt',O);initSdk();const n=t.name,v=t.value;render();if(n)app.querySelector(`[name="${n}"][value="${v}"]`)?.focus({preventScroll:true})});
+(async()=>{const q=new URLSearchParams(location.search);if(q.has('code')||q.has('error')){const k=load('rj-pkce',null);history.replaceState(null,'',HERE);
+    try{if(!k||q.get('state')!==k.st||!q.get('code'))throw 0;await token({grant_type:'authorization_code',code:q.get('code'),redirect_uri:HERE,code_verifier:k.v})}catch{note='Die Anmeldung bei Spotify hat nicht geklappt.'}save('rj-pkce',null)}
+  initSdk();render()})();
+}
+</script></body></html>
