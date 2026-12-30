@@ -84,6 +84,7 @@ if ohr:
     ohr = replace(ohr, "len:30,snd:true,", "len:30,snd:false,")
     ohr = replace(ohr, "const audio=new Audio();", "HTMLMediaElement.prototype.play=()=>Promise.resolve();const audio=new Audio();")
     ohr = replace(ohr, "audio.onended=stop;", "")
+    ohr = replace(ohr, "fetch('klang.mp3')", "Promise.reject()")   # Demo ist stumm
     ohr = replace(ohr, "async function findPreview(s){", "async function findPreview(s){await new Promise(f=>setTimeout(f,120));return{url:'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=',at:Date.now(),link:''};")
     # Folge der gezogenen Songs und Startkarten je Team (Titel aus der Songliste)
     ohr = replace(ohr, "function draw(){", """const FOLGE=['Take on Me','Smells Like Teen Spirit','Dancing Queen','Wonderwall','Africa','Around the World'],HAND=[['Waterloo','99 Luftballons','Wonderwall','Rolling in the Deep'],['Bohemian Rhapsody','Africa','Come as You Are','Viva la Vida']];
