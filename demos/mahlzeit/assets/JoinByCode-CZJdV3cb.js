@@ -1,0 +1,1 @@
+import{n as e}from"./chunk-CaILmz35.js";import{i as t,p as n,t as r,u as i}from"./jsx-runtime-03ejP_uV.js";var a=e(n(),1),o=r();function s(){let{code:e}=i();return(0,a.useEffect)(()=>{document.title=`Mahlzeit · Beitreten ${e??``}`},[e]),(0,o.jsx)(t,{to:`/onboarding?code=${encodeURIComponent(e??``)}`,replace:!0})}export{s as JoinByCode};

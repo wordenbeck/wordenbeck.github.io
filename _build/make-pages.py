@@ -13,6 +13,9 @@ Inhalte stehen in content.js, Aufbau und Aussehen in assets/ – hier nur das Ge
 from pathlib import Path
 import base64
 import hashlib
+import html
+import json
+import subprocess
 import time
 
 # Versionsnummer an CSS/JS, damit Browser nach Änderungen nicht die alte Fassung aus dem Zwischenspeicher zeigen
@@ -31,11 +34,32 @@ SITE = "https://wordenbeck.github.io/"
 DESCRIPTION = "Produkte für den eigenen Alltag und für Menschen in meinem Umfeld – gebaut von Thomas Wordenbeck."
 
 PORTFOLIO = Path(__file__).resolve().parent.parent
-IDS = ["rolle", "kalo", "mahlzeit", "human", "vuca", "punkte", "zirkus", "loch", "schleuder"]
+IDS = ["rolle", "kalo", "mahlzeit", "human", "vuca", "punkte", "zirkus", "loch", "schleuder", "ohr"]
 CSS = ["core.css", "glas-base.css", "glas-pages.css"]
 
 
+def projects():
+    """Titel, Kurztext und Vorschaubild je Projekt aus content.js (braucht Node; ohne Node bleiben die allgemeinen Texte)."""
+    code = ("global.window={};require(process.argv[1]);const o={};for(const p of window.CONTENT.projects)"
+            "o[p.id]={title:p.title,tagline:p.de.tagline,image:(p.preview.stills||[p.preview.pan])[0]};console.log(JSON.stringify(o))")
+    try:
+        return json.loads(subprocess.run(["node", "-e", code, str(PORTFOLIO / "content.js")], capture_output=True, text=True, check=True).stdout)
+    except (OSError, subprocess.CalledProcessError) as e:
+        print("Hinweis: Projekttexte fürs Teilen nicht gelesen:", e)
+        return {}
+
+
+INFO = projects()
+TITLES = {"match": "Über mich", "chat": "Warum diese Seite", "about": "Lebenslauf", "impressum": "Impressum", "datenschutz": "Datenschutz"}
+
+
 def page(kind, root, project=None, legal=None):
+    info = INFO.get(project, {})
+    name = info.get("title") or TITLES.get(legal or kind)
+    title = f"{name} – Thomas Wordenbeck" if name else "Thomas Wordenbeck"
+    description = html.escape(f"{info['tagline']}. Ein Projekt von Thomas Wordenbeck.".replace("..", ".") if info else DESCRIPTION)
+    image = info.get("image", "img/ueber-mich/headshot.jpg")
+    title = html.escape(title)
     match = kind == "match"
     chat = kind == "chat"
     # Match-Karte ohne glas-pages.css (Klassen wie .nums würden sich sonst überschneiden)
@@ -56,15 +80,15 @@ def page(kind, root, project=None, legal=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thomas Wordenbeck</title>
-<meta name="description" content="{DESCRIPTION}">
+<title>{title}</title>
+<meta name="description" content="{description}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Thomas Wordenbeck">
-<meta property="og:title" content="Thomas Wordenbeck">
-<meta property="og:description" content="{DESCRIPTION}">
-<meta property="og:image" content="{SITE}img/ueber-mich/headshot.jpg">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{SITE}{image}">
 <meta property="og:locale" content="de_DE">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="{"summary_large_image" if "spiele/" in image or "rolle" in image or "human" in image else "summary"}">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <script>{THEME_JS}</script>
 <meta name="color-scheme" content="dark light">

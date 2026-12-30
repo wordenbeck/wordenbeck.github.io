@@ -21,7 +21,7 @@
   el.href = `${ROOT}warum/`;
   el.setAttribute('aria-label', TEXT);
   el.innerHTML = `
-    <img class="frag-ava" src="${ROOT}img/ueber-mich/headshot.jpg" alt="" width="44" height="44">
+    <img class="frag-ava" src="${ROOT}img/kachel/avatar.webp" alt="" width="44" height="44">
     <span class="frag-msg" aria-hidden="true"><span class="frag-bub">
       <b>Thomas</b>
       <span class="frag-line"><span class="frag-typing"><i></i><i></i><i></i></span><span class="frag-txt">${esc(TEXT)}</span></span>

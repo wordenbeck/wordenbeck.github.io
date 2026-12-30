@@ -30,13 +30,15 @@
   // Vorschaubilder: Handy-Standbilder oder ein langer Website-Screenshot.
   // HERO = ersetzt das erste Standbild (Mahlzeit: Startseite mit Rezeptfoto, Foto: Sara Dubler / Unsplash)
   const HERO = { mahlzeit: 'img/v2/mahlzeit-rezept-foto.jpg' };
-  const images = p => (p.preview.stills || [p.preview.pan]).map((s, k) => ROOT + (k === 0 && HERO[p.id] || s));
+  // Startseite: verkleinerte Fassungen aus img/kachel/ (erzeugt von _build/make-thumbs.py)
+  const small = s => ROOT + 'img/kachel/' + s.replace(/^img\//, '').replace(/\//g, '-').replace(/\.jpg$/, '.webp');
+  const images = p => (p.preview.stills || [p.preview.pan]).map((s, k) => small(k === 0 && HERO[p.id] || s));
   // Mehrere Screens je Projekt (für Explosionsdarstellung und Karussell)
   const LAYERS = {
     vuca: ['img/vuca-home.jpg', 'img/vuca-archiv.jpg', 'img/vuca-folge.jpg', 'img/vuca-transkript.jpg'],
     zirkus: ['img/zirkus-home.jpg', 'img/zirkus-1.jpg', 'img/zirkus-spenden.jpg'],
   };
-  const layers = p => LAYERS[p.id] ? LAYERS[p.id].map(s => ROOT + s) : images(p);
+  const layers = p => LAYERS[p.id] ? LAYERS[p.id].map(small) : images(p);
   const status = p => C[lang].status[p.status];
   const extra = {
     de: { madeWith: 'Gebaut mit', variants: 'Varianten', next: 'Nächstes Projekt', chapters: 'Kapitel', status: 'Status', stack: 'Technik', site: 'Website', open: 'Projekt öffnen', all: 'Alle Projekte', home: 'Start', prev: 'Zurück', fwd: 'Weiter' },

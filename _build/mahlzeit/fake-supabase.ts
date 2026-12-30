@@ -45,6 +45,7 @@ function seedSlots(weekplanId: string) {
 
 class Query implements PromiseLike<any> {
   private filters: [string, any][] = [];
+  private oneOf: [string, any[]][] = [];
   private orders: [string, boolean][] = [];
   private max: number | null = null;
   private mode: 'select' | 'insert' | 'update' | 'upsert' | 'delete' = 'select';
@@ -66,12 +67,13 @@ class Query implements PromiseLike<any> {
   }
   delete() { this.mode = 'delete'; return this; }
   eq(col: string, val: any) { this.filters.push([col, val]); return this; }
+  in(col: string, vals: any[]) { this.oneOf.push([col, vals]); return this; }
   order(col: string, opts?: { ascending?: boolean }) { this.orders.push([col, opts?.ascending !== false]); return this; }
   limit(n: number) { this.max = n; return this; }
   single() { this.one = 'single'; return this; }
   maybeSingle() { this.one = 'maybe'; return this; }
 
-  private match(r: Row) { return this.filters.every(([c, v]) => r[c] === v); }
+  private match(r: Row) { return this.filters.every(([c, v]) => r[c] === v) && this.oneOf.every(([c, vs]) => vs.includes(r[c])); }
 
   private run(): { data: any; error: any } {
     const rows = db[this.table];
@@ -127,6 +129,8 @@ export const supabase: any = {
   channel: () => channel,
   removeChannel: () => {},
   auth: {
+    getSession: async () => ({ data: { session: { user: USER } }, error: null }),
+    onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
     getUser: async () => ({ data: { user: USER }, error: null }),
     signInAnonymously: async () => ({ data: { user: USER }, error: null }),
     signOut: async () => ({ error: null }),

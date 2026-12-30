@@ -268,7 +268,7 @@ window.CONTENT = {
           "Aus dem Wochenplan entsteht die Einkaufsliste, mit Export nach Bring.",
           "Beim Kochen führt die App Schritt für Schritt durchs Rezept.",
         ],
-        highlights: [["Rezepte aus Instagram", "Link einfügen oder direkt aus Instagram teilen. Daraus wird ein sauberes Rezept."], ["Woche planen", "Rezepte mit einem Tipp auf die Wochentage legen."], ["Einkaufsliste von allein", "Alle Zutaten der Woche zusammengerechnet, Portionen anpassbar, Export nach Bring."], ["Kochmodus", "Schritt für Schritt, mit Timern, die aus dem Rezepttext erkannt werden."], ["Für den ganzen Haushalt", "Mehrere Geräte, ein gemeinsamer Plan. Änderungen erscheinen sofort überall."]],
+        highlights: [["Rezepte aus Instagram", "Link einfügen oder direkt aus Instagram teilen. Daraus wird ein sauberes Rezept."], ["Woche planen", "Rezepte mit einem Tipp auf die Wochentage legen."], ["Einkaufsliste von allein", "Alle Zutaten der Woche zusammengerechnet und nach Abteilung sortiert, Export nach Bring."], ["Kochmodus", "Schritt für Schritt, mit Timern, die aus dem Rezepttext erkannt werden."], ["Für den ganzen Haushalt", "Mehrere Geräte, ein gemeinsamer Plan. Änderungen erscheinen sofort überall."]],
         tech: [["Aufbau", "React mit TypeScript und Vite, als App installierbar (PWA), gehostet auf Vercel."], ["Daten und Sync", "Supabase mit anonymem Login, ganz ohne Registrierung. Ein Haushalt ist ein gemeinsamer Bereich mit Beitrittscode; die Datenbank trennt die Haushalte sauber voneinander und synchronisiert Änderungen live zwischen den Geräten."], ["Rezept-Import", "Eine Serverfunktion liest Text und Vorschaubild des Reels aus und schickt sie mit einem Parser-Prompt an Gemini. Zurück kommt ein strukturiertes Rezept: Zutaten mit Menge, Einheit und Hinweis, Schritte, Zeit und Schwierigkeit. Ist das Modell überlastet, versucht sie es bis zu dreimal; lässt sich der Text nicht lesen, kann man ihn selbst einfügen."], ["Teilen aus Instagram", "Als installierte App meldet sich Mahlzeit beim Handy als Teilen-Ziel an. Ein Reel lässt sich so direkt aus Instagram an Mahlzeit schicken."], ["Einkaufsliste", "Gleiche Zutaten werden über alle Rezepte nach Name und Einheit zusammengezählt und auf die gewählten Portionen umgerechnet. Gewürze ohne Mengenangabe stehen gesammelt am Ende."], ["Export nach Bring", "Eine kleine Serverfunktion stellt die Liste im Rezept-Format bereit, das die Bring-App über einen Link einliest."]],
         text:
           "Nach den Kalorien rückte etwas anderes in den Fokus: Mahlzeiten konsequent planen und den großen Einkauf vorher durchdenken. Mahlzeit plant die Woche, macht daraus die Einkaufsliste und exportiert sie in Listen-Apps wie Bring. Die Rezepte stammen aus bestimmten Ernährungskonzepten und von Instagram: Link einfügen, die KI liest das Rezept aus dem Reel und bringt es in Form. So baut jeder Haushalt seine eigene Sammlung auf. Beim Kochen führt die App Schritt für Schritt durch das Rezept.",
@@ -282,7 +282,7 @@ window.CONTENT = {
           "The weekly plan becomes a shopping list, with export to Bring.",
           "While cooking, the app guides you through the recipe step by step.",
         ],
-        highlights: [["Recipes from Instagram", "Paste a link or share straight from Instagram. It becomes a clean recipe."], ["Plan the week", "Drop recipes into the week with a single tap."], ["Shopping list on autopilot", "All ingredients of the week added up, portions adjustable, export to Bring."], ["Cooking mode", "Step by step, with timers detected from the recipe text."], ["For the whole household", "Several devices, one shared plan. Changes show up everywhere instantly."]],
+        highlights: [["Recipes from Instagram", "Paste a link or share straight from Instagram. It becomes a clean recipe."], ["Plan the week", "Drop recipes into the week with a single tap."], ["Shopping list on autopilot", "All ingredients of the week added up and sorted by aisle, export to Bring."], ["Cooking mode", "Step by step, with timers detected from the recipe text."], ["For the whole household", "Several devices, one shared plan. Changes show up everywhere instantly."]],
         tech: [["Setup", "React with TypeScript and Vite, installable as an app (PWA), hosted on Vercel."], ["Data and sync", "Supabase with anonymous login, no sign-up needed. A household is a shared space with a join code; the database keeps households cleanly separated and syncs changes live between devices."], ["Recipe import", "A server function reads the reel's text and thumbnail and sends them with a parser prompt to Gemini. Back comes a structured recipe: ingredients with amount, unit and note, steps, time and difficulty. If the model is overloaded it retries up to three times; if the text can't be read, you can paste it yourself."], ["Share from Instagram", "Once installed, Mahlzeit registers as a share target on the phone, so a reel can be sent straight from Instagram."], ["Shopping list", "Identical ingredients are added up across all recipes by name and unit and scaled to the chosen portions. Spices without an amount are listed together at the end."], ["Export to Bring", "A small server function provides the list in a recipe format that the Bring app imports via a link."]],
         text:
           "After calories, my focus shifted: planning meals consistently and thinking through the big weekly shop in advance. Mahlzeit plans the week, turns it into a shopping list and exports it to list apps such as Bring. Recipes come from specific diet concepts and from Instagram: paste a link, AI reads the recipe from the reel and puts it into shape. Every household builds up its own collection. While cooking, the app guides you through each recipe step by step.",
@@ -514,6 +514,46 @@ window.CONTENT = {
         tech: [["Setup", "A single HTML file with Three.js, no build step, on GitHub Pages. After the first load it also works offline (PWA)."], ["Driving physics", "Custom physics with a fixed time step: trajectory, rolling resistance, ramps, oil and boost pads."], ["Sound engine", "Web Audio with reverb, echo and a compressor. Every sound is built from several layers, without any sound files."], ["Tuned by autopilot", "An autopilot plays the whole game and does its own shopping. That's how prices and coins are tuned so you reach the finish in 15 to 20 minutes."]],
         text:
           "Schrottschleuder comes from the same sick days as Lochfrass!. Here too, the original on the iPad was full of ads and made you grind for a long time before you got anywhere. My version has a scrapyard as the track and a car you upgrade run by run until it flies over the finish line on rockets.",
+      },
+    },
+    {
+      id: "ohr",
+      icon: '<g transform="scale(.375)" stroke-width="4.8"><path d="M19 26a14.5 14.5 0 1 1 25.6 9.3c-3.4 4-7.1 5.2-8.6 9.4M27.9 26.9a5.8 5.8 0 1 1 9.4 3.9"/><circle cx="34.5" cy="52" r="3.6" fill="currentColor" stroke="none"/></g>',
+      title: "Ohrakel",
+      status: "live",
+      tint: "#ece4d6", accent: "#ffb347",
+      preview: { device: "desktop", stills: ["img/spiele/oh-1-zug.jpg", "img/spiele/oh-2-buzzer.jpg", "img/spiele/oh-3-aufgedeckt.jpg", "img/spiele/oh-4-platte.jpg"] },
+      stack: ["HTML", "CSS", "JavaScript", "Web Audio", "Claude Code"],
+      demo: { src: "demos/ohrakel/index.html", device: "desktop", width: 1180, height: 760 },
+      de: {
+        tagline: "Musik raten, ohne das Handy umzudrehen",
+        chapters: ["Song hören", "Einordnen", "Dagegenhalten", "Auflösen", "Platte"],
+        captions: [
+          "Ein Song läuft, Titel und Interpret bleiben verdeckt. Das Radio leuchtet in der Farbe des Teams, das dran ist.",
+          "Vor oder nach 1983? Das Team schiebt die Karte an die richtige Stelle in seiner Zeitleiste.",
+          "Wer anderer Meinung ist, haut auf den Buzzer und setzt einen Chip auf eine andere Lücke.",
+          "Die Nadel sucht das Jahr. Erst dann dreht sich die Karte um.",
+          "Wer mag, tauscht das Radio gegen einen Plattenspieler mit Plattenkiste.",
+        ],
+        highlights: [["Nichts verrät den Song", "Kein Code, kein Scannen, kein Handy umdrehen. Titel und Interpret erscheinen erst beim Auflösen."], ["Ein iPad in der Tischmitte", "Alle spielen am selben Gerät. Welches Team dran ist, sieht man an der Farbe."], ["Buzzer und Chips", "Bis zu vier Teams. Wer dagegenhält und recht hat, schnappt sich die Karte."], ["Über 700 bekannte Songs", "Von den 70ern bis heute, die Jahrzehnte lassen sich einzeln wählen."], ["Radio oder Plattenspieler", "Zwei Geräte zur Auswahl. Auf der Platte kann man sogar scratchen."]],
+        tech: [["Aufbau", "Eine einzige HTML-Datei ohne Framework und ohne Build-Schritt, auf GitHub Pages."], ["Musik", "Kurze Hörproben von Deezer, ohne Anmeldung. Der nächste Song wird schon geladen, während noch geraten wird."], ["Geräte aus CSS", "Radio, Drehknopf und Plattenspieler sind keine Bilder, sondern gezeichnet mit Verläufen und Schatten."], ["Bewegung mit Zweck", "Animationen zeigen, was gerade passiert. Wer am Gerät weniger Bewegung eingestellt hat, spielt ohne."], ["Ton ohne Dateien", "Buzzer, Ticken und Kratzen entstehen per Web Audio im Browser."]],
+        text:
+          "Beim bekannten Kartenspiel mit App nervt mich eins: Man scannt einen Code und muss dann das Handy umdrehen, damit niemand den Titel sieht. Ohrakel kommt ohne Karten und ohne Scannen aus. Ein iPad liegt in der Tischmitte, ein Song läuft, und das Team ordnet ihn in seine Zeitleiste ein. Es sollte aussehen wie ein echtes Gerät auf dem Tisch, darum gibt es ein Radio und einen Plattenspieler.",
+      },
+      en: {
+        tagline: "Guess the music without flipping your phone",
+        chapters: ["Listen", "Place it", "Challenge", "Reveal", "Turntable"],
+        captions: [
+          "A song plays while title and artist stay hidden. The radio glows in the colour of the team whose turn it is.",
+          "Before or after 1983? The team slides the card into the right spot on its timeline.",
+          "Anyone who disagrees hits the buzzer and places a chip on a different gap.",
+          "The needle searches for the year. Only then does the card flip.",
+          "If you like, swap the radio for a turntable with a crate of records.",
+        ],
+        highlights: [["Nothing gives the song away", "No code, no scanning, no phone to flip. Title and artist only appear at the reveal."], ["One iPad in the middle", "Everyone plays on the same device. The colour shows whose turn it is."], ["Buzzers and chips", "Up to four teams. Challenge the others, be right, and the card is yours."], ["More than 700 well-known songs", "From the 70s to today, and you can pick the decades."], ["Radio or turntable", "Two devices to choose from. You can even scratch the record."]],
+        tech: [["Setup", "A single HTML file with no framework and no build step, on GitHub Pages."], ["Music", "Short previews from Deezer, no login needed. The next song loads while you are still guessing."], ["Devices made of CSS", "Radio, dial and turntable are not images. They are drawn with gradients and shadows."], ["Motion with a purpose", "Animations show what is happening. Anyone who has reduced motion enabled plays without them."], ["Sound without files", "Buzzers, ticks and scratches are generated in the browser with Web Audio."]],
+        text:
+          "One thing bugs me about the well-known card game with its app: you scan a code and then have to flip the phone so nobody sees the title. Ohrakel needs no cards and no scanning. An iPad sits in the middle of the table, a song plays, and the team places it on its timeline. It was meant to look like a real device on the table, so there is a radio and a turntable.",
       },
     },
   ],

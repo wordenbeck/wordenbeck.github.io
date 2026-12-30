@@ -149,7 +149,7 @@ window.DEMO_SCRIPTS = {
     return {
       setup: async p => {
         imported = null;
-        try { p.w.localStorage.removeItem('mahlzeit:liste:checked'); } catch (e) {}
+        try { const ls = p.w.localStorage; Object.keys(ls).filter(k => k.startsWith('mz-cache:') || k === 'mahlzeit:liste:checked').forEach(k => ls.removeItem(k)); } catch (e) {}
       },
       chapters: [
         { // Instagram-Link einfügen → KI liest das Rezept
@@ -192,7 +192,7 @@ window.DEMO_SCRIPTS = {
             await p.find('.liste__check');
             await p.wait(900);
             for (const i of [0, 2, 3, 6]) {
-              const btn = p.d.querySelectorAll('.liste__check')[i];
+              const btn = p.d.querySelectorAll('.liste__row')[i];
               if (btn) { await p.tap(btn); await p.wait(650); }
             }
           },
@@ -358,6 +358,54 @@ window.DEMO_SCRIPTS = {
   // ------------------------------------------------------------------ Spiele (Standbilder mit langsamer Kamerafahrt)
   loch: { chapters: [0, 1, 2, 3, 4].map(n => ({ dur: 6500, run: async p => { await p.call(`showPage(${n})`); } })) },
   schleuder: { chapters: [0, 1, 2, 3, 4].map(n => ({ dur: 6000, run: async p => { await p.call(`showPage(${n})`); } })) },
+
+  // ------------------------------------------------------------------ Ohrakel (echte App mit fester Songfolge, ohne Ton und Netz)
+  ohr: (() => {
+    const has = (p, sel) => [...p.d.querySelectorAll(sel)].some(e => e.getClientRects().length && !e.disabled);
+    const until = async (p, sel, ms = 9000) => { for (let i = 0; i < ms / 100; i++) { if (has(p, sel)) return; await p.wait(100); } throw new Error('Nicht bereit: ' + sel); };
+    const key = (p, el, k) => el.dispatchEvent(new p.w.KeyboardEvent('keydown', { key: k, bubbles: true }));
+    const down = (p, el) => { const b = el.getBoundingClientRect(); p.ripple(b.left + b.width / 2, b.top + b.height / 2); el.dispatchEvent(new p.w.PointerEvent('pointerdown', { bubbles: true, pointerId: 1, isPrimary: true })); };
+    const board = async p => { if (has(p, '#setup [data-a="start"]')) p.d.querySelector('#setup [data-a="start"]').click(); await until(p, '#game .play'); };
+    // Karte liegt (rechts neben 1983), noch nicht festgelegt
+    const placed = async (p, slow) => {
+      await board(p);
+      if (has(p, '[data-a="lock"]')) return;
+      const nc = p.d.getElementById('nc');
+      await until(p, '#nc');
+      for (const k of ['ArrowRight', 'ArrowLeft', 'ArrowLeft']) { key(p, nc, k); await p.wait(slow ? 750 : 60); }
+      await until(p, '[data-a="lock"]');
+    };
+    const locked = async p => { if (has(p, '.bz.armed, #axis .chip, [data-a="reveal"]')) return; await placed(p); p.d.querySelector('[data-a="lock"]').click(); await until(p, '.bz.armed'); };
+    return {
+      setup: async p => { try { const ls = p.w.localStorage; Object.keys(ls).filter(k => k.startsWith('demo-rj-')).forEach(k => ls.removeItem(k)); } catch (e) {} },
+      chapters: [
+        { // Song läuft, das Radio leuchtet in der Teamfarbe
+          dur: 8500,
+          run: async p => { await p.find('#setup, #game', null, 8000); await p.wait(1100); if (has(p, '#setup [data-a="start"]')) await p.tap('#setup [data-a="start"]'); await until(p, '#game .play'); await p.wait(1300); await p.tap('#rx .play'); },
+        },
+        { // Karte in die Zeitleiste schieben und festlegen
+          dur: 8000,
+          run: async p => { await placed(p, true); await p.wait(1100); await p.tap('[data-a="lock"]'); },
+        },
+        { // Anderes Team buzzert und setzt seinen Chip auf eine andere Lücke
+          dur: 7500,
+          run: async p => { await locked(p); await p.wait(700); down(p, p.d.querySelector('[data-bz="1"]')); await p.wait(2200); await p.tap(p.d.querySelectorAll('.notch')[2] || '.notch'); },
+        },
+        { // Die Nadel sucht das Jahr, dann dreht sich die Karte um
+          dur: 9000,
+          run: async p => { await locked(p); await until(p, '[data-a="reveal"]'); await p.wait(500); await p.tap('[data-a="reveal"]'); },
+        },
+        { // Zweites Gerät: Plattenspieler mit Plattenkiste
+          dur: 11000,
+          run: async p => {
+            await board(p); if (has(p, '[data-a="next"]')) { await p.tap('[data-a="next"]'); await p.wait(1500); }
+            p.d.getElementById('gear').click(); await p.wait(900); await p.tap('#sheet .seg label', 'Platte'); await p.wait(900); p.d.getElementById('sheet').close();
+            await p.wait(700); await until(p, '#tt .play'); await p.tap('#tt .play');
+          },
+        },
+      ],
+    };
+  })(),
 
   // ------------------------------------------------------------------ rolle. (echte App im Demo-Modus mit Beispieldaten)
   // Die App hat eine strenge Sicherheitsregel ohne eval – deshalb nur Klicks, kein p.call.

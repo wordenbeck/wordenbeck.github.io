@@ -9,7 +9,7 @@
   // Bauteile, die aus dem obersten App-Screen herausgehoben werden (Pixel im Originalbild, W = Bildbreite)
   const POPS = {
     kalo:     { W: 600, parts: [[58, 234, 212, 212, 'circle'], [24, 508, 552, 260]] },
-    mahlzeit: { W: 600, parts: [[26, 192, 548, 484], [308, 833, 266, 115]] },
+    mahlzeit: { W: 600, parts: [[26, 187, 548, 486], [307, 834, 267, 118]] },
     punkte:   { W: 600, parts: [[30, 142, 542, 130], [30, 488, 542, 392]] },
   };
 
@@ -31,7 +31,7 @@
     const phone = p.preview.device === 'phone';
     const label = (p.url || '').replace(/^https?:\/\//, '') || p.title;
     return `<div class="xs"><div class="stack" style="--n:${ls.length}">${ls.map((s, k) => `<div class="ly" style="--k:${k}">
-      ${phone ? iphone(`<img class="on" src="${s}" alt="">${k === 0 ? holes(p) : ''}`) : browser(`<img src="${s}" alt="">`, k === 0 ? label : '')}
+      ${phone ? iphone(`<img class="on" src="${s}" alt="" loading="lazy" decoding="async">${k === 0 ? holes(p) : ''}`) : browser(`<img src="${s}" alt="" loading="lazy" decoding="async">`, k === 0 ? label : '')}
       ${k === 0 ? pops(p) : ''}</div>`).join('')}</div></div>`;
   };
 
@@ -44,10 +44,12 @@
   function carousel() {
     if (calm) return;
     const phones = [...document.querySelectorAll('.fp')];
+    let onScreen = true;   // läuft nur, solange die Szene zu sehen ist
+    new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe(document.querySelector('.scene'));
     // Erst nach dem Einflug starten, damit sich beides nicht überlagert
     setTimeout(() => {
       setInterval(() => {
-        if (document.hidden) return;
+        if (document.hidden || !onScreen) return;
         phones.forEach(fp => { fp.classList.add('moving'); fp.dataset.pos = (+fp.dataset.pos + 1) % 3; });
       }, 4000);
     }, 2000);
@@ -59,7 +61,7 @@
         <section class="hero">
           <div class="hero-text">
             <a class="me" href="${PAGES.about}" aria-label="${lang === 'en' ? 'About me' : 'Über mich'}">
-              <img class="ava" src="${ROOT}img/ueber-mich/headshot.jpg" alt="" width="88" height="88">
+              <img class="ava" src="${ROOT}img/kachel/avatar.webp" alt="" width="88" height="88">
               <img class="pen" src="${ROOT}favicon.svg" alt="" width="30" height="30">
             </a>
             <h1><span data-k="name"></span><em data-k="role"></em></h1>
