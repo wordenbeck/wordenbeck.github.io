@@ -23,9 +23,7 @@ V = time.strftime("%Y%m%d%H%M%S")
 
 # Sicherheitsregel für den Browser (Content Security Policy): Skripte, Bilder, Schriften und Demos nur von der
 # eigenen Seite. Das kleine Skript im Kopf (Hell/Dunkel) ist über seinen Fingerabdruck (Hash) freigegeben.
-# Look „Bühne“ (assets/buehne.css) startet hell und merkt sich Hell/Dunkel getrennt vom ruhigen Look
-THEME_JS = ("try{var h=document.documentElement,b=localStorage.getItem('look')=='buehne';if(b)h.dataset.look='buehne';"
-            "h.dataset.theme=localStorage.getItem(b?'theme-buehne':'theme')||(b?'light':'dark')}catch(e){}")
+THEME_JS = "try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}"
 CSP = ("default-src 'self'; script-src 'self' 'sha256-" +
        base64.b64encode(hashlib.sha256(THEME_JS.encode()).digest()).decode() +
        "'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self'; "
@@ -72,7 +70,6 @@ def page(kind, root, project=None, legal=None):
     js = (["ueber-mich/profil.js", "ueber-mich/match.js", "ueber-mich/weiter.js"] if match else
           ["warum/chat.js"] if chat else ["recht.js"] if legal else
           ["app.js"] + (["frag-mich.js"] if kind in ("home", "project") else []))
-    links += f'\n<link rel="stylesheet" href="{root}assets/buehne.css?v={V}">'
     scripts = "\n".join(f'<script src="{root}assets/{j}?v={V}"></script>' for j in js)
     kind = "about" if match else "story" if chat else kind
     demo = (f'<script src="{root}demo-player.js?v={V}"></script>\n<script src="{root}demo-scripts.js?v={V}"></script>\n'

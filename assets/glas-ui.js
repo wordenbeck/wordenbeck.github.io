@@ -20,7 +20,6 @@
         </div>
         <a href="${PAGES.why}" data-k="nav.why"${page === 'story' ? ' aria-current="page"' : ''}></a>
         <a href="${PAGES.about}" data-k="nav.about"${page === 'about' ? ' aria-current="page"' : ''}></a>
-        <button class="look-btn" type="button" data-look-toggle></button>
         <button class="theme-btn" id="theme-btn" type="button"></button>
         <div class="lang"><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button></div>
       </nav>
@@ -35,45 +34,7 @@
       b.innerHTML = dark ? ICON.sun : ICON.moon;
       b.setAttribute('aria-label', t('nav.theme')); b.title = t('nav.theme');
     };
-    b.addEventListener('click', () => { html.dataset.theme = html.dataset.theme === 'light' ? 'dark' : 'light'; store(themeKey(), html.dataset.theme); paint(); });
-    paint();
-    document.addEventListener('look', paint);
-  }
-
-  // Look: „ruhig“ (Standard) oder „buehne“ (assets/buehne.css). Knopf im Kopf aller Seiten, dazu Umschalter über den Projekten.
-  // Beide Looks nutzen dasselbe HTML, darum wechselt er sofort und ohne Neuladen.
-  const themeKey = () => document.documentElement.dataset.look === 'buehne' ? 'theme-buehne' : 'theme';
-  const LOOK_ICON = {
-    gross: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>',
-    klein: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10h-5V5M14 10l6-6M5 14h5v5M10 14l-6 6"/></svg>',
-  };
-  function lookButtons() {
-    const html = document.documentElement;
-    const isStage = () => html.dataset.look === 'buehne';
-    const paint = () => {
-      const on = isStage();
-      document.querySelectorAll('[data-look-toggle]').forEach(b => {
-        const label = on ? t('nav.lookCalm') : t('nav.lookStage');
-        b.innerHTML = on ? LOOK_ICON.klein : LOOK_ICON.gross; b.setAttribute('aria-label', label); b.title = label;
-      });
-      document.querySelectorAll('[data-look-set]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.lookSet === 'buehne') === on));
-    };
-    const set = (stage, btn) => {
-      if (stage === isStage()) return;
-      const apply = () => {
-        const y = btn.getBoundingClientRect().top;
-        if (stage) html.dataset.look = 'buehne'; else delete html.dataset.look;
-        store('look', stage ? 'buehne' : 'ruhig');
-        html.dataset.theme = store(themeKey()) || (stage ? 'light' : 'dark');
-        paint();
-        document.dispatchEvent(new Event('look'));
-        // Der gedrückte Knopf bleibt an seiner Stelle, auch wenn der Kopfbereich höher oder flacher wird
-        window.scrollBy({ top: btn.getBoundingClientRect().top - y, behavior: 'instant' });
-      };
-      document.startViewTransition && !calm ? document.startViewTransition(apply) : apply();
-    };
-    document.querySelectorAll('[data-look-toggle]').forEach(b => b.addEventListener('click', () => set(!isStage(), b)));
-    document.querySelectorAll('[data-look-set]').forEach(b => b.addEventListener('click', () => set(b.dataset.lookSet === 'buehne', b)));
+    b.addEventListener('click', () => { html.dataset.theme = html.dataset.theme === 'light' ? 'dark' : 'light'; store('theme', html.dataset.theme); paint(); });
     paint();
   }
 
@@ -116,7 +77,6 @@
     app.innerHTML = `<div class="ambient ${ambient}" aria-hidden="true"></div>${header()}${html}${footer()}`;
     fill();
     themeButton();
-    lookButtons();
     menu();
     // Einblenden starten – per Timer, damit es auch in Hintergrund-Tabs (ohne Bild-Rendering) passiert
     setTimeout(() => document.body.classList.add('loaded'), 30);
@@ -156,7 +116,7 @@
           <div class="p-open">${head}${body}</div>
           <div class="others">
             <h2 data-k="labels.more"></h2>
-            <div class="o-grid">${others.map(o => `<a class="o p-${o.id}" href="${url(o)}" style="--accent:${o.accent}"><span class="ci">${icon(o, 16)}</span><span>${esc(o.title)}</span></a>`).join('')}</div>
+            <div class="o-grid">${others.map(o => `<a class="o" href="${url(o)}" style="--accent:${o.accent}"><span class="ci">${icon(o, 16)}</span><span>${esc(o.title)}</span></a>`).join('')}</div>
           </div>
         </aside>
       </main>`, 'tinted');

@@ -25,14 +25,6 @@
     `<span class="hole${shape ? ' ' + shape : ''}" style="left:${x / 6}%;top:${y / 12.98}%;width:${w / 6}%;height:${h / 12.98}%;`
     + `background-image:url('${ROOT}img/v2/blur/${p.id}.jpg');background-size:${600 / w * 100}% auto;background-position:${x / (600 - w) * 100}% ${y / (1298 - h) * 100}%"></span>`).join('');
 
-  // Titel mit weicher Trennstelle bzw. zwei Teilen: Der Look „Bühne“ setzt sie größer und zweifarbig
-  const SPLIT = { rolle: 5, schleuder: 7 }, SHY = { zirkus: 6, punkte: 6 };
-  const title = p => {
-    const a = SPLIT[p.id], s = SHY[p.id];
-    if (a) return `<span class="t t1">${esc(p.title.slice(0, a))}</span><span class="t t2">${esc(p.title.slice(a))}</span>`;
-    return s ? `${esc(p.title.slice(0, s))}&shy;${esc(p.title.slice(s))}` : esc(p.title);
-  };
-
   // Turm: Ebene 0 = oberster Screen, darunter die weiteren Screens des Projekts
   const tower = p => {
     const ls = layers(p).slice(0, 4);
@@ -83,14 +75,13 @@
           <div class="scene" aria-hidden="true"><div class="rig">${heroPhones()}</div></div>
         </section>
         <section class="xworks" id="projekte">
-          <div class="xhead"><h2 data-k="labels.projects"></h2>
-            <div class="look-seg" role="group" aria-label="${lang === 'en' ? 'Look of this page' : 'Look der Seite'}"><button type="button" data-look-set="ruhig" data-k="labels.lookCalm"></button><button type="button" data-look-set="buehne" data-k="labels.lookStage"></button></div></div>
+          <h2 data-k="labels.projects"></h2>
           <div class="xgrid">
             ${projects.map(p => `
             <a class="xt glass d-${p.preview.device} p-${p.id}" href="${url(p)}" style="--accent:${p.accent}">
               <div class="xt-text">
                 <div class="xt-top"><span class="ci">${icon(p, 18)}</span><span class="st s-${p.status}">${status(p)}</span></div>
-                <h3>${title(p)}</h3>
+                <h3>${esc(p.title)}</h3>
                 <p>${esc(p.tagline)}</p>
                 <span class="go"><span data-k="labels.open"></span>${ICON.arrow}</span>
               </div>

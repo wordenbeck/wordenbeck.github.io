@@ -6,23 +6,23 @@ window.CONTENT = {
   linkedin: "https://www.linkedin.com/in/thomas-wordenbeck/",
 
   de: {
-    nav: { work: "Projekte", backBtn: "Zurück", why: "Warum diese Seite", about: "Über mich", back: "Alle Projekte", theme: "Hell/Dunkel umschalten", lookStage: "Mehr Bühne für die Projekte", lookCalm: "Ruhige Ansicht", all: "Alle Projekte ansehen" },
+    nav: { work: "Projekte", backBtn: "Zurück", why: "Warum diese Seite", about: "Über mich", back: "Alle Projekte", theme: "Hell/Dunkel umschalten", all: "Alle Projekte ansehen" },
     name: "Thomas Wordenbeck",
     role: "Product thinking. Hands-on building.",
     intro:
       "Ich denke seit vielen Jahren in Produkten. Jetzt habe ich endlich das Werkzeug, meine Ideen auch selbst umzusetzen. Hier zeige ich eine Auswahl davon: Produkte für den eigenen Alltag und für Menschen in meinem Umfeld.",
     status: { live: "Live", paused: "Pausiert" },
-    labels: { lookCalm: "Ruhig", lookStage: "Bühne", tabs: ["Worum es geht", "Highlights", "Technik"], visit: "Website ansehen", about: "Worum es geht", pause: "Pause", play: "Abspielen", more: "Weitere Projekte", linkedin: "LinkedIn-Profil", aboutLink: "Mehr zu mir", projects: "Projekte", discover: "Produkte entdecken", open: "Demo ansehen", why: "Warum es diese Seite gibt" },
+    labels: { tabs: ["Worum es geht", "Highlights", "Technik"], visit: "Website ansehen", about: "Worum es geht", pause: "Pause", play: "Abspielen", more: "Weitere Projekte", linkedin: "LinkedIn-Profil", aboutLink: "Mehr zu mir", projects: "Projekte", discover: "Produkte entdecken", open: "Demo ansehen", why: "Warum es diese Seite gibt" },
     description: "Produkte für den eigenen Alltag und für Menschen in meinem Umfeld – gebaut von Thomas Wordenbeck.",
   },
   en: {
-    nav: { work: "Projects", backBtn: "Back", why: "Why this site", about: "About me", back: "All projects", theme: "Toggle light/dark", lookStage: "Give the projects more stage", lookCalm: "Calm view", all: "See all projects" },
+    nav: { work: "Projects", backBtn: "Back", why: "Why this site", about: "About me", back: "All projects", theme: "Toggle light/dark", all: "See all projects" },
     name: "Thomas Wordenbeck",
     role: "Product thinking. Hands-on building.",
     intro:
       "I have been thinking in products for many years. Now I finally have the tools to build my own ideas. Here is a selection: products for my own everyday life and for people around me.",
     status: { live: "Live", paused: "Paused" },
-    labels: { lookCalm: "Calm", lookStage: "Stage", tabs: ["What it’s about", "Highlights", "Under the hood"], visit: "Visit website", about: "What it’s about", pause: "Pause", play: "Play", more: "More projects", linkedin: "LinkedIn profile", aboutLink: "More about me", projects: "Projects", discover: "Explore products", open: "View demo", why: "Why this site exists" },
+    labels: { tabs: ["What it’s about", "Highlights", "Under the hood"], visit: "Visit website", about: "What it’s about", pause: "Pause", play: "Play", more: "More projects", linkedin: "LinkedIn profile", aboutLink: "More about me", projects: "Projects", discover: "Explore products", open: "View demo", why: "Why this site exists" },
     description: "Products for my own everyday life and for people around me – built by Thomas Wordenbeck.",
   },
 
