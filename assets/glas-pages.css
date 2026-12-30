@@ -55,6 +55,7 @@
 .seg button[aria-selected=true] { color: #fff; }
 .thumb { position: absolute; left: 3px; top: 3px; bottom: 3px; border-radius: 99px; background: var(--blue); box-shadow: 0 1px 4px rgba(0,0,0,.25); transition: transform .4s var(--ease), width .4s var(--ease); }
 .panel { padding-top: 20px; min-height: 280px; }
+.lede + .lede { margin-top: 14px; }
 .lede { margin: 0; color: var(--text); font-size: 16px; line-height: 1.65; }
 /* Highlights als Kacheln (wie V1) */
 .hl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

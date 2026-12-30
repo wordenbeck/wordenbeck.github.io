@@ -6,23 +6,23 @@ window.CONTENT = {
   linkedin: "https://www.linkedin.com/in/thomas-wordenbeck/",
 
   de: {
-    nav: { work: "Projekte", backBtn: "Zurück", why: "Warum diese Seite", about: "Über mich", back: "Alle Projekte", theme: "Hell/Dunkel umschalten", all: "Alle Projekte ansehen" },
+    nav: { work: "Projekte", backBtn: "Zurück", why: "Warum diese Seite", about: "Über mich", back: "Alle Projekte", theme: "Hell/Dunkel umschalten", lookStage: "Mehr Bühne für die Projekte", lookCalm: "Ruhige Ansicht", all: "Alle Projekte ansehen" },
     name: "Thomas Wordenbeck",
     role: "Product thinking. Hands-on building.",
     intro:
       "Ich denke seit vielen Jahren in Produkten. Jetzt habe ich endlich das Werkzeug, meine Ideen auch selbst umzusetzen. Hier zeige ich eine Auswahl davon: Produkte für den eigenen Alltag und für Menschen in meinem Umfeld.",
     status: { live: "Live", paused: "Pausiert" },
-    labels: { tabs: ["Worum es geht", "Highlights", "Technik"], visit: "Website ansehen", about: "Worum es geht", pause: "Pause", play: "Abspielen", more: "Weitere Projekte", linkedin: "LinkedIn-Profil", aboutLink: "Mehr zu mir", projects: "Projekte", discover: "Produkte entdecken", open: "Demo ansehen", why: "Warum es diese Seite gibt" },
+    labels: { lookCalm: "Ruhig", lookStage: "Bühne", tabs: ["Worum es geht", "Highlights", "Technik"], visit: "Website ansehen", about: "Worum es geht", pause: "Pause", play: "Abspielen", more: "Weitere Projekte", linkedin: "LinkedIn-Profil", aboutLink: "Mehr zu mir", projects: "Projekte", discover: "Produkte entdecken", open: "Demo ansehen", why: "Warum es diese Seite gibt" },
     description: "Produkte für den eigenen Alltag und für Menschen in meinem Umfeld – gebaut von Thomas Wordenbeck.",
   },
   en: {
-    nav: { work: "Projects", backBtn: "Back", why: "Why this site", about: "About me", back: "All projects", theme: "Toggle light/dark", all: "See all projects" },
+    nav: { work: "Projects", backBtn: "Back", why: "Why this site", about: "About me", back: "All projects", theme: "Toggle light/dark", lookStage: "Give the projects more stage", lookCalm: "Calm view", all: "See all projects" },
     name: "Thomas Wordenbeck",
     role: "Product thinking. Hands-on building.",
     intro:
       "I have been thinking in products for many years. Now I finally have the tools to build my own ideas. Here is a selection: products for my own everyday life and for people around me.",
     status: { live: "Live", paused: "Paused" },
-    labels: { tabs: ["What it’s about", "Highlights", "Under the hood"], visit: "Visit website", about: "What it’s about", pause: "Pause", play: "Play", more: "More projects", linkedin: "LinkedIn profile", aboutLink: "More about me", projects: "Projects", discover: "Explore products", open: "View demo", why: "Why this site exists" },
+    labels: { lookCalm: "Calm", lookStage: "Stage", tabs: ["What it’s about", "Highlights", "Under the hood"], visit: "Visit website", about: "What it’s about", pause: "Pause", play: "Play", more: "More projects", linkedin: "LinkedIn profile", aboutLink: "More about me", projects: "Projects", discover: "Explore products", open: "View demo", why: "Why this site exists" },
     description: "Products for my own everyday life and for people around me – built by Thomas Wordenbeck.",
   },
 
@@ -526,7 +526,7 @@ window.CONTENT = {
       stack: ["HTML", "CSS", "JavaScript", "Web Audio", "Claude Code"],
       demo: { src: "demos/ohrakel/index.html", device: "desktop", width: 1180, height: 760 },
       de: {
-        tagline: "Musik raten, ohne das Handy umzudrehen",
+        tagline: "Im Team Songs raten und nach Jahr einordnen",
         chapters: ["Song hören", "Einordnen", "Dagegenhalten", "Auflösen", "Platte"],
         captions: [
           "Ein Song läuft, Titel und Interpret bleiben verdeckt. Das Radio leuchtet in der Farbe des Teams, das dran ist.",
@@ -538,10 +538,10 @@ window.CONTENT = {
         highlights: [["Nichts verrät den Song", "Kein Code, kein Scannen, kein Handy umdrehen. Titel und Interpret erscheinen erst beim Auflösen."], ["Ein iPad in der Tischmitte", "Alle spielen am selben Gerät. Welches Team dran ist, sieht man an der Farbe."], ["Buzzer und Chips", "Bis zu vier Teams. Wer dagegenhält und recht hat, schnappt sich die Karte."], ["Über 700 bekannte Songs", "Von den 70ern bis heute, die Jahrzehnte lassen sich einzeln wählen."], ["Radio oder Plattenspieler", "Zwei Geräte zur Auswahl. Auf der Platte kann man sogar scratchen."]],
         tech: [["Aufbau", "Eine einzige HTML-Datei ohne Framework und ohne Build-Schritt, auf GitHub Pages."], ["Musik", "Kurze Hörproben von Deezer, ohne Anmeldung. Der nächste Song wird schon geladen, während noch geraten wird."], ["Geräte aus CSS", "Radio, Drehknopf und Plattenspieler sind keine Bilder, sondern gezeichnet mit Verläufen und Schatten."], ["Bewegung mit Zweck", "Animationen zeigen, was gerade passiert. Wer am Gerät weniger Bewegung eingestellt hat, spielt ohne."], ["Ton ohne Dateien", "Buzzer, Ticken und Kratzen entstehen per Web Audio im Browser."]],
         text:
-          "Beim bekannten Kartenspiel mit App nervt mich eins: Man scannt einen Code und muss dann das Handy umdrehen, damit niemand den Titel sieht. Ohrakel kommt ohne Karten und ohne Scannen aus. Ein iPad liegt in der Tischmitte, ein Song läuft, und das Team ordnet ihn in seine Zeitleiste ein. Es sollte aussehen wie ein echtes Gerät auf dem Tisch, darum gibt es ein Radio und einen Plattenspieler.",
+          "Ein Song läuft, Titel und Interpret bleiben verdeckt. Das Team überlegt zusammen: Kam der vor oder nach „99 Luftballons“ raus? Dann schiebt es die Karte an die passende Stelle in seiner Zeitleiste. Wer richtig liegt, behält sie, und wer zuerst zehn Karten hat, gewinnt. Andere Teams können per Buzzer dagegenhalten.\n\nDer erste Entwurf ist auf dem Weg zu einem Spieleabend entstanden: Das Spiel hatten wir vergessen. Also habe ich es im Chat mit Claude nachgebaut, komplett per Spracheingabe, und danach Runde für Runde verbessert.\n\nVorbild war Hitster, umgebaut auf das, was ich brauche: keine Karten, kein Scannen und kein Handy, das man umdrehen muss, damit niemand den Titel sieht. Stattdessen liegt ein iPad in der Tischmitte und sieht aus wie ein Radio oder ein Plattenspieler.",
       },
       en: {
-        tagline: "Guess the music without flipping your phone",
+        tagline: "Guess songs as a team and sort them by year",
         chapters: ["Listen", "Place it", "Challenge", "Reveal", "Turntable"],
         captions: [
           "A song plays while title and artist stay hidden. The radio glows in the colour of the team whose turn it is.",
@@ -553,7 +553,7 @@ window.CONTENT = {
         highlights: [["Nothing gives the song away", "No code, no scanning, no phone to flip. Title and artist only appear at the reveal."], ["One iPad in the middle", "Everyone plays on the same device. The colour shows whose turn it is."], ["Buzzers and chips", "Up to four teams. Challenge the others, be right, and the card is yours."], ["More than 700 well-known songs", "From the 70s to today, and you can pick the decades."], ["Radio or turntable", "Two devices to choose from. You can even scratch the record."]],
         tech: [["Setup", "A single HTML file with no framework and no build step, on GitHub Pages."], ["Music", "Short previews from Deezer, no login needed. The next song loads while you are still guessing."], ["Devices made of CSS", "Radio, dial and turntable are not images. They are drawn with gradients and shadows."], ["Motion with a purpose", "Animations show what is happening. Anyone who has reduced motion enabled plays without them."], ["Sound without files", "Buzzers, ticks and scratches are generated in the browser with Web Audio."]],
         text:
-          "One thing bugs me about the well-known card game with its app: you scan a code and then have to flip the phone so nobody sees the title. Ohrakel needs no cards and no scanning. An iPad sits in the middle of the table, a song plays, and the team places it on its timeline. It was meant to look like a real device on the table, so there is a radio and a turntable.",
+          "A song plays while title and artist stay hidden. The team works it out together: did it come out before or after “99 Luftballons”? Then it slides the card into the right spot on its timeline. Get it right and you keep the card, and the first team to ten cards wins. Other teams can hit the buzzer and challenge.\n\nThe first draft came about on the way to a games night: we had forgotten the game. So I rebuilt it in a chat with Claude, entirely by voice, and then improved it round by round.\n\nThe inspiration was Hitster, reworked to fit what I need: no cards, no scanning and no phone to flip so that nobody sees the title. Instead, an iPad sits in the middle of the table and looks like a radio or a turntable.",
       },
     },
   ],
