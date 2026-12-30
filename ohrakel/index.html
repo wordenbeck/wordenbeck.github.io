@@ -305,12 +305,24 @@ dialog{max-width:580px}.sh{padding:22px 20px 12px 34px!important}.sb{padding:6px
 @media(min-width:700px){dialog[open]{animation:auf .22s ease-out!important}}@keyframes auf{from{opacity:0}}
 @media(min-width:1300px) and (min-height:900px){#game:has(#table.vorn) .read strong.s{font-size:calc(var(--dev)*.145)}}
 
-/* Zeichen: gefülltes Ohr, das Fragezeichen ist die Ohrmuschel */
-.mark{fill:none;stroke:none!important;--loch:var(--tc)}.mark .o{fill:currentColor}.mark :is(.h,.q){stroke:var(--loch);stroke-linecap:round;stroke-width:4.4}.mark .h{stroke-width:1.9;opacity:.5}.mark circle,.back .mark circle,.me .mark circle{fill:var(--loch)}
-.back .mark{height:calc(var(--ch)*.45)}.me .mark{height:80%}.me .mark .h{display:none}.me .mark .q{stroke-width:5}
-.kugel{height:58px;width:auto;flex:none;margin:-8px 0 -6px;filter:drop-shadow(0 3px 3px #0003)}#score h1{gap:12px}
+/* Zeichen: Ohr als Linie, das Fragezeichen ist die Ohrmuschel */
+.mark{stroke-width:5.2}.back .mark{height:calc(var(--ch)*.46)}.me .mark{stroke-width:6}
+.kugel{height:48px;width:48px;flex:none;border-radius:11px;box-shadow:0 1px 3px #0003}#score h1{gap:12px}
 #setup .btns .alt,#sfoot .alt{flex:1}#setup .btns .go,#sfoot .go{flex:1.6}
-@media(max-width:699px),(max-height:480px){.kugel{height:46px;margin:-4px 0}}
+@media(max-width:699px),(max-height:480px){.kugel{height:40px;width:40px}}
+/* Thema: nichts gewählt heißt alles gemischt */
+.thema{display:flex;gap:8px}.thema label{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 9px;border-radius:14px;font-size:16px;font-weight:600;background:var(--panel);box-shadow:0 1px 2px #0000001f,0 0 0 .5px #00000012;transition:background-color .18s,color .18s,transform .1s}.thema label:active{transform:scale(.97)}.thema svg.i{width:20px;height:20px;flex:none;color:var(--sub);transition:color .18s}
+.thema input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.thema label:has(:checked){background:var(--gut);color:#fff;box-shadow:inset 0 1px 0 #ffffff40,0 1px 3px #0003}.thema label:has(:checked) svg.i{color:#fff}.thema label:has(:focus-visible){outline:3px solid #0a7aff;outline-offset:2px}
+@media(max-width:699px){.thema label{font-size:15px;gap:5px;padding:0 6px;min-height:46px}.thema svg.i{width:18px;height:18px}#setup{gap:12px!important}#setup section{gap:6px!important}.start .rx{grid-template-rows:88px!important}}
+@media(min-width:1300px) and (min-height:900px){.thema label{min-height:58px;font-size:19px}.thema svg.i{width:24px;height:24px}}
+@media(min-width:700px) and (min-height:481px) and (max-aspect-ratio:5/4){#setup{margin-top:12px;gap:20px}}
+#knapp{margin:10px 0 0;font-size:15px;font-weight:600;color:#bd2620}
+/* Film zum Song */
+.film{display:flex;align-items:center;gap:.35em;font-style:normal;font-weight:600;min-width:0}.film svg.i{width:1em;height:1em;flex:none}.film span{display:block!important;flex:0 1 auto!important;min-width:0;padding:0!important;font-size:inherit!important;opacity:1!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.read span:has(.film) b{-webkit-line-clamp:1}.read .film{opacity:.85}
+.cb .film{order:-1;margin:0 0 auto;font-size:.8em;opacity:.9;padding-top:.35em}.cb:has(.film) b{order:-2}
+@media(min-width:700px) and (min-height:481px){.shown .read span:has(.film){font-size:calc(var(--dev)*.092)}}
+@media(min-width:700px) and (min-height:481px){.cb .film{align-items:flex-start}.cb .film svg.i{margin-top:.12em}.cb .film span{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.15}}
 </style></head><body data-view="setup"><div id="flood"></div>
 <div id="wrap"><header id="top"><div id="score"></div><button class="ic" id="gear" data-a="gear" aria-label="Einstellungen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button></header>
 <main id="main"><section id="game"><div id="device">
@@ -318,779 +330,961 @@ dialog{max-width:580px}.sh{padding:22px 20px 12px 34px!important}.sb{padding:6px
 <div class="tt" id="tt" hidden><div class="plinth"><div class="platter" id="platter"><div class="rec" id="rec"><b></b></div></div><div class="arm" id="arm"></div><button class="play" data-a="play"></button><div id="cover" hidden></div></div><div class="crate" id="crate" aria-hidden="true"></div></div><div id="sfly"></div></div>
 <div id="podium" hidden></div><div id="bandrow" hidden></div>
 <div id="sv" hidden tabindex="0" aria-label="Senderskala, mit den Pfeiltasten einordnen"><div id="sn"></div><div id="ss"></div></div>
-<div id="table" hidden><div id="row"><i id="probe"></i><button class="card" id="nc" hidden><span><span class="back"><i><svg class="mark" viewBox="16 11 35 43" aria-hidden="true"><path class="o" d="M18.6 32.6C15.6 20.8 22.2 12.6 32 12.6 41.9 12.6 48.6 19.3 48.6 28.100c0 7.2-4 10.2-6.7 14.700C39.4 46.8 38.6 52.4 31.7 52.400c-4.9 0-8.1-3.1-8.3-7.8-.1-1.5-.3-2.6-.8-3.7-.6-1.4.7-2.5.2-3.9-.6-1.7-3.5-1.9-4.2-4.400z"/><path class="h" d="M21.3 27.600C21.2 20.4 25.8 16.3 32 16.300c7 0 12.4 4.9 12.4 11.9 0 5.3-2.9 7.9-4.9 11"/><path class="q" d="M26.7 28.600a5.9 5.9 0 1 1 9.1 5.100c-2.3 1.5-3.3 2.6-3.4 4.8"/><circle cx="32.4" cy="44.2" r="2.7"/></svg></i></span><span class="face"></span></span></button></div><div id="axis"><i></i></div></div>
+<div id="table" hidden><div id="row"><i id="probe"></i><button class="card" id="nc" hidden><span><span class="back"><i><svg class="mark" viewBox="6 2 52 60" aria-hidden="true"><path d="M12.5 30.5C9.5 15.5 19.5 6.5 31.5 6.5 44 6.5 52 15 52 26c0 9.5-5.3 13.5-8.9 19.500C39.9 50.8 39 57.8 30.3 57.800c-6.3 0-10.5-4.1-10.7-10.1-.1-3-.9-5.2-2.6-7.6"/><path d="M23.5 25.600a8.3 8.3 0 1 1 12.8 7c-2.9 1.9-4.5 3.6-4.7 6.7"/><circle cx="31.3" cy="47.3" r="3.8"/></svg></i></span><span class="face"></span></span></button></div><div id="axis"><i></i></div></div>
 <div id="msg" hidden></div><div id="dockrow" hidden><button class="play" id="splay" data-a="play" hidden></button><div id="dock"></div></div></section><section id="setup"></section></main><div id="dim"></div></div>
 <dialog id="sheet" aria-label="Einstellungen"><div class="sh"><h2>Einstellungen</h2><button class="ic" data-a="close" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sb" id="sbody"></div><div class="sf" id="sfoot" hidden></div></dialog>
 <div id="fx" aria-hidden="true"></div><div id="turn" aria-live="polite"></div><i class="chip" id="fly" hidden></i>
-<script type="text/plain" id="songs">1970|Black Sabbath|Paranoid
-1970|Elton John|Your Song
-1970|Mungo Jerry|In the Summertime
-1970|Simon & Garfunkel|Bridge over Troubled Water
-1970|The Beatles|Let It Be
-1970|The Jackson 5|ABC
-1971|Bill Withers|Ain't No Sunshine
-1971|David Bowie|Life on Mars?
-1971|John Denver|Take Me Home, Country Roads
-1971|John Lennon|Imagine
-1971|Led Zeppelin|Stairway to Heaven
-1971|Middle of the Road|Chirpy Chirpy Cheep Cheep
-1971|T. Rex|Get It On
-1971|The Doors|Riders on the Storm
-1971|The Rolling Stones|Brown Sugar
-1972|America|A Horse with No Name
-1972|David Bowie|Starman
-1972|Deep Purple|Smoke on the Water
-1972|Elton John|Crocodile Rock
-1972|Elton John|Rocket Man
-1972|Juliane Werding|Am Tag, als Conny Kramer starb
-1972|Lou Reed|Walk on the Wild Side
-1972|Stevie Wonder|Superstition
-1973|Billy Joel|Piano Man
-1973|Bob Dylan|Knockin' on Heaven's Door
-1973|Dolly Parton|Jolene
-1973|Pink Floyd|Money
-1973|The Rolling Stones|Angie
-1973|Udo Lindenberg|Cello
-1974|ABBA|Waterloo
-1974|Carl Douglas|Kung Fu Fighting
-1974|Lynyrd Skynyrd|Sweet Home Alabama
-1974|Nina Hagen|Du hast den Farbfilm vergessen
-1974|Queen|Killer Queen
-1974|Terry Jacks|Seasons in the Sun
-1974|Udo Jürgens|Griechischer Wein
-1975|ABBA|Mamma Mia
-1975|ABBA|SOS
-1975|Bob Marley & The Wailers|No Woman, No Cry
-1975|Hot Chocolate|You Sexy Thing
-1975|Marianne Rosenberg|Er gehört zu mir
-1975|Pink Floyd|Wish You Were Here
-1975|Queen|Bohemian Rhapsody
-1975|Rod Stewart|Sailing
-1976|ABBA|Dancing Queen
-1976|ABBA|Fernando
-1976|ABBA|Money, Money, Money
-1976|Boney M.|Daddy Cool
-1976|Boney M.|Sunny
-1976|Costa Cordalis|Anita
-1976|Fleetwood Mac|Go Your Own Way
-1976|Jürgen Drews|Ein Bett im Kornfeld
-1976|Smokie|Living Next Door to Alice
-1976|Udo Jürgens|Aber bitte mit Sahne
-1977|ABBA|Take a Chance on Me
-1977|ABBA|Thank You for the Music
-1977|Baccara|Yes Sir, I Can Boogie
-1977|Bee Gees|How Deep Is Your Love
-1977|Bee Gees|Night Fever
-1977|Bee Gees|Stayin' Alive
-1977|Bonnie Tyler|It's a Heartache
-1977|David Bowie|"Heroes"
-1977|Donna Summer|I Feel Love
-1977|Eagles|Hotel California
-1977|Eric Clapton|Cocaine
-1977|Eric Clapton|Wonderful Tonight
-1977|Fleetwood Mac|Dreams
-1977|Howard Carpendale|Ti amo
-1977|Queen|We Are the Champions
-1977|Queen|We Will Rock You
-1977|Status Quo|Rockin' All Over the World
-1977|Udo Jürgens|Mit 66 Jahren
-1978|Bob Marley & The Wailers|Is This Love
-1978|Boney M.|Rasputin
-1978|Boney M.|Rivers of Babylon
-1978|Chic|Le Freak
-1978|Dire Straits|Sultans of Swing
-1978|Earth, Wind & Fire|September
-1978|Gerry Rafferty|Baker Street
-1978|Gloria Gaynor|I Will Survive
-1978|John Travolta|Summer Nights
-1978|John Travolta|You're the One That I Want
-1978|Kate Bush|Wuthering Heights
-1978|Patrick Hernandez|Born to Be Alive
-1978|Queen|Don't Stop Me Now
-1978|Rod Stewart|Da Ya Think I'm Sexy?
-1978|The Police|Roxanne
-1978|Toto|Hold the Line
-1978|Village People|Y.M.C.A.
-1978|Westernhagen|Mit Pfefferminz bin ich dein Prinz
-1979|ABBA|Chiquitita
-1979|ABBA|Does Your Mother Know
-1979|ABBA|Gimme! Gimme! Gimme! (A Man After Midnight)
-1979|ABBA|Voulez-Vous
-1979|AC/DC|Highway to Hell
-1979|Bee Gees|Tragedy
-1979|Blondie|Heart of Glass
-1979|Donna Summer|Hot Stuff
-1979|Dschinghis Khan|Dschinghis Khan
-1979|Earth, Wind & Fire|Boogie Wonderland
-1979|Kiss|I Was Made for Lovin' You
-1979|Michael Jackson|Don't Stop 'Til You Get Enough
-1979|Pink Floyd|Another Brick in the Wall, Pt. 2
-1979|Queen|Crazy Little Thing Called Love
-1979|Sister Sledge|We Are Family
-1979|Supertramp|The Logical Song
-1979|The Buggles|Video Killed the Radio Star
-1979|The Clash|London Calling
-1979|The Cure|Boys Don't Cry
-1979|The Knack|My Sharona
-1979|The Police|Message in a Bottle
-1979|Village People|In the Navy
-1980|ABBA|Super Trouper
-1980|ABBA|The Winner Takes It All
-1980|AC/DC|Back in Black
-1980|AC/DC|Hells Bells
-1980|AC/DC|You Shook Me All Night Long
-1980|Blondie|Call Me
-1980|Bob Marley & The Wailers|Could You Be Loved
-1980|Extrabreit|Hurra, hurra, die Schule brennt
-1980|Lipps Inc.|Funkytown
-1980|Orchestral Manoeuvres in the Dark|Enola Gay
-1980|Peter Maffay|Über sieben Brücken musst du geh'n
-1980|Queen|Another One Bites the Dust
-1981|BAP|Verdamp lang her
-1981|Depeche Mode|Just Can't Get Enough
-1981|Falco|Der Kommissar
-1981|Journey|Don't Stop Believin'
-1981|Kim Carnes|Bette Davis Eyes
-1981|Kim Wilde|Cambodia
-1981|Kim Wilde|Kids in America
-1981|Phil Collins|In the Air Tonight
-1981|Queen|Under Pressure
-1981|Soft Cell|Tainted Love
-1981|Spider Murphy Gang|Skandal im Sperrbezirk
-1981|The Human League|Don't You Want Me
-1981|The Rolling Stones|Start Me Up
-1982|Culture Club|Do You Really Want to Hurt Me
-1982|Dexys Midnight Runners|Come On Eileen
-1982|Duran Duran|Hungry Like the Wolf
-1982|Joan Jett & the Blackhearts|I Love Rock 'n' Roll
-1982|Markus|Ich will Spaß
-1982|Michael Jackson|Thriller
-1982|Nena|Nur geträumt
-1982|Nicole|Ein bisschen Frieden
-1982|Survivor|Eye of the Tiger
-1982|The Weather Girls|It's Raining Men
-1982|Toto|Africa
-1982|Trio|Da Da Da
-1982|Udo Jürgens|Ich war noch niemals in New York
-1983|Billy Joel|Uptown Girl
-1983|Bonnie Tyler|Total Eclipse of the Heart
-1983|Culture Club|Karma Chameleon
-1983|Cyndi Lauper|Girls Just Want to Have Fun
-1983|Cyndi Lauper|Time After Time
-1983|David Bowie|Let's Dance
-1983|Eurythmics|Sweet Dreams (Are Made of This)
-1983|Frankie Goes to Hollywood|Relax
-1983|Irene Cara|Flashdance... What a Feeling
-1983|Michael Jackson|Beat It
-1983|Michael Jackson|Billie Jean
-1983|Nena|99 Luftballons
-1983|Nena|Leuchtturm
-1983|New Order|Blue Monday
-1983|Peter Schilling|Major Tom (Völlig losgelöst)
-1983|The Police|Every Breath You Take
-1983|Udo Lindenberg|Sonderzug nach Pankow
-1983|Van Halen|Jump
-1983|ZZ Top|Gimme All Your Lovin'
-1984|Alphaville|Big in Japan
-1984|Alphaville|Forever Young
-1984|Band Aid|Do They Know It's Christmas?
-1984|Bronski Beat|Smalltown Boy
-1984|Bruce Springsteen|Born in the U.S.A.
-1984|Bruce Springsteen|Dancing in the Dark
-1984|Duran Duran|The Wild Boys
-1984|Foreigner|I Want to Know What Love Is
-1984|George Michael|Careless Whisper
-1984|Herbert Grönemeyer|Alkohol
-1984|Herbert Grönemeyer|Männer
-1984|Kenny Loggins|Footloose
-1984|Laura Branigan|Self Control
-1984|Limahl|The NeverEnding Story
-1984|Madonna|Like a Virgin
-1984|Madonna|Material Girl
-1984|Modern Talking|You're My Heart, You're My Soul
-1984|Nena|Irgendwie, irgendwo, irgendwann
-1984|Prince|Purple Rain
-1984|Queen|I Want to Break Free
-1984|Queen|Radio Ga Ga
-1984|Ray Parker Jr.|Ghostbusters
-1984|S.T.S.|Fürstenfeld
-1984|Scorpions|Rock You Like a Hurricane
-1984|Tina Turner|What's Love Got to Do with It
-1984|U2|Pride (In the Name of Love)
-1984|Wham!|Last Christmas
-1984|Wham!|Wake Me Up Before You Go-Go
-1985|Bryan Adams|Summer of '69
-1985|Dire Straits|Brothers in Arms
-1985|Dire Straits|Money for Nothing
-1985|Dire Straits|Walk of Life
-1985|Eurythmics|There Must Be an Angel (Playing with My Heart)
-1985|Falco|Jeanny
-1985|Falco|Rock Me Amadeus
-1985|Falco|Vienna Calling
-1985|Huey Lewis & The News|The Power of Love
-1985|Kate Bush|Running Up That Hill (A Deal with God)
-1985|Madonna|Into the Groove
-1985|Modern Talking|Cheri, Cheri Lady
-1985|Münchener Freiheit|Ohne dich (schlaf' ich heut' Nacht nicht ein)
-1985|Opus|Live Is Life
-1985|Pet Shop Boys|West End Girls
-1985|Sandra|Maria Magdalena
-1985|Simple Minds|Don't You (Forget About Me)
-1985|Tears for Fears|Everybody Wants to Rule the World
-1985|Tears for Fears|Shout
-1985|Whitney Houston|How Will I Know
-1985|a-ha|Take on Me
-1986|Bangles|Walk Like an Egyptian
-1986|Berlin|Take My Breath Away
-1986|Bon Jovi|Livin' on a Prayer
-1986|Bon Jovi|Wanted Dead or Alive
-1986|Bon Jovi|You Give Love a Bad Name
-1986|Chris Rea|Driving Home for Christmas
-1986|Chris de Burgh|The Lady in Red
-1986|Cutting Crew|(I Just) Died in Your Arms
-1986|Desireless|Voyage voyage
-1986|Europe|The Final Countdown
-1986|Madonna|La Isla Bonita
-1986|Madonna|Papa Don't Preach
-1986|Modern Talking|Brother Louie
-1986|Paul Simon|You Can Call Me Al
-1986|Prince|Kiss
-1986|Queen|A Kind of Magic
-1986|Rio Reiser|Junimond
-1986|Rio Reiser|König von Deutschland
-1986|Run-DMC|Walk This Way
-1986|Status Quo|In the Army Now
-1986|Udo Lindenberg|Hinterm Horizont
-1987|Belinda Carlisle|Heaven Is a Place on Earth
-1987|Bill Medley|(I've Had) The Time of My Life
-1987|Fleetwood Mac|Everywhere
-1987|Gipsy Kings|Bamboléo
-1987|Guns N' Roses|Sweet Child O' Mine
-1987|Los Lobos|La Bamba
-1987|Michael Jackson|Bad
-1987|Michael Jackson|Man in the Mirror
-1987|Michael Jackson|Smooth Criminal
-1987|Michael Jackson|The Way You Make Me Feel
-1987|Midnight Oil|Beds Are Burning
-1987|Pet Shop Boys|Always on My Mind
-1987|Pet Shop Boys|It's a Sin
-1987|Rick Astley|Never Gonna Give You Up
-1987|U2|I Still Haven't Found What I'm Looking For
-1987|U2|Where the Streets Have No Name
-1987|U2|With or Without You
-1987|Vanessa Paradis|Joe le taxi
-1987|Westernhagen|Freiheit
-1987|Whitney Houston|I Wanna Dance with Somebody (Who Loves Me)
-1988|Bobby McFerrin|Don't Worry Be Happy
-1988|David Hasselhoff|Looking for Freedom
-1988|Die Toten Hosen|Hier kommt Alex
-1988|Die Ärzte|Westerland
-1988|Guns N' Roses|Paradise City
-1988|Rainhard Fendrich|Macho Macho
-1988|The Proclaimers|I'm Gonna Be (500 Miles)
-1988|Tracy Chapman|Fast Car
-1989|Alice Cooper|Poison
-1989|Billy Joel|We Didn't Start the Fire
-1989|Depeche Mode|Personal Jesus
-1989|Kaoma|Lambada
-1989|Madonna|Like a Prayer
-1989|Phil Collins|Another Day in Paradise
-1989|Roxette|Listen to Your Heart
-1989|Roxette|The Look
-1989|Technotronic|Pump Up the Jam
-1989|Tina Turner|The Best
-1990|AC/DC|Thunderstruck
-1990|Depeche Mode|Enjoy the Silence
-1990|Enigma|Sadeness
-1990|MC Hammer|U Can't Touch This
-1990|Madonna|Vogue
-1990|Matthias Reim|Verdammt, ich lieb' dich
-1990|Scorpions|Wind of Change
-1990|Sinéad O'Connor|Nothing Compares 2 U
-1990|Snap!|The Power
-1990|Vanilla Ice|Ice Ice Baby
-1991|Bryan Adams|(Everything I Do) I Do It for You
-1991|Extreme|More Than Words
-1991|Metallica|Enter Sandman
-1991|Metallica|The Unforgiven
-1991|Michael Jackson|Black or White
-1991|Michael Jackson|Heal the World
-1991|Nirvana|Come as You Are
-1991|Nirvana|Smells Like Teen Spirit
-1991|Pur|Lena
-1991|Queen|The Show Must Go On
-1991|R.E.M.|Losing My Religion
-1991|Roxette|Joyride
-1991|Salt-N-Pepa|Let's Talk About Sex
-1992|Ace of Base|All That She Wants
-1992|Die Fantastischen Vier|Die da!?!
-1992|Dr. Alban|It's My Life
-1992|Dr. Alban|Sing Hallelujah!
-1992|Eric Clapton|Tears in Heaven
-1992|Guns N' Roses|November Rain
-1992|House of Pain|Jump Around
-1992|Metallica|Nothing Else Matters
-1992|Radiohead|Creep
-1992|Rage Against the Machine|Killing in the Name
-1992|Red Hot Chili Peppers|Under the Bridge
-1992|Snap!|Rhythm Is a Dancer
-1992|The Cure|Friday I'm in Love
-1992|Whitney Houston|I Will Always Love You
-1992|Wolfgang Petry|Verlieben, verloren, vergessen, verzeihen
-1993|2 Unlimited|No Limit
-1993|4 Non Blondes|What's Up?
-1993|Ace of Base|The Sign
-1993|Bryan Adams|Please Forgive Me
-1993|Corona|The Rhythm of the Night
-1993|Culture Beat|Mr. Vain
-1993|Die Prinzen|Alles nur geklaut
-1993|Die Toten Hosen|Alles aus Liebe
-1993|Die Ärzte|Schrei nach Liebe
-1993|Haddaway|What Is Love
-1993|Lenny Kravitz|Are You Gonna Go My Way
-1993|Meat Loaf|I'd Do Anything for Love (But I Won't Do That)
-1993|Sting|Fields of Gold
-1994|Bon Jovi|Always
-1994|East 17|Stay Another Day
-1994|Elton John|Can You Feel the Love Tonight
-1994|Green Day|Basket Case
-1994|Lucilectric|Mädchen
-1994|Mariah Carey|All I Want for Christmas Is You
-1994|Rednex|Cotton Eye Joe
-1994|Scooter|Hyper Hyper
-1994|The Cranberries|Zombie
-1994|Wet Wet Wet|Love Is All Around
-1995|2Pac|California Love
-1995|Alanis Morissette|Ironic
-1995|Coolio|Gangsta's Paradise
-1995|Die Fantastischen Vier|Sie ist weg
-1995|Faithless|Insomnia
-1995|Fools Garden|Lemon Tree
-1995|Michael Jackson|Earth Song
-1995|Michael Jackson|They Don't Care About Us
-1995|Michael Jackson|You Are Not Alone
-1995|Oasis|Don't Look Back in Anger
-1995|Oasis|Wonderwall
-1995|Pur|Abenteuerland
-1995|Scatman John|Scatman (Ski-Ba-Bop-Ba-Dop-Bop)
-1995|Shaggy|Boombastic
-1995|Take That|Back for Good
-1995|The Rembrandts|I'll Be There for You
-1996|Die Toten Hosen|Zehn kleine Jägermeister
-1996|Fugees|Killing Me Softly With His Song
-1996|Mr. President|Coco Jamboo
-1996|No Doubt|Don't Speak
-1996|Spice Girls|2 Become 1
-1996|Spice Girls|Wannabe
-1996|Tic Tac Toe|Verpiss' dich
-1997|Aqua|Barbie Girl
-1997|Backstreet Boys|As Long as You Love Me
-1997|Backstreet Boys|Everybody (Backstreet's Back)
-1997|Blur|Song 2
-1997|Chumbawamba|Tubthumping
-1997|Céline Dion|My Heart Will Go On
-1997|Daft Punk|Around the World
-1997|Foo Fighters|Everlong
-1997|Freundeskreis|A-N-N-A
-1997|Hanson|MMMBop
-1997|Natalie Imbruglia|Torn
-1997|Puff Daddy|I'll Be Missing You
-1997|Rammstein|Du hast
-1997|Rammstein|Engel
-1997|Robbie Williams|Angels
-1997|Robbie Williams|Let Me Entertain You
-1997|Shania Twain|Man! I Feel Like a Woman!
-1997|Shania Twain|That Don't Impress Me Much
-1997|The Verve|Bitter Sweet Symphony
-1997|Will Smith|Men in Black
-1998|Aerosmith|I Don't Want to Miss a Thing
-1998|Britney Spears|...Baby One More Time
-1998|Cher|Believe
-1998|Die Ärzte|Männer sind Schweine
-1998|Eiffel 65|Blue (Da Ba Dee)
-1998|Falco|Out of the Dark
-1998|Goo Goo Dolls|Iris
-1998|Loona|Bailando
-1998|Madonna|Frozen
-1998|Oli. P|Flugzeuge im Bauch
-1998|Scooter|How Much Is the Fish?
-1998|The Offspring|Pretty Fly (For a White Guy)
-1998|Vengaboys|Boom, Boom, Boom, Boom!!
-1998|Vengaboys|We Like to Party! (The Vengabus)
-1999|Backstreet Boys|I Want It That Way
-1999|Blink-182|All the Small Things
-1999|Bloodhound Gang|The Bad Touch
-1999|Christina Aguilera|Genie in a Bottle
-1999|Die Fantastischen Vier|MfG
-1999|Echt|Du trägst keine Liebe in dir
-1999|Gigi D'Agostino|L'amour toujours
-1999|Lou Bega|Mambo No. 5 (A Little Bit of...)
-1999|Red Hot Chili Peppers|Scar Tissue
-1999|Ricky Martin|Livin' la Vida Loca
-1999|Santana|Smooth
-1999|TLC|No Scrubs
-2000|Anastacia|I'm Outta Love
-2000|Bon Jovi|It's My Life
-2000|Britney Spears|Oops!... I Did It Again
-2000|Coldplay|Yellow
-2000|Daft Punk|One More Time
-2000|Eminem|Stan
-2000|Eminem|The Real Slim Shady
-2000|Enya|Only Time
-2000|Reamonn|Supergirl
-2000|Robbie Williams|Rock DJ
-2000|U2|Beautiful Day
-2001|Afroman|Because I Got High
-2001|Kylie Minogue|Can't Get You Out of My Head
-2001|Linkin Park|In the End
-2001|Nickelback|How You Remind Me
-2001|No Angels|Daylight in Your Eyes
-2001|P!nk|Get the Party Started
-2001|Rammstein|Sonne
-2001|Sarah Connor|From Sarah with Love
-2001|Seeed|Dickes B
-2001|Shakira|Whenever, Wherever
-2002|Avril Lavigne|Complicated
-2002|Christina Aguilera|Beautiful
-2002|Coldplay|Clocks
-2002|Eminem|Lose Yourself
-2002|Eminem|Without Me
-2002|Herbert Grönemeyer|Mensch
-2002|Las Ketchup|The Ketchup Song (Aserejé)
-2002|Robbie Williams|Feel
-2002|Sportfreunde Stiller|Ein Kompliment
-2002|Vanessa Carlton|A Thousand Miles
-2002|t.A.T.u.|All the Things She Said
-2003|50 Cent|In Da Club
-2003|Beyoncé|Crazy in Love
-2003|Black Eyed Peas|Shut Up
-2003|Black Eyed Peas|Where Is the Love?
-2003|Britney Spears|Toxic
-2003|Evanescence|Bring Me to Life
-2003|Evanescence|My Immortal
-2003|Linkin Park|Numb
-2003|O-Zone|Dragostea din tei
-2003|OutKast|Hey Ya!
-2003|The Killers|Mr. Brightside
-2003|The White Stripes|Seven Nation Army
-2003|Wir sind Helden|Denkmal
-2003|Yvonne Catterfeld|Für dich
-2004|Eric Prydz|Call on Me
-2004|Green Day|American Idiot
-2004|Green Day|Boulevard of Broken Dreams
-2004|Green Day|Wake Me Up When September Ends
-2004|Juli|Geile Zeit
-2004|Juli|Perfekte Welle
-2004|Keane|Somewhere Only We Know
-2004|Maroon 5|This Love
-2004|Natasha Bedingfield|Unwritten
-2004|Oomph!|Augen auf!
-2004|Rosenstolz|Liebe ist alles
-2004|Sido|Mein Block
-2004|Silbermond|Symphonie
-2004|Snoop Dogg|Drop It Like It's Hot
-2004|Söhne Mannheims|Und wenn ein Lied
-2004|Usher|Yeah!
-2005|Coldplay|Fix You
-2005|Daniel Powter|Bad Day
-2005|Fettes Brot|Emanuela
-2005|Gorillaz|Feel Good Inc.
-2005|James Blunt|You're Beautiful
-2005|Kanye West|Gold Digger
-2005|Madonna|Hung Up
-2005|Nickelback|Rockstar
-2005|Seeed|Aufstehn!
-2005|Seeed|Ding
-2005|The Fray|How to Save a Life
-2005|The Pussycat Dolls|Don't Cha
-2005|Tokio Hotel|Durch den Monsun
-2005|Wir sind Helden|Nur ein Wort
-2005|Xavier Naidoo|Dieser Weg
-2006|Amy Winehouse|Back to Black
-2006|Amy Winehouse|Rehab
-2006|Deichkind|Remmidemmi (Yippie Yippie Yeah)
-2006|Gnarls Barkley|Crazy
-2006|Justin Timberlake|SexyBack
-2006|Shakira|Hips Don't Lie
-2006|Silbermond|Das Beste
-2006|Snow Patrol|Chasing Cars
-2006|Sportfreunde Stiller|'54, '74, '90, 2006
-2006|Sunrise Avenue|Fairytale Gone Bad
-2006|Take That|Patience
-2007|Alicia Keys|No One
-2007|Amy Macdonald|This Is the Life
-2007|Culcha Candela|Hamma!
-2007|DJ Ötzi|Ein Stern (... der deinen Namen trägt)
-2007|Die Ärzte|Junge
-2007|Flo Rida|Low
-2007|Ich + Ich|Vom selben Stern
-2007|Kanye West|Stronger
-2007|Leona Lewis|Bleeding Love
-2007|Monrose|Hot Summer
-2007|Plain White T's|Hey There Delilah
-2007|Rihanna|Don't Stop the Music
-2007|Rihanna|Umbrella
-2007|Timbaland|Apologize
-2008|Beyoncé|Halo
-2008|Beyoncé|If I Were a Boy
-2008|Beyoncé|Single Ladies (Put a Ring on It)
-2008|Coldplay|Viva la Vida
-2008|Duffy|Mercy
-2008|Jason Mraz|I'm Yours
-2008|Katy Perry|Hot n Cold
-2008|Katy Perry|I Kissed a Girl
-2008|Kid Cudi|Day 'n' Nite
-2008|Kid Rock|All Summer Long
-2008|Kings of Leon|Sex on Fire
-2008|Lady Gaga|Just Dance
-2008|Lady Gaga|Poker Face
-2008|P!nk|So What
-2008|Peter Fox|Alles neu
-2008|Peter Fox|Haus am See
-2008|Peter Fox|Schwarz zu blau
-2008|Rihanna|Disturbia
-2008|Taylor Swift|Love Story
-2009|Black Eyed Peas|I Gotta Feeling
-2009|David Guetta|Sexy Bitch
-2009|Edward Maya|Stereo Love
-2009|Gossip|Heavy Cross
-2009|Jay-Z|Empire State of Mind
-2009|K'naan|Wavin' Flag
-2009|Ke$ha|TiK ToK
-2009|Lady Gaga|Bad Romance
-2009|Lady Gaga|Paparazzi
-2009|Mando Diao|Dance with Somebody
-2009|Michael Bublé|Haven't Met You Yet
-2009|Miley Cyrus|Party in the U.S.A.
-2009|Owl City|Fireflies
-2009|Silbermond|Irgendwas bleibt
-2009|Train|Hey, Soul Sister
-2010|Adele|Rolling in the Deep
-2010|Bruno Mars|Grenade
-2010|Bruno Mars|Just the Way You Are
-2010|Cee Lo Green|Forget You
-2010|Eminem|Love the Way You Lie
-2010|Justin Bieber|Baby
-2010|Katy Perry|Firework
-2010|Lena|Satellite
-2010|Revolverheld|Halt dich an mir fest
-2010|Shakira|Waka Waka (This Time for Africa)
-2010|Stromae|Alors on danse
-2010|Unheilig|Geboren um zu leben
-2010|Yolanda Be Cool|We No Speak Americano
-2011|Adele|Someone Like You
-2011|Avicii|Levels
-2011|Calvin Harris|Feel So Close
-2011|Coldplay|Paradise
-2011|David Guetta|Titanium
-2011|Ed Sheeran|The A Team
-2011|Foster the People|Pumped Up Kicks
-2011|Gotye|Somebody That I Used to Know
-2011|LMFAO|Party Rock Anthem
-2011|Lana Del Rey|Video Games
-2011|Lykke Li|I Follow Rivers
-2011|Maroon 5|Moves Like Jagger
-2011|Michel Teló|Ai Se Eu Te Pego
-2011|Of Monsters and Men|Little Talks
-2011|One Direction|What Makes You Beautiful
-2011|Rihanna|We Found Love
-2011|Tim Bendzko|Nur noch kurz die Welt retten
-2011|fun.|We Are Young
-2012|Adele|Skyfall
-2012|Asaf Avidan|One Day / Reckoning Song (Wankelmut Remix)
-2012|Bruno Mars|Locked Out of Heaven
-2012|Carly Rae Jepsen|Call Me Maybe
-2012|Cro|Easy
-2012|Cro|Einmal um die Welt
-2012|Die Toten Hosen|Tage wie diese
-2012|Imagine Dragons|Radioactive
-2012|Loreen|Euphoria
-2012|Macklemore & Ryan Lewis|Thrift Shop
-2012|Nicki Minaj|Starships
-2012|PSY|Gangnam Style
-2012|Passenger|Let Her Go
-2012|Rihanna|Diamonds
-2012|The Lumineers|Ho Hey
-2012|Tom Odell|Another Love
-2013|Adel Tawil|Lieder
-2013|Avicii|Wake Me Up
-2013|Daft Punk|Get Lucky
-2013|Ed Sheeran|I See Fire
-2013|Helene Fischer|Atemlos durch die Nacht
-2013|Hozier|Take Me to Church
-2013|John Legend|All of Me
-2013|Katy Perry|Roar
-2013|Lorde|Royals
-2013|Martin Garrix|Animals
-2013|Miley Cyrus|Wrecking Ball
-2013|Milky Chance|Stolen Dance
-2013|One Direction|Story of My Life
-2013|OneRepublic|Counting Stars
-2013|Pharrell Williams|Happy
-2013|Revolverheld|Ich lass für dich das Licht an
-2013|Sportfreunde Stiller|Applaus, Applaus
-2013|Stromae|Papaoutai
-2013|Ylvis|The Fox (What Does the Fox Say?)
-2014|Andreas Bourani|Auf uns
-2014|Calvin Harris|Summer
-2014|Clean Bandit|Rather Be
-2014|Cro|Traum
-2014|Ed Sheeran|Photograph
-2014|Ed Sheeran|Thinking Out Loud
-2014|Enrique Iglesias|Bailando
-2014|George Ezra|Budapest
-2014|Lilly Wood & The Prick|Prayer in C (Robin Schulz Remix)
-2014|Mark Forster|Au revoir
-2014|Mark Ronson|Uptown Funk
-2014|Meghan Trainor|All About That Bass
-2014|OMI|Cheerleader (Felix Jaehn Remix)
-2014|Sam Smith|Stay with Me
-2014|Sia|Chandelier
-2014|Taylor Swift|Shake It Off
-2014|WALK THE MOON|Shut Up and Dance
-2015|Adele|Hello
-2015|Alan Walker|Faded
-2015|Glasperlenspiel|Geiles Leben
-2015|Imany|Don't Be So Shy (Filatov & Karas Remix)
-2015|Justin Bieber|Sorry
-2015|Justin Bieber|What Do You Mean?
-2015|K.I.Z|Hurra die Welt geht unter
-2015|Major Lazer|Lean On
-2015|Namika|Lieblingsmensch
-2015|Sarah Connor|Wie schön du bist
-2015|Shawn Mendes|Stitches
-2015|Twenty One Pilots|Stressed Out
-2015|Wiz Khalifa|See You Again
-2016|Drake|One Dance
-2016|Justin Timberlake|Can't Stop the Feeling!
-2016|Mark Forster|Chöre
-2016|Max Giesinger|80 Millionen
-2016|Max Giesinger|Wenn sie tanzt
-2016|Rag'n'Bone Man|Human
-2016|Rihanna|Work
-2016|Sia|Cheap Thrills
-2016|The Chainsmokers|Closer
-2016|The Weeknd|Starboy
-2016|Wincent Weiss|Musik sein
-2017|Adel Tawil|Ist da jemand
-2017|Bausa|Was du Liebe nennst
-2017|Camila Cabello|Havana
-2017|Charlie Puth|Attention
-2017|Dua Lipa|New Rules
-2017|Ed Sheeran|Perfect
-2017|Ed Sheeran|Shape of You
-2017|Helene Fischer|Herzbeben
-2017|Imagine Dragons|Believer
-2017|Imagine Dragons|Thunder
-2017|J Balvin|Mi Gente
-2017|Luis Fonsi|Despacito
-2017|Nico Santos|Rooftop
-2017|Shawn Mendes|There's Nothing Holdin' Me Back
-2018|Ava Max|Sweet but Psycho
-2018|Calvin Harris|One Kiss
-2018|El Profesor|Bella ciao (HUGEL Remix)
-2018|George Ezra|Shotgun
-2018|Lady Gaga|Shallow
-2018|Lewis Capaldi|Someone You Loved
-2018|Namika|Je ne parle pas français
-2018|Panic! At the Disco|High Hopes
-2018|Post Malone|Sunflower
-2019|Apache 207|Roller
-2019|Billie Eilish|bad guy
-2019|Doja Cat|Say So
-2019|Harry Styles|Watermelon Sugar
-2019|Johannes Oerding|An guten Tagen
-2019|Lewis Capaldi|Before You Go
-2019|Master KG|Jerusalema
-2019|Rammstein|Deutschland
-2019|Shawn Mendes|Señorita
-2019|Taylor Swift|Cruel Summer
-2019|The Weeknd|Blinding Lights
-2019|Tones And I|Dance Monkey
-2020|24kGoldn|Mood
-2020|Apache 207|Bläulich
-2020|Ava Max|Kings & Queens
-2020|BTS|Dynamite
-2020|Billie Eilish|Therefore I Am
-2020|Chappell Roan|Pink Pony Club
-2020|Dua Lipa|Levitating
-2020|Glass Animals|Heat Waves
-2020|Jawsh 685|Savage Love (Laxed - Siren Beat)
-2020|The Weeknd|Save Your Tears
-2021|Adele|Easy on Me
-2021|Bruno Mars|Leave the Door Open
-2021|Doja Cat|Kiss Me More
-2021|Ed Sheeran|Bad Habits
-2021|Ed Sheeran|Shivers
-2021|Elton John|Cold Heart (PNAU Remix)
-2021|GAYLE|abcdefu
-2021|Imagine Dragons|Enemy
-2021|Justin Bieber|Peaches
-2021|Lost Frequencies|Where Are You Now
-2021|Måneskin|I WANNA BE YOUR SLAVE
-2021|Nathan Evans|Wellerman
-2021|Olivia Rodrigo|deja vu
-2021|Olivia Rodrigo|drivers license
-2021|Olivia Rodrigo|good 4 u
-2021|Riton|Friday
-2021|The Kid LAROI|STAY
-2022|DJ Robin & Schürze|Layla
-2022|David Guetta|I'm Good (Blue)
-2022|Djo|End of Beginning
-2022|Ed Sheeran|Celestial
-2022|Harry Styles|As It Was
-2022|Lewis Capaldi|Forget Me
-2022|Lizzo|About Damn Time
-2022|Nina Chuba|Wildberry Lillet
-2022|Noah Kahan|Stick Season
-2022|OneRepublic|I Ain't Worried
-2022|Peter Fox|Zukunft Pink
-2022|Rema|Calm Down
-2022|SZA|Kill Bill
-2022|Sam Smith|Unholy
-2022|Taylor Swift|Anti-Hero
-2023|Billie Eilish|What Was I Made For?
-2023|CYRIL|Stumblin' In
-2023|Doja Cat|Paint The Town Red
-2023|Dua Lipa|Dance the Night
-2023|Dua Lipa|Houdini
-2023|Ed Sheeran|Eyes Closed
-2023|Kylie Minogue|Padam Padam
-2023|Miley Cyrus|Flowers
-2023|Ski Aggu|Friesenjung
-2023|Tate McRae|greedy
-2023|The Beatles|Now and Then
-2023|Tyla|Water
-2023|Udo Lindenberg|Komet
-2024|Benson Boone|Beautiful Things
-2024|Beyoncé|TEXAS HOLD 'EM
-2024|Billie Eilish|BIRDS OF A FEATHER
-2024|Lady Gaga|Die With A Smile
-2024|Mark Ambor|Belong Together
-2024|Myles Smith|Stargazing
-2024|ROSÉ|APT.
-2024|Sabrina Carpenter|Espresso
-2024|Shaboozey|A Bar Song (Tipsy)
-2024|Shirin David|Bauch Beine Po
-2024|sombr|back to friends
-2025|Alex Warren|Ordinary
-2025|HUNTR/X|Golden
-2025|Justin Bieber|DAISIES
-2025|Lady Gaga|Abracadabra
-2025|Taylor Swift|The Fate of Ophelia</script>
+<script type="text/plain" id="songs">1970|Black Sabbath|Paranoid|r|
+1970|Elton John|Your Song||
+1970|Mungo Jerry|In the Summertime|p|
+1970|Simon & Garfunkel|Bridge over Troubled Water||
+1970|The Beatles|Let It Be|r|
+1970|The Jackson 5|ABC||
+1971|Bill Withers|Ain't No Sunshine||
+1971|David Bowie|Life on Mars?||
+1971|John Denver|Take Me Home, Country Roads|p|
+1971|John Lennon|Imagine||
+1971|Led Zeppelin|Stairway to Heaven|r|
+1971|Middle of the Road|Chirpy Chirpy Cheep Cheep|p|
+1971|T. Rex|Get It On|r|
+1971|The Doors|Riders on the Storm|r|
+1971|The Rolling Stones|Brown Sugar|r|
+1972|America|A Horse with No Name|r|
+1972|David Bowie|Starman|r|
+1972|Deep Purple|Smoke on the Water|r|
+1972|Elton John|Crocodile Rock|p|
+1972|Elton John|Rocket Man||
+1972|Juliane Werding|Am Tag, als Conny Kramer starb|d|
+1972|Lou Reed|Walk on the Wild Side|r|
+1972|Stevie Wonder|Superstition||
+1973|Billy Joel|Piano Man||
+1973|Bob Dylan|Knockin' on Heaven's Door|r|Pat Garrett jagt Billy the Kid
+1973|Dolly Parton|Jolene||
+1973|Pink Floyd|Money|r|
+1973|The Rolling Stones|Angie|r|
+1973|Udo Lindenberg|Cello|d|
+1974|ABBA|Waterloo|p|
+1974|Carl Douglas|Kung Fu Fighting|p|
+1974|Lynyrd Skynyrd|Sweet Home Alabama|rp|Forrest Gump
+1974|Nina Hagen|Du hast den Farbfilm vergessen|d|
+1974|Queen|Killer Queen|r|
+1974|Terry Jacks|Seasons in the Sun||
+1974|Udo Jürgens|Griechischer Wein|dp|
+1975|ABBA|Mamma Mia|p|
+1975|ABBA|SOS||
+1975|Bob Marley & The Wailers|No Woman, No Cry||
+1975|Hot Chocolate|You Sexy Thing|p|
+1975|Marianne Rosenberg|Er gehört zu mir|dp|
+1975|Pink Floyd|Wish You Were Here|r|
+1975|Queen|Bohemian Rhapsody|r|Wayne’s World
+1975|Rod Stewart|Sailing||
+1976|ABBA|Dancing Queen|p|
+1976|ABBA|Fernando||
+1976|ABBA|Money, Money, Money||
+1976|Boney M.|Daddy Cool|p|
+1976|Boney M.|Sunny||
+1976|Costa Cordalis|Anita|dp|
+1976|Fleetwood Mac|Go Your Own Way|r|
+1976|Jürgen Drews|Ein Bett im Kornfeld|dp|
+1976|Smokie|Living Next Door to Alice|rp|
+1976|Udo Jürgens|Aber bitte mit Sahne|dp|
+1977|ABBA|Take a Chance on Me||
+1977|ABBA|Thank You for the Music||
+1977|Baccara|Yes Sir, I Can Boogie|p|
+1977|Bee Gees|How Deep Is Your Love||Saturday Night Fever
+1977|Bee Gees|Night Fever||Saturday Night Fever
+1977|Bee Gees|Stayin' Alive|p|Saturday Night Fever
+1977|Bonnie Tyler|It's a Heartache||
+1977|David Bowie|"Heroes"|r|
+1977|Donna Summer|I Feel Love||
+1977|Eagles|Hotel California|r|
+1977|Eric Clapton|Cocaine|r|
+1977|Eric Clapton|Wonderful Tonight||
+1977|Fleetwood Mac|Dreams||
+1977|Howard Carpendale|Ti amo|d|
+1977|Queen|We Are the Champions|r|
+1977|Queen|We Will Rock You|rp|
+1977|Status Quo|Rockin' All Over the World|rp|
+1977|Udo Jürgens|Mit 66 Jahren|dp|
+1978|Bob Marley & The Wailers|Is This Love||
+1978|Boney M.|Rasputin|p|
+1978|Boney M.|Rivers of Babylon|p|
+1978|Chic|Le Freak|p|
+1978|Dire Straits|Sultans of Swing|r|
+1978|Earth, Wind & Fire|September|p|
+1978|Gerry Rafferty|Baker Street|r|
+1978|Gloria Gaynor|I Will Survive|p|
+1978|John Travolta|Summer Nights|p|Grease
+1978|John Travolta|You're the One That I Want|p|Grease
+1978|Kate Bush|Wuthering Heights||
+1978|Patrick Hernandez|Born to Be Alive|p|
+1978|Queen|Don't Stop Me Now|rp|
+1978|Rod Stewart|Da Ya Think I'm Sexy?||
+1978|The Police|Roxanne|r|
+1978|Toto|Hold the Line|r|
+1978|Village People|Y.M.C.A.|p|
+1978|Westernhagen|Mit Pfefferminz bin ich dein Prinz|rd|
+1979|ABBA|Chiquitita||
+1979|ABBA|Does Your Mother Know||
+1979|ABBA|Gimme! Gimme! Gimme! (A Man After Midnight)|p|
+1979|ABBA|Voulez-Vous||
+1979|AC/DC|Highway to Hell|rp|
+1979|Bee Gees|Tragedy||
+1979|Blondie|Heart of Glass||
+1979|Donna Summer|Hot Stuff||
+1979|Dschinghis Khan|Dschinghis Khan|dp|
+1979|Earth, Wind & Fire|Boogie Wonderland||
+1979|Kiss|I Was Made for Lovin' You|rp|
+1979|Michael Jackson|Don't Stop 'Til You Get Enough||
+1979|Pink Floyd|Another Brick in the Wall, Pt. 2|r|
+1979|Queen|Crazy Little Thing Called Love||
+1979|Sister Sledge|We Are Family|p|
+1979|Supertramp|The Logical Song|r|
+1979|The Buggles|Video Killed the Radio Star||
+1979|The Clash|London Calling|r|
+1979|The Cure|Boys Don't Cry|r|
+1979|The Knack|My Sharona|rp|
+1979|The Police|Message in a Bottle|r|
+1979|Village People|In the Navy|p|
+1980|ABBA|Super Trouper||
+1980|ABBA|The Winner Takes It All||
+1980|AC/DC|Back in Black|r|
+1980|AC/DC|Hells Bells|r|
+1980|AC/DC|You Shook Me All Night Long|r|
+1980|Blondie|Call Me||Ein Mann für gewisse Stunden
+1980|Bob Marley & The Wailers|Could You Be Loved||
+1980|Extrabreit|Hurra, hurra, die Schule brennt|rdp|
+1980|Lipps Inc.|Funkytown|p|
+1980|Orchestral Manoeuvres in the Dark|Enola Gay||
+1980|Peter Maffay|Über sieben Brücken musst du geh'n|d|
+1980|Queen|Another One Bites the Dust||
+1981|BAP|Verdamp lang her|rdp|
+1981|Depeche Mode|Just Can't Get Enough||
+1981|Falco|Der Kommissar|d|
+1981|Journey|Don't Stop Believin'|r|
+1981|Kim Carnes|Bette Davis Eyes||
+1981|Kim Wilde|Cambodia||
+1981|Kim Wilde|Kids in America||
+1981|Phil Collins|In the Air Tonight||
+1981|Queen|Under Pressure|r|
+1981|Soft Cell|Tainted Love||
+1981|Spider Murphy Gang|Skandal im Sperrbezirk|rdp|
+1981|The Human League|Don't You Want Me||
+1981|The Rolling Stones|Start Me Up|r|
+1982|Culture Club|Do You Really Want to Hurt Me||
+1982|Dexys Midnight Runners|Come On Eileen|p|
+1982|Duran Duran|Hungry Like the Wolf||
+1982|Joan Jett & the Blackhearts|I Love Rock 'n' Roll|rp|
+1982|Markus|Ich will Spaß|dp|
+1982|Michael Jackson|Thriller||
+1982|Nena|Nur geträumt|d|
+1982|Nicole|Ein bisschen Frieden|d|
+1982|Survivor|Eye of the Tiger|rp|Rocky III
+1982|The Weather Girls|It's Raining Men|p|
+1982|Toto|Africa|r|
+1982|Trio|Da Da Da|dp|
+1982|Udo Jürgens|Ich war noch niemals in New York|dp|
+1983|Billy Joel|Uptown Girl||
+1983|Bonnie Tyler|Total Eclipse of the Heart||
+1983|Culture Club|Karma Chameleon||
+1983|Cyndi Lauper|Girls Just Want to Have Fun|p|
+1983|Cyndi Lauper|Time After Time||
+1983|David Bowie|Let's Dance||
+1983|Eurythmics|Sweet Dreams (Are Made of This)||
+1983|Frankie Goes to Hollywood|Relax||
+1983|Irene Cara|Flashdance... What a Feeling||Flashdance
+1983|Michael Jackson|Beat It|r|
+1983|Michael Jackson|Billie Jean||
+1983|Nena|99 Luftballons|dp|
+1983|Nena|Leuchtturm|d|
+1983|New Order|Blue Monday||
+1983|Peter Schilling|Major Tom (Völlig losgelöst)|dp|Deutschland 83
+1983|The Police|Every Breath You Take|r|
+1983|Udo Lindenberg|Sonderzug nach Pankow|d|
+1983|Van Halen|Jump|rp|
+1983|ZZ Top|Gimme All Your Lovin'|r|
+1984|Alphaville|Big in Japan||
+1984|Alphaville|Forever Young||
+1984|Band Aid|Do They Know It's Christmas?||
+1984|Bronski Beat|Smalltown Boy||
+1984|Bruce Springsteen|Born in the U.S.A.|r|
+1984|Bruce Springsteen|Dancing in the Dark|r|
+1984|Duran Duran|The Wild Boys||
+1984|Foreigner|I Want to Know What Love Is|r|
+1984|George Michael|Careless Whisper||
+1984|Herbert Grönemeyer|Alkohol|d|
+1984|Herbert Grönemeyer|Männer|dp|
+1984|Kenny Loggins|Footloose|rp|Footloose
+1984|Laura Branigan|Self Control||
+1984|Limahl|The NeverEnding Story||Die unendliche Geschichte
+1984|Madonna|Like a Virgin||
+1984|Madonna|Material Girl||
+1984|Modern Talking|You're My Heart, You're My Soul||
+1984|Nena|Irgendwie, irgendwo, irgendwann|d|
+1984|Prince|Purple Rain|r|Purple Rain
+1984|Queen|I Want to Break Free||
+1984|Queen|Radio Ga Ga||
+1984|Ray Parker Jr.|Ghostbusters||Ghostbusters
+1984|S.T.S.|Fürstenfeld|dp|
+1984|Scorpions|Rock You Like a Hurricane|r|
+1984|Tina Turner|What's Love Got to Do with It||
+1984|U2|Pride (In the Name of Love)|r|
+1984|Wham!|Last Christmas||
+1984|Wham!|Wake Me Up Before You Go-Go|p|
+1985|Bryan Adams|Summer of '69|rp|
+1985|Dire Straits|Brothers in Arms|r|
+1985|Dire Straits|Money for Nothing|r|
+1985|Dire Straits|Walk of Life|r|
+1985|Eurythmics|There Must Be an Angel (Playing with My Heart)||
+1985|Falco|Jeanny|d|
+1985|Falco|Rock Me Amadeus|dp|
+1985|Falco|Vienna Calling|d|
+1985|Huey Lewis & The News|The Power of Love|r|Zurück in die Zukunft
+1985|Kate Bush|Running Up That Hill (A Deal with God)||Stranger Things
+1985|Madonna|Into the Groove||Susan … verzweifelt gesucht
+1985|Modern Talking|Cheri, Cheri Lady|p|
+1985|Münchener Freiheit|Ohne dich (schlaf' ich heut' Nacht nicht ein)|d|
+1985|Opus|Live Is Life|p|
+1985|Pet Shop Boys|West End Girls||
+1985|Sandra|Maria Magdalena||
+1985|Simple Minds|Don't You (Forget About Me)|r|The Breakfast Club
+1985|Tears for Fears|Everybody Wants to Rule the World||
+1985|Tears for Fears|Shout||
+1985|Whitney Houston|How Will I Know||
+1985|a-ha|Take on Me||
+1986|Bangles|Walk Like an Egyptian|p|
+1986|Berlin|Take My Breath Away||Top Gun
+1986|Bon Jovi|Livin' on a Prayer|rp|
+1986|Bon Jovi|Wanted Dead or Alive|r|
+1986|Bon Jovi|You Give Love a Bad Name|r|
+1986|Chris Rea|Driving Home for Christmas||
+1986|Chris de Burgh|The Lady in Red||
+1986|Cutting Crew|(I Just) Died in Your Arms||
+1986|Desireless|Voyage voyage||
+1986|Europe|The Final Countdown|rp|
+1986|Madonna|La Isla Bonita||
+1986|Madonna|Papa Don't Preach||
+1986|Modern Talking|Brother Louie||
+1986|Paul Simon|You Can Call Me Al||
+1986|Prince|Kiss||
+1986|Queen|A Kind of Magic|r|Highlander
+1986|Rio Reiser|Junimond|d|
+1986|Rio Reiser|König von Deutschland|d|
+1986|Run-DMC|Walk This Way|r|
+1986|Status Quo|In the Army Now||
+1986|Udo Lindenberg|Hinterm Horizont|d|
+1987|Belinda Carlisle|Heaven Is a Place on Earth||
+1987|Bill Medley|(I've Had) The Time of My Life|p|Dirty Dancing
+1987|Fleetwood Mac|Everywhere||
+1987|Gipsy Kings|Bamboléo|p|
+1987|Guns N' Roses|Sweet Child O' Mine|r|
+1987|Los Lobos|La Bamba|p|La Bamba
+1987|Michael Jackson|Bad||
+1987|Michael Jackson|Man in the Mirror||
+1987|Michael Jackson|Smooth Criminal||
+1987|Michael Jackson|The Way You Make Me Feel||
+1987|Midnight Oil|Beds Are Burning|r|
+1987|Pet Shop Boys|Always on My Mind||
+1987|Pet Shop Boys|It's a Sin||
+1987|Rick Astley|Never Gonna Give You Up|p|
+1987|U2|I Still Haven't Found What I'm Looking For|r|
+1987|U2|Where the Streets Have No Name|r|
+1987|U2|With or Without You|r|
+1987|Vanessa Paradis|Joe le taxi||
+1987|Westernhagen|Freiheit|rd|
+1987|Whitney Houston|I Wanna Dance with Somebody (Who Loves Me)|p|
+1988|Bobby McFerrin|Don't Worry Be Happy||Cocktail
+1988|David Hasselhoff|Looking for Freedom|p|
+1988|Die Toten Hosen|Hier kommt Alex|rdp|
+1988|Die Ärzte|Westerland|rdp|
+1988|Guns N' Roses|Paradise City|r|
+1988|Rainhard Fendrich|Macho Macho|dp|
+1988|The Proclaimers|I'm Gonna Be (500 Miles)|p|
+1988|Tracy Chapman|Fast Car||
+1989|Alice Cooper|Poison|r|
+1989|Billy Joel|We Didn't Start the Fire|r|
+1989|Depeche Mode|Personal Jesus||
+1989|Kaoma|Lambada|p|
+1989|Madonna|Like a Prayer||
+1989|Phil Collins|Another Day in Paradise||
+1989|Roxette|Listen to Your Heart||
+1989|Roxette|The Look||
+1989|Technotronic|Pump Up the Jam|p|
+1989|Tina Turner|The Best||
+1990|AC/DC|Thunderstruck|r|
+1990|Depeche Mode|Enjoy the Silence||
+1990|Enigma|Sadeness||
+1990|MC Hammer|U Can't Touch This|p|
+1990|Madonna|Vogue||
+1990|Matthias Reim|Verdammt, ich lieb' dich|dp|
+1990|Scorpions|Wind of Change|r|
+1990|Sinéad O'Connor|Nothing Compares 2 U||
+1990|Snap!|The Power||
+1990|Vanilla Ice|Ice Ice Baby|p|
+1991|Bryan Adams|(Everything I Do) I Do It for You|r|Robin Hood
+1991|Extreme|More Than Words|r|
+1991|Metallica|Enter Sandman|r|
+1991|Metallica|The Unforgiven|r|
+1991|Michael Jackson|Black or White|r|
+1991|Michael Jackson|Heal the World||
+1991|Nirvana|Come as You Are|r|
+1991|Nirvana|Smells Like Teen Spirit|r|
+1991|Pur|Lena|d|
+1991|Queen|The Show Must Go On|r|
+1991|R.E.M.|Losing My Religion|r|
+1991|Roxette|Joyride||
+1991|Salt-N-Pepa|Let's Talk About Sex||
+1992|Ace of Base|All That She Wants||
+1992|Die Fantastischen Vier|Die da!?!|dp|
+1992|Dr. Alban|It's My Life|p|
+1992|Dr. Alban|Sing Hallelujah!|p|
+1992|Eric Clapton|Tears in Heaven||
+1992|Guns N' Roses|November Rain|r|
+1992|House of Pain|Jump Around|p|
+1992|Metallica|Nothing Else Matters|r|
+1992|Radiohead|Creep|r|
+1992|Rage Against the Machine|Killing in the Name|r|
+1992|Red Hot Chili Peppers|Under the Bridge|r|
+1992|Snap!|Rhythm Is a Dancer|p|
+1992|The Cure|Friday I'm in Love|r|
+1992|Whitney Houston|I Will Always Love You||Bodyguard
+1992|Wolfgang Petry|Verlieben, verloren, vergessen, verzeihen|dp|
+1993|2 Unlimited|No Limit|p|
+1993|4 Non Blondes|What's Up?|r|
+1993|Ace of Base|The Sign||
+1993|Bryan Adams|Please Forgive Me|r|
+1993|Corona|The Rhythm of the Night|p|
+1993|Culture Beat|Mr. Vain|p|
+1993|Die Prinzen|Alles nur geklaut|dp|
+1993|Die Toten Hosen|Alles aus Liebe|rdp|
+1993|Die Ärzte|Schrei nach Liebe|rd|
+1993|Haddaway|What Is Love|p|
+1993|Lenny Kravitz|Are You Gonna Go My Way|r|
+1993|Meat Loaf|I'd Do Anything for Love (But I Won't Do That)|r|
+1993|Sting|Fields of Gold||
+1994|Bon Jovi|Always|r|
+1994|East 17|Stay Another Day||
+1994|Elton John|Can You Feel the Love Tonight||Der König der Löwen
+1994|Green Day|Basket Case|r|
+1994|Lucilectric|Mädchen|dp|
+1994|Mariah Carey|All I Want for Christmas Is You||
+1994|Rednex|Cotton Eye Joe|p|
+1994|Scooter|Hyper Hyper|p|
+1994|The Cranberries|Zombie|r|
+1994|Wet Wet Wet|Love Is All Around||Vier Hochzeiten und ein Todesfall
+1995|2Pac|California Love||
+1995|Alanis Morissette|Ironic|r|
+1995|Coolio|Gangsta's Paradise||Dangerous Minds
+1995|Die Fantastischen Vier|Sie ist weg|d|
+1995|Faithless|Insomnia||
+1995|Fools Garden|Lemon Tree||
+1995|Michael Jackson|Earth Song||
+1995|Michael Jackson|They Don't Care About Us||
+1995|Michael Jackson|You Are Not Alone||
+1995|Oasis|Don't Look Back in Anger|r|
+1995|Oasis|Wonderwall|r|
+1995|Pur|Abenteuerland|d|
+1995|Scatman John|Scatman (Ski-Ba-Bop-Ba-Dop-Bop)|p|
+1995|Shaggy|Boombastic||
+1995|Take That|Back for Good||
+1995|The Rembrandts|I'll Be There for You||Friends
+1996|Die Toten Hosen|Zehn kleine Jägermeister|rdp|
+1996|Fugees|Killing Me Softly With His Song||
+1996|Mr. President|Coco Jamboo|p|
+1996|No Doubt|Don't Speak||
+1996|Spice Girls|2 Become 1||
+1996|Spice Girls|Wannabe|p|
+1996|Tic Tac Toe|Verpiss' dich|d|
+1997|Aqua|Barbie Girl|p|
+1997|Backstreet Boys|As Long as You Love Me||
+1997|Backstreet Boys|Everybody (Backstreet's Back)|p|
+1997|Blur|Song 2|rp|
+1997|Chumbawamba|Tubthumping|p|
+1997|Céline Dion|My Heart Will Go On||Titanic
+1997|Daft Punk|Around the World||
+1997|Foo Fighters|Everlong|r|
+1997|Freundeskreis|A-N-N-A|d|
+1997|Hanson|MMMBop|p|
+1997|Natalie Imbruglia|Torn||
+1997|Puff Daddy|I'll Be Missing You||
+1997|Rammstein|Du hast|rd|
+1997|Rammstein|Engel|rd|
+1997|Robbie Williams|Angels||
+1997|Robbie Williams|Let Me Entertain You||
+1997|Shania Twain|Man! I Feel Like a Woman!||
+1997|Shania Twain|That Don't Impress Me Much||
+1997|The Verve|Bitter Sweet Symphony|r|Eiskalte Engel
+1997|Will Smith|Men in Black||Men in Black
+1998|Aerosmith|I Don't Want to Miss a Thing|r|Armageddon
+1998|Britney Spears|...Baby One More Time||
+1998|Cher|Believe||
+1998|Die Ärzte|Männer sind Schweine|dp|
+1998|Eiffel 65|Blue (Da Ba Dee)|p|
+1998|Falco|Out of the Dark|d|
+1998|Goo Goo Dolls|Iris|r|Stadt der Engel
+1998|Loona|Bailando|p|
+1998|Madonna|Frozen||
+1998|Oli. P|Flugzeuge im Bauch|d|
+1998|Scooter|How Much Is the Fish?|p|
+1998|The Offspring|Pretty Fly (For a White Guy)|r|
+1998|Vengaboys|Boom, Boom, Boom, Boom!!|p|
+1998|Vengaboys|We Like to Party! (The Vengabus)|p|
+1999|Backstreet Boys|I Want It That Way||
+1999|Blink-182|All the Small Things|r|
+1999|Bloodhound Gang|The Bad Touch|p|
+1999|Christina Aguilera|Genie in a Bottle||
+1999|Die Fantastischen Vier|MfG|d|
+1999|Echt|Du trägst keine Liebe in dir|d|
+1999|Gigi D'Agostino|L'amour toujours|p|
+1999|Lou Bega|Mambo No. 5 (A Little Bit of...)|p|
+1999|Red Hot Chili Peppers|Scar Tissue|r|
+1999|Ricky Martin|Livin' la Vida Loca|p|
+1999|Santana|Smooth|r|
+1999|TLC|No Scrubs||
+2000|Anastacia|I'm Outta Love||
+2000|Bon Jovi|It's My Life|r|
+2000|Britney Spears|Oops!... I Did It Again||
+2000|Coldplay|Yellow|r|
+2000|Daft Punk|One More Time|p|
+2000|Eminem|Stan||
+2000|Eminem|The Real Slim Shady||
+2000|Enya|Only Time||
+2000|Reamonn|Supergirl|r|
+2000|Robbie Williams|Rock DJ||
+2000|U2|Beautiful Day|r|
+2001|Afroman|Because I Got High||
+2001|Kylie Minogue|Can't Get You Out of My Head||
+2001|Linkin Park|In the End|r|
+2001|Nickelback|How You Remind Me|r|
+2001|No Angels|Daylight in Your Eyes||
+2001|P!nk|Get the Party Started||
+2001|Rammstein|Sonne|rd|
+2001|Sarah Connor|From Sarah with Love||
+2001|Seeed|Dickes B|d|
+2001|Shakira|Whenever, Wherever||
+2002|Avril Lavigne|Complicated|r|
+2002|Christina Aguilera|Beautiful||
+2002|Coldplay|Clocks|r|
+2002|Eminem|Lose Yourself||8 Mile
+2002|Eminem|Without Me||
+2002|Herbert Grönemeyer|Mensch|d|
+2002|Las Ketchup|The Ketchup Song (Aserejé)|p|
+2002|Robbie Williams|Feel||
+2002|Sportfreunde Stiller|Ein Kompliment|d|
+2002|Vanessa Carlton|A Thousand Miles||
+2002|t.A.T.u.|All the Things She Said||
+2003|50 Cent|In Da Club||
+2003|Beyoncé|Crazy in Love|p|
+2003|Black Eyed Peas|Shut Up||
+2003|Black Eyed Peas|Where Is the Love?||
+2003|Britney Spears|Toxic||
+2003|Evanescence|Bring Me to Life|r|
+2003|Evanescence|My Immortal|r|
+2003|Linkin Park|Numb|r|
+2003|O-Zone|Dragostea din tei|p|
+2003|OutKast|Hey Ya!|p|
+2003|The Killers|Mr. Brightside|rp|
+2003|The White Stripes|Seven Nation Army|rp|
+2003|Wir sind Helden|Denkmal|d|
+2003|Yvonne Catterfeld|Für dich|d|
+2004|Eric Prydz|Call on Me|p|
+2004|Green Day|American Idiot|r|
+2004|Green Day|Boulevard of Broken Dreams|r|
+2004|Green Day|Wake Me Up When September Ends|r|
+2004|Juli|Geile Zeit|d|
+2004|Juli|Perfekte Welle|d|
+2004|Keane|Somewhere Only We Know|r|
+2004|Maroon 5|This Love||
+2004|Natasha Bedingfield|Unwritten||
+2004|Oomph!|Augen auf!|rd|
+2004|Rosenstolz|Liebe ist alles|d|
+2004|Sido|Mein Block|d|
+2004|Silbermond|Symphonie|d|
+2004|Snoop Dogg|Drop It Like It's Hot||
+2004|Söhne Mannheims|Und wenn ein Lied|d|
+2004|Usher|Yeah!|p|
+2005|Coldplay|Fix You|r|
+2005|Daniel Powter|Bad Day||
+2005|Fettes Brot|Emanuela|dp|
+2005|Gorillaz|Feel Good Inc.||
+2005|James Blunt|You're Beautiful||
+2005|Kanye West|Gold Digger||
+2005|Madonna|Hung Up||
+2005|Nickelback|Rockstar|r|
+2005|Seeed|Aufstehn!|d|
+2005|Seeed|Ding|d|
+2005|The Fray|How to Save a Life|r|Grey’s Anatomy
+2005|The Pussycat Dolls|Don't Cha||
+2005|Tokio Hotel|Durch den Monsun|rd|
+2005|Wir sind Helden|Nur ein Wort|d|
+2005|Xavier Naidoo|Dieser Weg|d|Deutschland. Ein Sommermärchen
+2006|Amy Winehouse|Back to Black||
+2006|Amy Winehouse|Rehab||
+2006|Deichkind|Remmidemmi (Yippie Yippie Yeah)|dp|
+2006|Gnarls Barkley|Crazy||
+2006|Justin Timberlake|SexyBack||
+2006|Shakira|Hips Don't Lie|p|
+2006|Silbermond|Das Beste|d|
+2006|Snow Patrol|Chasing Cars|r|Grey’s Anatomy
+2006|Sportfreunde Stiller|'54, '74, '90, 2006|dp|
+2006|Sunrise Avenue|Fairytale Gone Bad|r|
+2006|Take That|Patience||
+2007|Alicia Keys|No One||
+2007|Amy Macdonald|This Is the Life||
+2007|Culcha Candela|Hamma!|dp|
+2007|DJ Ötzi|Ein Stern (... der deinen Namen trägt)|dp|
+2007|Die Ärzte|Junge|rd|
+2007|Flo Rida|Low|p|
+2007|Ich + Ich|Vom selben Stern|d|
+2007|Kanye West|Stronger||
+2007|Leona Lewis|Bleeding Love||
+2007|Monrose|Hot Summer||
+2007|Plain White T's|Hey There Delilah||
+2007|Rihanna|Don't Stop the Music|p|
+2007|Rihanna|Umbrella||
+2007|Timbaland|Apologize||
+2008|Beyoncé|Halo||
+2008|Beyoncé|If I Were a Boy||
+2008|Beyoncé|Single Ladies (Put a Ring on It)||
+2008|Coldplay|Viva la Vida|r|
+2008|Duffy|Mercy||
+2008|Jason Mraz|I'm Yours||
+2008|Katy Perry|Hot n Cold||
+2008|Katy Perry|I Kissed a Girl||
+2008|Kid Cudi|Day 'n' Nite||
+2008|Kid Rock|All Summer Long|r|
+2008|Kings of Leon|Sex on Fire|r|
+2008|Lady Gaga|Just Dance||
+2008|Lady Gaga|Poker Face||
+2008|P!nk|So What|r|
+2008|Peter Fox|Alles neu|dp|
+2008|Peter Fox|Haus am See|d|
+2008|Peter Fox|Schwarz zu blau|d|
+2008|Rihanna|Disturbia||
+2008|Taylor Swift|Love Story||
+2009|Black Eyed Peas|I Gotta Feeling|p|
+2009|David Guetta|Sexy Bitch||
+2009|Edward Maya|Stereo Love||
+2009|Gossip|Heavy Cross|r|
+2009|Jay-Z|Empire State of Mind||
+2009|K'naan|Wavin' Flag||
+2009|Ke$ha|TiK ToK|p|
+2009|Lady Gaga|Bad Romance||
+2009|Lady Gaga|Paparazzi||
+2009|Mando Diao|Dance with Somebody|r|
+2009|Michael Bublé|Haven't Met You Yet||
+2009|Miley Cyrus|Party in the U.S.A.|p|
+2009|Owl City|Fireflies||
+2009|Silbermond|Irgendwas bleibt|d|
+2009|Train|Hey, Soul Sister||
+2010|Adele|Rolling in the Deep||
+2010|Bruno Mars|Grenade||
+2010|Bruno Mars|Just the Way You Are||
+2010|Cee Lo Green|Forget You||
+2010|Eminem|Love the Way You Lie||
+2010|Justin Bieber|Baby||
+2010|Katy Perry|Firework||
+2010|Lena|Satellite||
+2010|Revolverheld|Halt dich an mir fest|d|
+2010|Shakira|Waka Waka (This Time for Africa)|p|
+2010|Stromae|Alors on danse||
+2010|Unheilig|Geboren um zu leben|d|
+2010|Yolanda Be Cool|We No Speak Americano|p|
+2011|Adele|Someone Like You||
+2011|Avicii|Levels|p|
+2011|Calvin Harris|Feel So Close||
+2011|Coldplay|Paradise||
+2011|David Guetta|Titanium||
+2011|Ed Sheeran|The A Team||
+2011|Foster the People|Pumped Up Kicks||
+2011|Gotye|Somebody That I Used to Know||
+2011|LMFAO|Party Rock Anthem|p|
+2011|Lana Del Rey|Video Games||
+2011|Lykke Li|I Follow Rivers||
+2011|Maroon 5|Moves Like Jagger|p|
+2011|Michel Teló|Ai Se Eu Te Pego|p|
+2011|Of Monsters and Men|Little Talks|r|
+2011|One Direction|What Makes You Beautiful||
+2011|Rihanna|We Found Love||
+2011|Tim Bendzko|Nur noch kurz die Welt retten|d|
+2011|fun.|We Are Young||
+2012|Adele|Skyfall||James Bond 007 – Skyfall
+2012|Asaf Avidan|One Day / Reckoning Song (Wankelmut Remix)||
+2012|Bruno Mars|Locked Out of Heaven||
+2012|Carly Rae Jepsen|Call Me Maybe||
+2012|Cro|Easy|d|
+2012|Cro|Einmal um die Welt|d|
+2012|Die Toten Hosen|Tage wie diese|rdp|
+2012|Imagine Dragons|Radioactive|r|
+2012|Loreen|Euphoria|p|
+2012|Macklemore & Ryan Lewis|Thrift Shop||
+2012|Nicki Minaj|Starships||
+2012|PSY|Gangnam Style|p|
+2012|Passenger|Let Her Go||
+2012|Rihanna|Diamonds||
+2012|The Lumineers|Ho Hey||
+2012|Tom Odell|Another Love||
+2013|Adel Tawil|Lieder|d|
+2013|Avicii|Wake Me Up||
+2013|Daft Punk|Get Lucky||
+2013|Ed Sheeran|I See Fire||Der Hobbit
+2013|Helene Fischer|Atemlos durch die Nacht|dp|
+2013|Hozier|Take Me to Church||
+2013|John Legend|All of Me||
+2013|Katy Perry|Roar||
+2013|Lorde|Royals||
+2013|Martin Garrix|Animals||
+2013|Miley Cyrus|Wrecking Ball||
+2013|Milky Chance|Stolen Dance||
+2013|One Direction|Story of My Life||
+2013|OneRepublic|Counting Stars||
+2013|Pharrell Williams|Happy||Ich – Einfach unverbesserlich 2
+2013|Revolverheld|Ich lass für dich das Licht an|d|
+2013|Sportfreunde Stiller|Applaus, Applaus|dp|
+2013|Stromae|Papaoutai||
+2013|Ylvis|The Fox (What Does the Fox Say?)||
+2014|Andreas Bourani|Auf uns|dp|
+2014|Calvin Harris|Summer||
+2014|Clean Bandit|Rather Be||
+2014|Cro|Traum|d|
+2014|Ed Sheeran|Photograph||
+2014|Ed Sheeran|Thinking Out Loud||
+2014|Enrique Iglesias|Bailando||
+2014|George Ezra|Budapest||
+2014|Lilly Wood & The Prick|Prayer in C (Robin Schulz Remix)||
+2014|Mark Forster|Au revoir|d|
+2014|Mark Ronson|Uptown Funk|p|
+2014|Meghan Trainor|All About That Bass||
+2014|OMI|Cheerleader (Felix Jaehn Remix)||
+2014|Sam Smith|Stay with Me||
+2014|Sia|Chandelier||
+2014|Taylor Swift|Shake It Off||
+2014|WALK THE MOON|Shut Up and Dance|rp|
+2015|Adele|Hello||
+2015|Alan Walker|Faded||
+2015|Glasperlenspiel|Geiles Leben|dp|
+2015|Imany|Don't Be So Shy (Filatov & Karas Remix)||
+2015|Justin Bieber|Sorry||
+2015|Justin Bieber|What Do You Mean?||
+2015|K.I.Z|Hurra die Welt geht unter|d|
+2015|Major Lazer|Lean On||
+2015|Namika|Lieblingsmensch|d|
+2015|Sarah Connor|Wie schön du bist|d|
+2015|Shawn Mendes|Stitches||
+2015|Twenty One Pilots|Stressed Out|r|
+2015|Wiz Khalifa|See You Again||Fast & Furious 7
+2016|Drake|One Dance||
+2016|Justin Timberlake|Can't Stop the Feeling!|p|Trolls
+2016|Mark Forster|Chöre|d|
+2016|Max Giesinger|80 Millionen|d|
+2016|Max Giesinger|Wenn sie tanzt|dp|
+2016|Rag'n'Bone Man|Human||
+2016|Rihanna|Work||
+2016|Sia|Cheap Thrills||
+2016|The Chainsmokers|Closer||
+2016|The Weeknd|Starboy||
+2016|Wincent Weiss|Musik sein|d|
+2017|Adel Tawil|Ist da jemand|d|
+2017|Bausa|Was du Liebe nennst|d|
+2017|Camila Cabello|Havana||
+2017|Charlie Puth|Attention||
+2017|Dua Lipa|New Rules||
+2017|Ed Sheeran|Perfect||
+2017|Ed Sheeran|Shape of You||
+2017|Helene Fischer|Herzbeben|dp|
+2017|Imagine Dragons|Believer|r|
+2017|Imagine Dragons|Thunder|r|
+2017|J Balvin|Mi Gente||
+2017|Luis Fonsi|Despacito|p|
+2017|Nico Santos|Rooftop||
+2017|Shawn Mendes|There's Nothing Holdin' Me Back||
+2018|Ava Max|Sweet but Psycho||
+2018|Calvin Harris|One Kiss||
+2018|El Profesor|Bella ciao (HUGEL Remix)|p|Haus des Geldes
+2018|George Ezra|Shotgun||
+2018|Lady Gaga|Shallow||A Star Is Born
+2018|Lewis Capaldi|Someone You Loved||
+2018|Namika|Je ne parle pas français|d|
+2018|Panic! At the Disco|High Hopes||
+2018|Post Malone|Sunflower||Spider-Man: A New Universe
+2019|Apache 207|Roller|dp|
+2019|Billie Eilish|bad guy||
+2019|Doja Cat|Say So||
+2019|Harry Styles|Watermelon Sugar||
+2019|Johannes Oerding|An guten Tagen|d|
+2019|Lewis Capaldi|Before You Go||
+2019|Master KG|Jerusalema|p|
+2019|Rammstein|Deutschland|rd|
+2019|Shawn Mendes|Señorita||
+2019|Taylor Swift|Cruel Summer||
+2019|The Weeknd|Blinding Lights|p|
+2019|Tones And I|Dance Monkey|p|
+2020|24kGoldn|Mood||
+2020|Apache 207|Bläulich|d|
+2020|Ava Max|Kings & Queens||
+2020|BTS|Dynamite||
+2020|Billie Eilish|Therefore I Am||
+2020|Chappell Roan|Pink Pony Club|p|
+2020|Dua Lipa|Levitating|p|
+2020|Glass Animals|Heat Waves||
+2020|Jawsh 685|Savage Love (Laxed - Siren Beat)||
+2020|The Weeknd|Save Your Tears||
+2021|Adele|Easy on Me||
+2021|Bruno Mars|Leave the Door Open||
+2021|Doja Cat|Kiss Me More||
+2021|Ed Sheeran|Bad Habits||
+2021|Ed Sheeran|Shivers||
+2021|Elton John|Cold Heart (PNAU Remix)||
+2021|GAYLE|abcdefu|r|
+2021|Imagine Dragons|Enemy|r|Arcane
+2021|Justin Bieber|Peaches||
+2021|Lost Frequencies|Where Are You Now||
+2021|Måneskin|I WANNA BE YOUR SLAVE|r|
+2021|Nathan Evans|Wellerman|p|
+2021|Olivia Rodrigo|deja vu||
+2021|Olivia Rodrigo|drivers license||
+2021|Olivia Rodrigo|good 4 u|r|
+2021|Riton|Friday||
+2021|The Kid LAROI|STAY||
+2022|DJ Robin & Schürze|Layla|dp|
+2022|David Guetta|I'm Good (Blue)|p|
+2022|Djo|End of Beginning||
+2022|Ed Sheeran|Celestial||
+2022|Harry Styles|As It Was||
+2022|Lewis Capaldi|Forget Me||
+2022|Lizzo|About Damn Time||
+2022|Nina Chuba|Wildberry Lillet|dp|
+2022|Noah Kahan|Stick Season||
+2022|OneRepublic|I Ain't Worried||Top Gun: Maverick
+2022|Peter Fox|Zukunft Pink|dp|
+2022|Rema|Calm Down||
+2022|SZA|Kill Bill||
+2022|Sam Smith|Unholy||
+2022|Taylor Swift|Anti-Hero||
+2023|Billie Eilish|What Was I Made For?||Barbie
+2023|CYRIL|Stumblin' In||
+2023|Doja Cat|Paint The Town Red||
+2023|Dua Lipa|Dance the Night||Barbie
+2023|Dua Lipa|Houdini||
+2023|Ed Sheeran|Eyes Closed||
+2023|Kylie Minogue|Padam Padam||
+2023|Miley Cyrus|Flowers||
+2023|Ski Aggu|Friesenjung|dp|
+2023|Tate McRae|greedy||
+2023|The Beatles|Now and Then|r|
+2023|Tyla|Water||
+2023|Udo Lindenberg|Komet|dp|
+2024|Benson Boone|Beautiful Things||
+2024|Beyoncé|TEXAS HOLD 'EM||
+2024|Billie Eilish|BIRDS OF A FEATHER||
+2024|Lady Gaga|Die With A Smile||
+2024|Mark Ambor|Belong Together||
+2024|Myles Smith|Stargazing||
+2024|ROSÉ|APT.|p|
+2024|Sabrina Carpenter|Espresso||
+2024|Shaboozey|A Bar Song (Tipsy)|p|
+2024|Shirin David|Bauch Beine Po|dp|
+2024|sombr|back to friends|r|
+2025|Alex Warren|Ordinary||
+2025|HUNTR/X|Golden||KPop Demon Hunters
+2025|Justin Bieber|DAISIES||
+2025|Lady Gaga|Abracadabra||
+2025|Taylor Swift|The Fate of Ophelia||
+1971|The Who|Baba O'Riley|r|CSI: NY
+1977|Iggy Pop|Lust for Life|r|Trainspotting
+1978|The Who|Who Are You|r|CSI
+1982|The Clash|Should I Stay or Should I Go|r|Stranger Things
+1983|Billy Idol|Rebel Yell|r|
+1986|Metallica|Master of Puppets|r|Stranger Things
+1988|Pixies|Where Is My Mind?|r|Fight Club
+1994|Nick Cave & The Bad Seeds|Red Right Hand|r|Peaky Blinders
+1999|Red Hot Chili Peppers|Californication|r|
+2000|Papa Roach|Last Resort|r|
+2000|Wheatus|Teenage Dirtbag|rp|
+2001|System of a Down|Chop Suey!|r|
+2001|Jimmy Eat World|The Middle|r|
+2003|The Rasmus|In the Shadows|r|
+2004|Franz Ferdinand|Take Me Out|r|
+2006|My Chemical Romance|Welcome to the Black Parade|r|
+2007|Foo Fighters|The Pretender|r|
+2007|Kaiser Chiefs|Ruby|r|
+2007|Linkin Park|What I've Done|r|Transformers
+2009|Muse|Uprising|r|
+2011|The Black Keys|Lonely Boy|r|
+2012|Imagine Dragons|Demons|r|
+2012|Kraftklub|Songs für Liam|rd|
+2013|Arctic Monkeys|Do I Wanna Know?|r|
+2013|Fall Out Boy|My Songs Know What You Did in the Dark (Light Em Up)|r|
+2013|Volbeat|Lola Montez|rx|
+2015|Twenty One Pilots|Ride|r|
+2016|Twenty One Pilots|Heathens|r|Suicide Squad
+2019|Rammstein|Ausländer|rd|
+2019|Rammstein|Radio|rd|
+2020|AC/DC|Shot in the Dark|r|
+2021|Måneskin|ZITTI E BUONI|r|
+2022|Rammstein|Zick Zack|rd|
+2022|Red Hot Chili Peppers|Black Summer|rx|
+2024|Linkin Park|The Emptiness Machine|r|
+1971|Tony Marshall|Schöne Maid|pdx|
+1972|Rex Gildo|Fiesta Mexicana|pdx|
+1973|Jürgen Marcus|Ein Festival der Liebe|pdx|
+1974|Vicky Leandros|Theo, wir fahr'n nach Lodz|pdx|
+1975|Harpo|Movie Star|p|
+1975|KC & The Sunshine Band|That's the Way (I Like It)|p|
+1976|Rose Royce|Car Wash|p|Car Wash
+1977|Boney M.|Ma Baker|p|
+1977|Henry Valentino|Im Wagen vor mir|pdx|
+1977|Karel Gott|Die Biene Maja|pd|Die Biene Maja
+1977|Gitti & Erika|Heidi|pd|Heidi
+1978|Gebrüder Blattschuss|Kreuzberger Nächte|pdx|
+1979|Dschinghis Khan|Moskau|pd|
+1979|Ottawan|D.I.S.C.O.|p|
+1980|Roland Kaiser|Santa Maria|pd|
+1981|Gottlieb Wendehals|Polonäse Blankenese|pdx|
+1981|Ottawan|Hands Up (Give Me Your Heart)|p|
+1982|Hubert Kah|Sternenhimmel|pd|
+1982|Spliff|Carbonara|pd|
+1983|Geier Sturzflug|Bruttosozialprodukt|pd|
+1983|Die Toten Hosen|Eisgekühlter Bommerlunder|prd|
+1984|Roland Kaiser|Joana|pd|
+1985|Erste Allgemeine Verunsicherung|Ba-Ba-Banküberfall|pd|
+1985|Miami Sound Machine|Conga|p|
+1988|Eddy Grant|Gimme Hope Jo'anna|p|
+1989|Westernhagen|Sexy|prd|
+1990|C+C Music Factory|Gonna Make You Sweat (Everybody Dance Now)|p|
+1991|Die Prinzen|Millionär|pd|
+1992|Inner Circle|Sweat (A La La La La Long)|p|
+1992|Snow|Informer|p|
+1993|Keimzeit|Kling Klang|pd|
+1994|Mo-Do|Eins, zwei, Polizei|p|
+1996|Blümchen|Boomerang|pd|
+1996|Fettes Brot|Jein|pd|
+1996|Gala|Freed from Desire|p|
+1997|Bellini|Samba de Janeiro|p|
+1998|Liquido|Narcotic|pr|
+1999|Bomfunk MC's|Freestyler|p|
+1999|Darude|Sandstorm|p|
+1999|DJ Ötzi|Anton aus Tirol|pd|
+1999|Stefan Raab|Maschendrahtzaun|pd|
+2000|ATC|Around the World (La La La La La)|p|
+2000|Baha Men|Who Let the Dogs Out|p|
+2000|DJ Ötzi|Hey Baby|p|
+2001|Sophie Ellis-Bextor|Murder on the Dancefloor|p|Saltburn
+2003|Buddy|Ab in den Süden|pdx|
+2003|Höhner|Viva Colonia|pd|
+2003|Scooter|Maria (I Like It Loud)|p|
+2005|Crazy Frog|Axel F|p|
+2009|Die Atzen|Das geht ab|pd|
+2010|Die Atzen|Disco Pogo|pdx|
+2011|Mickie Krause|Schatzi, schenk mir ein Foto|pdx|
+2011|Pitbull|Give Me Everything|p|
+2012|Deichkind|Leider geil|pd|
+2013|Pitbull|Timber|p|
+2013|voXXclub|Rock mi|pdx|
+2014|Roland Kaiser|Warum hast du nicht nein gesagt|pd|
+2015|Andreas Gabalier|Hulapalu|pd|
+2015|Robin Schulz|Sugar|p|
+2015|Seiler und Speer|Ham kummst|pd|
+2015|Stereoact|Die immer lacht|pd|
+2016|Lorenz Büffel|Johnny Däpp|px|
+2018|Almklausi|Mama Laudaaa|px|
+2018|Josh.|Cordula Grün|pd|
+2021|Farruko|Pepas|p|
+2022|Roy Bianco & Die Abbrunzati Boys|Bella Napoli|pd|
+2024|Jaxomy|Pedro|p|
+2024|Oimara|Wackelkontakt|pd|
+1971|Isaac Hayes|Theme from Shaft|x|Shaft
+1973|Paul McCartney & Wings|Live and Let Die||James Bond 007 – Leben und sterben lassen
+1977|Bee Gees|More Than a Woman||Saturday Night Fever
+1977|Carly Simon|Nobody Does It Better|x|James Bond 007 – Der Spion, der mich liebte
+1978|Frankie Valli|Grease||Grease
+1979|Monty Python|Always Look on the Bright Side of Life|p|Das Leben des Brian
+1980|Dolly Parton|9 to 5|p|9 to 5
+1980|Irene Cara|Fame||Fame
+1980|Olivia Newton-John|Xanadu||Xanadu
+1980|Richard Sanderson|Reality||La Boum
+1980|The Blues Brothers|Everybody Needs Somebody to Love|p|Blues Brothers
+1981|Sheena Easton|For Your Eyes Only|x|James Bond 007 – In tödlicher Mission
+1982|Joe Cocker|Up Where We Belong||Ein Offizier und Gentleman
+1983|Michael Sembello|Maniac|p|Flashdance
+1984|Glenn Frey|The Heat Is On|r|Beverly Hills Cop
+1984|Harold Faltermeyer|Axel F||Beverly Hills Cop
+1984|Phil Collins|Against All Odds (Take a Look at Me Now)||Gegen jede Chance
+1984|Stevie Wonder|I Just Called to Say I Love You||Die Frau in Rot
+1985|Billy Ocean|When the Going Gets Tough, the Tough Get Going||Auf der Jagd nach dem Juwel vom Nil
+1985|Duran Duran|A View to a Kill||James Bond 007 – Im Angesicht des Todes
+1985|Survivor|Burning Heart|r|Rocky IV
+1985|Tina Turner|We Don't Need Another Hero (Thunderdome)||Mad Max
+1986|Joe Cocker|You Can Leave Your Hat On||9½ Wochen
+1986|Kenny Loggins|Danger Zone|r|Top Gun
+1986|Peter Cetera|Glory of Love||Karate Kid II
+1987|a-ha|The Living Daylights||James Bond 007 – Der Hauch des Todes
+1987|Eric Carmen|Hungry Eyes||Dirty Dancing
+1987|Patrick Swayze|She's Like the Wind||Dirty Dancing
+1987|Starship|Nothing's Gonna Stop Us Now||Mannequin
+1988|The Beach Boys|Kokomo||Cocktail
+1990|Cher|The Shoop Shoop Song (It's in His Kiss)|p|Meerjungfrauen küssen besser
+1990|Jon Bon Jovi|Blaze of Glory|r|Young Guns II
+1990|Roxette|It Must Have Been Love||Pretty Woman
+1992|Whitney Houston|I Have Nothing||Bodyguard
+1993|Bryan Adams|All for Love||Die drei Musketiere
+1994|Bruce Springsteen|Streets of Philadelphia||Philadelphia
+1994|Elton John|Circle of Life||Der König der Löwen
+1994|Seal|Kiss from a Rose||Batman Forever
+1995|Randy Newman|You've Got a Friend in Me|x|Toy Story
+1995|Tina Turner|GoldenEye||James Bond 007 – GoldenEye
+1995|U2|Hold Me, Thrill Me, Kiss Me, Kill Me|r|Batman Forever
+1996|The Cardigans|Lovefool||Romeo + Julia
+1998|Massive Attack|Teardrop|x|Dr. House
+1998|Pras|Ghetto Supastar (That Is What You Are)||Bulworth
+1999|Phil Collins|You'll Be in My Heart||Tarzan
+1999|Ronan Keating|When You Say Nothing at All||Notting Hill
+1999|Smash Mouth|All Star|p|Shrek
+1999|Will Smith|Wild Wild West||Wild Wild West
+2000|Destiny's Child|Independent Women||3 Engel für Charlie
+2000|LeAnn Rimes|Can't Fight the Moonlight|p|Coyote Ugly
+2001|Christina Aguilera|Lady Marmalade|p|Moulin Rouge
+2001|Enya|May It Be||Der Herr der Ringe
+2002|Chad Kroeger|Hero|r|Spider-Man
+2002|Madonna|Die Another Day||James Bond 007 – Stirb an einem anderen Tag
+2004|Counting Crows|Accidentally in Love||Shrek 2
+2004|Stefan Raab|Space Taxi|pd|(T)Raumschiff Surprise
+2006|Chris Cornell|You Know My Name|r|James Bond 007 – Casino Royale
+2007|M.I.A.|Paper Planes||Slumdog Millionär
+2009|The Pussycat Dolls|Jai Ho! (You Are My Destiny)||Slumdog Millionär
+2010|Kavinsky|Nightcall|x|Drive
+2011|Christina Perri|A Thousand Years||Twilight
+2011|Lady Gaga|Bloody Mary||Wednesday
+2013|Idina Menzel|Let It Go||Die Eiskönigin
+2013|Lana Del Rey|Young and Beautiful||Der große Gatsby
+2014|James Newton Howard|The Hanging Tree|x|Die Tribute von Panem
+2015|Ellie Goulding|Love Me Like You Do||Fifty Shades of Grey
+2015|Sam Smith|Writing's on the Wall||James Bond 007 – Spectre
+2016|Auliʻi Cravalho|How Far I'll Go|x|Vaiana
+2016|Ryan Gosling|City of Stars|x|La La Land
+2016|ZAYN|I Don't Wanna Live Forever||Fifty Shades of Grey 2
+2017|Keala Settle|This Is Me||Greatest Showman
+2018|Kendrick Lamar|All the Stars||Black Panther
+2020|Billie Eilish|No Time to Die||James Bond 007 – Keine Zeit zu sterben
+2021|Carolina Gaitán|We Don't Talk About Bruno|x|Encanto
+2022|Lady Gaga|Hold My Hand||Top Gun: Maverick
+2022|Rihanna|Lift Me Up||Black Panther
+2023|Ryan Gosling|I'm Just Ken||Barbie
+2024|Cynthia Erivo|Defying Gravity|x|Wicked
+2025|Saja Boys|Soda Pop|x|KPop Demon Hunters</script>
 <script>
 {
-const SONGS=document.getElementById('songs').textContent.trim().split('\n').map((l,i)=>{const [y,a,t]=l.split('|');return{i,y:+y,a,t}});
+const SONGS=document.getElementById('songs').textContent.trim().split('\n').map((l,i)=>{const [y,a,t,g,f]=l.split('|');return{i,y:+y,a,t,g,f}});
 const DEC=[1970,1980,1990,2000,2010,2020],$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const TC=[['Blau','#2563d6','#fff'],['Rot','#d63a31','#fff'],['Gelb','#dc9400','#fff','#8f4a00'],['Grün','#1b8350','#fff'],['Violett','#7a4fc4','#fff'],['Türkis','#0b8085','#fff']];
 const O={mode:'line',skin:'receiver',goal:10,dec:DEC,src:'preview',start:'begin',len:30,snd:true,cid:'',dev:'',...load('rj-opt',{})};
-O.teams=(O.teams||(O.names||['','']).map((n,c)=>({n,c}))).slice(0,4).map((t,i)=>({c:t.c??i,n:/^(Team \d)?$/.test(t.n)?'Team '+TC[t.c??i][0]:t.n}));if(O.teams.length<2)O.teams.push({n:'Team Rot',c:1});delete O.names;delete O.tint;delete O.skinS;
-const KEY='rj-game-'+SONGS.length;let heard=load('rj-heard',[]);let G=load(KEY,null),view=G?'resume':'setup',ready=null,seq=0,note='',playing=false,timer=0,wake=null;
+O.th=(Array.isArray(O.th)?O.th:[]).filter(k=>'rdpf'.includes(k));O.teams=(O.teams||(O.names||['','']).map((n,c)=>({n,c}))).slice(0,4).map((t,i)=>({c:t.c??i,n:/^(Team \d)?$/.test(t.n)?'Team '+TC[t.c??i][0]:t.n}));if(O.teams.length<2)O.teams.push({n:'Team Rot',c:1});delete O.names;delete O.tint;delete O.skinS;
+const KEY='rj-game-756';let heard=load('rj-heard',[]);let G=load(KEY,null),view=G?'resume':'setup',ready=null,seq=0,note='',playing=false,timer=0,wake=null;
 if(G)G.players.forEach((p,i)=>p.c??=i);
 const keep=()=>{save('rj-opt',O);save(KEY,G)};
-const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss').replace(/ø/g,'o').replace(/\$/g,'s').replace(/p!nk/g,'pink').replace(/\(.*?\)/g,'').replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss').replace(/ø/g,'o').replace(/\$/g,'s').replace(/p!nk/g,'pink').replace(/\(.*?\)/g,'').replace(/&|\bund\b/g,'and').replace(/[^a-z0-9]/g,'');
 const BAD=/karaoke|tribute|\bcovers?\b|made famous|instrumental|\blive\b|re-?recorded|sped up|slowed|8d/i;
 
 /* Treffer nur, wenn Interpret UND Titel passen, sonst nächster Song */
@@ -1140,10 +1334,16 @@ function initSdk(){if(sdk||!tok||O.src!=='spotify')return;sdk='wait';
   const s=document.createElement('script');s.src='https://sdk.scdn.co/spotify-player.js';document.head.append(s)}
 
 /* --- Song vorbereiten und abspielen --- */
-const pool=()=>SONGS.filter(s=>O.dec.includes(Math.floor(s.y/10)*10)&&!G.used.includes(s.i));
-function draw(){let p=pool();if(!p.length){G.used=G.players.flatMap(x=>x.cards);heard=[];p=pool();if(!p.length)p=SONGS}
-  const ds=[...new Set(p.map(s=>Math.floor(s.y/10)))],d=ds[Math.floor(Math.random()*ds.length)];p=p.filter(s=>Math.floor(s.y/10)===d);
-  const s=p[Math.floor(Math.random()*p.length)];G.used.push(s.i);heard=[...heard.filter(k=>k!==s.i),s.i];save('rj-heard',heard);return s}
+const passt=(s,th)=>O.dec.includes(Math.floor(s.y/10)*10)&&(th?.length?th.some(k=>k==='f'?s.f:s.g.includes(k)):!s.g.includes('x'));
+/* Jede Partie merkt sich ihre Songs in G.da. Was da drinsteht, kommt in dieser Partie nie wieder, egal bei welchem Team.
+   Reihenfolge: noch nie gehört, dann lange nicht gehört, dann gleiche Jahrzehnte ohne Thema, zuletzt irgendetwas Neues. */
+function draw(){G.da??=[...new Set([...G.players.flatMap(x=>x.cards),...(G.song!=null?[G.song]:[])])];
+  const da=new Set(G.da),alt=new Map(heard.map((k,n)=>[k,n])),frei=SONGS.filter(s=>!da.has(s.i)),wahl=frei.filter(s=>passt(s,G.th));let p=wahl.filter(s=>!alt.has(s.i));
+  if(!p.length)p=wahl.sort((a,b)=>alt.get(a.i)-alt.get(b.i)).slice(0,Math.ceil(wahl.length/2));
+  if(!p.length)p=frei.filter(s=>passt(s,[]));if(!p.length)p=frei.length?frei:SONGS;
+  /* Jahrzehnte gleich oft, dünn besetzte entsprechend seltener */
+  const D={};for(const s of p)(D[Math.floor(s.y/10)]??=[]).push(s);const L=Object.values(D),W=L.map(a=>Math.min(1,a.length/8));let z=Math.random()*W.reduce((a,b)=>a+b),k=0;while(k<L.length-1&&(z-=W[k])>0)k++;
+  const s=L[k][Math.floor(Math.random()*L[k].length)];G.da.push(s.i);heard=[...heard.filter(k=>k!==s.i),s.i];save('rj-heard',heard);return s}
 const find=s=>O.src==='spotify'?findSpotify(s):findPreview(s);
 let ahead=null;
 const peek=()=>{const s=draw();ahead={i:s.i,src:O.src,p:find(s).catch(()=>undefined)}};
@@ -1180,12 +1380,12 @@ function neutral(){try{navigator.mediaSession.metadata=new MediaMetadata({title:
 /* --- Teams und Regeln --- */
 const me=()=>G.players[G.cur],sorted=p=>p.cards.map(i=>SONGS[i]).sort((a,b)=>a.y-b.y||a.i-b.i),line=()=>G?.mode==='line',col=p=>TC[p.c]||TC[0];
 const fits=(L,g,y)=>(g===0||L[g-1].y<=y)&&(g===L.length||y<=L[g].y);
-const blank={song:null,gap:null,phase:'guess',ok:null,bonus:false,bets:[],won:null,buzz:null};
-function newGame(){ahead=null;G={mode:O.mode,goal:O.goal,used:heard.filter(k=>k<SONGS.length),players:[],cur:0,round:1,...blank,bets:[]};
+const blank={song:null,gap:null,phase:'guess',ok:null,bonus:false,bets:[],back:[],won:null,buzz:null};
+function newGame(){ahead=null;G={th:[...O.th],mode:O.mode,goal:O.goal,da:[],players:[],cur:0,round:1,...blank,bets:[],back:[]};
   if(O.mode==='line')G.players=O.teams.map(t=>({name:t.n.trim()||'Team '+TC[t.c][0],c:t.c,chips:2,cards:[draw().i]}));gone=false;view='game';keep()}
 /* Buzzer: Wer zuerst drückt, setzt zuerst. Danach dürfen die übrigen Teams noch einmal. */
 const canBuzz=i=>line()&&G.phase==='bet'&&G.buzz==null&&i!==G.cur&&G.players[i]?.chips>0&&!G.bets.some(b=>b.p===i)&&own().length>G.bets.length;
-let lockT=0,veil=false,hz=0;
+let lockT=0,veil=false,hz=0;const zur=new Set();
 /* Solange gebuzzert werden darf, schlägt ein leiser Puls im Takt der Tasten */
 function arm(){lockT=performance.now();clearInterval(hz);let n=0;if(G.players.some((_,i)=>canBuzz(i)))hz=setInterval(()=>{if(G?.phase!=='bet'||G.buzz!=null||++n>5)return clearInterval(hz);snd('herz',{g:1.1-n*.15})},1050)}
 function lock(){if(G.gap==null||G.phase!=='guess'||turning)return;snd('fest');G.phase='bet';G.bets=[];G.buzz=null;if(!G.players.some((_,i)=>canBuzz(i)))return reveal();arm();keep();render()}
@@ -1200,16 +1400,20 @@ function pickup(p){const b=G.bets.find(b=>b.p===p);if(G.phase!=='bet'||G.buzz!=n
 const chipEl=p=>document.querySelector(`#axis [data-chip="${p}"],#sv [data-chip="${p}"]`);
 function reveal(){const s=SONGS[G.song];if(G.phase==='shown'||!s||G.buzz!=null||turning)return;
   if(line()){const L=sorted(me()),g=G.gap;if(g==null)return;G.ok=fits(L,g,s.y);G.won=null;
-    if(G.ok)me().cards.push(s.i);else{const w=G.bets.find(b=>fits(L,b.gap,s.y));if(w){G.won=w.p;G.players[w.p].cards.push(s.i)}}}
+    /* Liegt eine Karte mit demselben Jahr da, passt der Song davor und dahinter. Die Karte bekommt dann, wer am Zug ist, sonst wer zuerst gesetzt hat. Jeder andere richtige Chip geht zurück. */
+    const gut=G.bets.filter(b=>fits(L,b.gap,s.y)).map(b=>b.p);if(G.ok)me().cards.push(s.i);else if(gut.length){G.won=gut.shift();G.players[G.won].cards.push(s.i)}
+    G.back=gut;zur.clear();for(const p of gut){G.players[p].chips++;if(!calm.matches)zur.add(p)}}
   clearInterval(hz);encStop();if(ready?.url)urls.set(s.i,ready);G.phase='shown';G.bonus=false;gone=false;veil=!calm.matches;peek();keep();render();show()}
 /* Erst Spannung, dann Licht, dann bekommt das richtige Team die Karte */
 async function show(){const r=G.round+':'+G.cur;if(veil){await suspense();if(!G||r!==G.round+':'+G.cur||!veil)return;veil=false;snd('da');duck(3200);render();glow()}else snd('da');
   await wait(700);if(!same(r))return;const right=G.ok,win=G.ok?G.cur:G.won;
-  if(right){nc.classList.add('good');burst(sk()?$('sn'):line()?nc:$('device'),14,line()?col(me())[1]:null);snd('richtig');hop(bzEl(G.cur));return}if(!line())return;snd('falsch',{g:.85});
+  if(right){nc.classList.add('good');burst(sk()?$('sn'):line()?nc:$('device'),14,line()?col(me())[1]:null);snd('richtig');hop(bzEl(G.cur));return zurueck(r)}if(!line())return;snd('falsch',{g:.85});
   if(!sk()&&!calm.matches)nc.animate([{translate:'0'},{translate:'-7px'},{translate:'7px'},{translate:'-4px'},{translate:'0'}],{duration:380});await wait(1100);if(!same(r))return;
   const d=win!=null?bzEl(win)?.getBoundingClientRect():null;
   if(d)snd('flug');if(!calm.matches&&!sk()){const a=nc.getBoundingClientRect();await nc.animate([{translate:'0',scale:1,opacity:1},d?{translate:`${d.left+d.width*.8-a.left-a.width/2}px ${d.top+d.height/2-a.top-a.height/2}px`,scale:.18,opacity:1}:{translate:'0 70px',scale:.9,opacity:0}],{duration:d?640:380,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished.catch(()=>{})}
-  if(!same(r))return;gone=true;nc.getAnimations().forEach(x=>x.cancel());render();if(win!=null){snd('klau');hop(bzEl(win));burst(bzEl(win),18,col(G.players[win])[1])}}
+  if(!same(r))return;gone=true;nc.getAnimations().forEach(x=>x.cancel());render();if(win!=null){snd('klau');hop(bzEl(win));burst(bzEl(win),18,col(G.players[win])[1]);zurueck(r)}}
+/* Chips, die nicht gewertet werden, fliegen vom Tisch zu ihrem Team */
+async function zurueck(r){if(!zur.size)return;await wait(900);for(const p of [...zur]){if(!same(r))return;const e=chipEl(p),v=e?.getBoundingClientRect();if(e)e.style.visibility='hidden';snd('chip');wurf(v,p,()=>zur.delete(p));await wait(180)}}
 /* Nadel, Platte oder Skala suchen das Jahr, der Raum wird dunkel */
 async function suspense(){const b=document.body,s=SONGS[G.song],T=1950;b.toggleAttribute('data-sus',true);snd('spannung');duck(2200);const o={duration:T,easing:'linear',fill:'forwards'},E='cubic-bezier(.45,0,.55,1)';let a;
   if(rx()){const n=$('need'),p=x=>Math.max(1,Math.min(99,x))+'%',z=pos(s.y),f=n.style.left||'50%';a=n.animate([{left:f,easing:E},{left:p(z>50?4:96),offset:.2,easing:E},{left:p(z>50?97:3),offset:.45,easing:E},{left:p(z-22),offset:.67,easing:E},{left:p(z+11),offset:.85,easing:E},{left:z+'%'}],o);await a.finished.catch(()=>{});n.style.transition='none';n.style.left=z+'%';n.offsetWidth;a.cancel();setTimeout(()=>n.style.transition='',60)}
@@ -1234,7 +1438,7 @@ function next(){if(turning||G.phase!=='shown'||veil)return;stop();encStop();
   if(line()&&G.cur===G.players.length-1&&G.players.some(p=>p.cards.length>=G.goal)){const m=Math.max(...G.players.map(p=>p.cards.length));
     if(G.players.filter(p=>p.cards.length===m).length===1){G.phase='won';G.cur=G.players.findIndex(p=>p.cards.length===m);keep();return curtain(()=>{render();burst($('bandrow'),40);snd('sieg')},'gewinnt')}}
   if(line()){G.cur=(G.cur+1)%G.players.length;if(!G.cur)G.round++}else G.round++;
-  Object.assign(G,blank,{bets:[]});gone=false;keep();if(line()&&G.players.length>1)curtain(prepare);else prepare()}
+  zur.clear();Object.assign(G,blank,{bets:[],back:[]});gone=false;keep();if(line()&&G.players.length>1)curtain(prepare);else prepare()}
 /* Die Teamfarbe zieht einmal über den ganzen Bildschirm */
 async function curtain(fn,word='am Zug',k='wechsel'){const t=$('turn'),p=me();turning=true;snd(k,{g:.9});
   if(calm.matches||!p){tone();fn();turning=false;return}
@@ -1315,23 +1519,24 @@ function ring(p){for(const c of document.querySelectorAll('.ring circle')){c.sty
 
 /* --- Gerät: Receiver --- */
 const phone=matchMedia('(max-width:699px) and (min-height:481px)'),skin=()=>O.skin==='vinyl'?'vinyl':'receiver',rx=()=>skin()==='receiver',sk=()=>skin()==='scale',Y0=1970,Y1=2025,pos=y=>(y-Y0)/(Y1-Y0)*100,mid=()=>{const k=G?.gap;if(k==null||view!=='game'||!line()||G.phase==='won')return 1998;const L=own(),a=k?L[k-1].y:Math.max(Y0,L[0].y-10),b=L[k]?L[k].y:Math.min(Y1,L[k-1].y+10);return Math.round((a+b)/2)},gapOf=y=>sorted(me()).filter(c=>c.y<=y).length;let sweep=null;
-$('scale').innerHTML='<em class="band" id="bandx" hidden></em>'+Array.from({length:Y1-Y0+1},(_,i)=>`<i class="${i%10?'':'d'}" style="left:${pos(Y0+i)}%"></i>`).join('')+DEC.map(d=>`<b style="left:${pos(d)}%">${d}</b>`).join('')+'<span id="own" style="position:static"></span><em class="me" id="mex" hidden><svg class="mark" viewBox="16 11 35 43" aria-hidden="true"><path class="o" d="M18.6 32.6C15.6 20.8 22.2 12.6 32 12.6 41.9 12.6 48.6 19.3 48.6 28.100c0 7.2-4 10.2-6.7 14.700C39.4 46.8 38.6 52.4 31.7 52.400c-4.9 0-8.1-3.1-8.3-7.8-.1-1.5-.3-2.6-.8-3.7-.6-1.4.7-2.5.2-3.9-.6-1.7-3.5-1.9-4.2-4.400z"/><path class="h" d="M21.3 27.600C21.2 20.4 25.8 16.3 32 16.300c7 0 12.4 4.9 12.4 11.9 0 5.3-2.9 7.9-4.9 11"/><path class="q" d="M26.7 28.600a5.9 5.9 0 1 1 9.1 5.100c-2.3 1.5-3.3 2.6-3.4 4.8"/><circle cx="32.4" cy="44.2" r="2.7"/></svg></em><em class="need" id="need"></em>';
+$('scale').innerHTML='<em class="band" id="bandx" hidden></em>'+Array.from({length:Y1-Y0+1},(_,i)=>`<i class="${i%10?'':'d'}" style="left:${pos(Y0+i)}%"></i>`).join('')+DEC.map(d=>`<b style="left:${pos(d)}%">${d}</b>`).join('')+'<span id="own" style="position:static"></span><em class="me" id="mex" hidden><svg class="mark" viewBox="6 2 52 60" aria-hidden="true"><path d="M12.5 30.5C9.5 15.5 19.5 6.5 31.5 6.5 44 6.5 52 15 52 26c0 9.5-5.3 13.5-8.9 19.500C39.9 50.8 39 57.8 30.3 57.800c-6.3 0-10.5-4.1-10.7-10.1-.1-3-.9-5.2-2.6-7.6"/><path d="M23.5 25.600a8.3 8.3 0 1 1 12.8 7c-2.9 1.9-4.5 3.6-4.7 6.7"/><circle cx="31.3" cy="47.3" r="3.8"/></svg></em><em class="need" id="need"></em>';
 async function scan(){const my=pulls;sweep?.cancel();sweep=null;device();table();const el=$(sk()?'sn':'need'),fin=()=>{landed=true;if(sk()&&line()&&G.phase==='guess'&&G.gap==null){G.gap=Math.ceil(own().length/2);keep()}device();table();dock();band()};
   if(!calm.matches){sweep=el.animate(sk()?[{top:'3%'},{top:'97%'}]:[{left:'1%'},{left:'99%'}],{duration:620,direction:'alternate',iterations:Infinity,easing:'ease-in-out'});snd('funk');await wait(1150);if(my!==pulls)return}sweep?.cancel();sweep=null;fin()}
 const span=L=>{const k=G.gap;return k==null||!L.length?'':k===0?`Vor ${L[0].y}`:k===L.length?`Nach ${L[k-1].y}`:L[k-1].y===L[k].y?`Neben ${L[k].y}`:`Zwischen ${L[k-1].y} und ${L[k].y}`};
 let lastPlay='';
+const film=s=>s.f&&G.th?.includes('f')?`<em class="film">${TH[3][2]}<span>${esc(s.f)}</span></em>`:'';
 function device(){const g=view==='game'&&G.phase!=='won',shown=g&&G.phase==='shown'&&!veil,s=g&&G.song!=null?SONGS[G.song]:null,ok=!!ready&&landed,L=g&&line()?own():[],D=$('device');
   D.hidden=view==='game'&&(!g||sk());$('rx').hidden=skin()==='vinyl';$('tt').hidden=skin()!=='vinyl';$('splay').hidden=!g||!sk();D.className=(g?'':'idle ')+(shown?'shown ':'')+(playing?'spin ':'')+(g&&G.phase!=='guess'?'locked':'');
   const state=playing?'stop':ok?'play':'wait';for(const b of document.querySelectorAll('.play')){b.disabled=!ok;b.setAttribute('aria-label',playing?'Stoppen':ok?'Song abspielen':'Song wird geholt');if(b.dataset.s!==state){b.dataset.s=state;b.classList.toggle('can',state==='play'&&g&&G.phase==='guess'&&lastPlay!==G.song);b.innerHTML=`<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke-dasharray="189" stroke-dashoffset="189" opacity="0"/></svg><svg class="p" viewBox="0 0 24 24" aria-hidden="true">${ICON[state]}</svg>`}}
   if(playing){lastPlay=G.song;sample()}else ring(0);$('glass').classList.toggle('stay',shown);
   const link=shown&&ready?.link?`<a href="${esc(ready.link)}" target="_blank" rel="noopener" aria-label="${ready.uri?'Auf Spotify öffnen':'Auf Deezer öffnen'}">${ico('<path d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/>')}</a>`:'';
-  const cv=$('cover');cv.hidden=!(g&&(shown||breit()&&landed));if(!cv.firstChild)cv.innerHTML='<div class="fl"><i class="ca"></i><div class="cb"></div></div>';{const cb=cv.querySelector('.cb'),k=shown?''+s.i:'';cv.querySelector('.ca').style.background=lastArt||ARTS[1][1];if(cb.dataset.s!==k){cb.dataset.s=k;cb.innerHTML=shown?`<b>${s.y}</b><strong>${esc(s.t)}</strong><span>${esc(s.a)}</span>${link}`:''}cv.classList.toggle('open',shown)}
+  const cv=$('cover');cv.hidden=!(g&&(shown||breit()&&landed));if(!cv.firstChild)cv.innerHTML='<div class="fl"><i class="ca"></i><div class="cb"></div></div>';{const cb=cv.querySelector('.cb'),k=shown?''+s.i:'';cv.querySelector('.ca').style.background=lastArt||ARTS[1][1];if(cb.dataset.s!==k){cb.dataset.s=k;cb.innerHTML=shown?`<b>${s.y}</b><strong>${esc(s.t)}</strong><span>${esc(s.a)}</span>${film(s)}${link}`:''}cv.classList.toggle('open',shown)}
   if(skin()==='vinyl'){sweep?.cancel();sweep=null;return}if(g&&sk())return;
   if(ok||shown||!g||note){sweep?.cancel();sweep=null}
   $('own').innerHTML=L.map((c,i)=>`<em class="own ${G.gap!=null&&(i===G.gap||i===G.gap-1)?'nb':''}" style="left:${pos(c.y)}%"></em>`).join('');
   if(!veil)$('need').style.left=pos(shown?s.y:g?mid():idleY)+'%';$('need').classList.toggle('aus',g&&landed&&!shown&&!veil);
   const k=L.length?G.gap:null,a=k?L[k-1].y:Y0,b=k!=null&&L[k]?L[k].y:Y1,B=$('bandx'),M=$('mex');B.hidden=M.hidden=k==null;M.hidden||=shown;B.style.left=pos(a)+'%';B.style.width=pos(b)-pos(a)+'%';M.style.left=(pos(a)+pos(b))/2+'%';B.classList.toggle('alt2',shown);
-  const [t,u,sm]=!g?['Welches Jahr?','',1]:shown?[s.y,`<b>${esc(s.t)}</b><u>${esc(s.a)}</u>`]:veil?['Und es war …','',1]:!ok&&!note?['Sendersuche','',1]:k!=null?[span(L),'',1]:['Welches Jahr?','',1];
+  const [t,u,sm]=!g?['Welches Jahr?','',1]:shown?[s.y,`<b>${esc(s.t)}</b><u>${esc(s.a)}</u>${film(s)}`]:veil?['Und es war …','',1]:!ok&&!note?['Sendersuche','',1]:k!=null?[span(L),'',1]:['Welches Jahr?','',1];
   const h=`<strong class="${sm?'s':shown&&!calm.matches?'lit':''}">${t}</strong><span ${shown?'class="lit"':''}>${u}</span>${playing&&!shown&&!veil?`<div class="lv">${[.42,.61,.35,.55,.47,.66].map((d,i)=>`<i style="animation-duration:${d}s;animation-delay:-${i*.13}s"></i>`).join('')}</div>`:''}${link}`,R=$('read');if(R.dataset.h!==h){R.dataset.h=h;R.innerHTML=h}
   const n=$('knob');n.style.setProperty('--r',((g?mid():idleY)-1998)*5.6+'deg');n.setAttribute('aria-valuenow',G?.gap??0);n.setAttribute('aria-valuemin',0);n.setAttribute('aria-valuemax',L.length);n.setAttribute('aria-valuetext',k==null?'Noch keine Stelle gewählt':span(L))}
 const kannWahl=()=>view==='game'&&G.phase==='guess'&&landed&&line()&&!turning;
@@ -1379,7 +1584,7 @@ function table(){scaleView();const on=view==='game'&&!sk()&&line();$('table').hi
   xs=bp?Array.from({length:L.length+1},(_,i)=>i===G.gap?null:bx(i)):[];axis.classList.toggle('bet',bp);
   axis.querySelectorAll('.notch').forEach(e=>e.remove());if(G.phase==='bet'&&G.buzz!=null)xs.forEach((x,i)=>{if(x==null||G.bets.some(b=>b.gap===i))return;const b=document.createElement('button');b.className='notch';b.dataset.a='notch';b.dataset.v=i;b.style.left=x+'px';const w=Math.max(18,Math.min(innerWidth>=700?56:44,...[xs[i-1],xs[i+1]].filter(o=>o!=null).map(o=>Math.abs(o-x))));b.style.width=w+'px';b.style.marginLeft=-w/2+'px';b.setAttribute('aria-label',i===0?`Vor ${L[0].y}`:i===L.length?`Nach ${L[i-1].y}`:`Zwischen ${L[i-1].y} und ${L[i].y}`);axis.append(b)});
   for(const [p,e] of chipEls)if(!bp||!G.bets.some(b=>b.p===p)){e.remove();chipEls.delete(p)}
-  if(bp)for(const b of G.bets){let e=chipEls.get(b.p);if(!e){e=document.createElement('button');e.className='chip pop';e.dataset.chip=b.p;e.dataset.on=1;e.style.setProperty('--c',col(G.players[b.p])[1]);axis.append(e);chipEls.set(b.p,e)}e.style.left=xs[b.gap]+'px';e.disabled=G.phase==='shown'||G.buzz!=null;e.setAttribute('aria-label',`Chip von ${G.players[b.p].name} noch einmal versetzen`);e.classList.toggle('hitc',shown&&G.won===b.p);e.classList.toggle('lost',shown&&G.won!==b.p)}
+  if(bp)for(const b of G.bets){let e=chipEls.get(b.p);if(!e){e=document.createElement('button');e.className='chip pop';e.dataset.chip=b.p;e.dataset.on=1;e.style.setProperty('--c',col(G.players[b.p])[1]);axis.append(e);chipEls.set(b.p,e)}e.style.left=xs[b.gap]+'px';e.disabled=G.phase==='shown'||G.buzz!=null;e.setAttribute('aria-label',`Chip von ${G.players[b.p].name} noch einmal versetzen`);e.classList.toggle('hitc',shown&&G.won===b.p);e.classList.toggle('lost',shown&&G.won!==b.p&&!G.back?.includes(b.p));e.style.visibility=shown&&G.back?.includes(b.p)&&!zur.has(b.p)?'hidden':''}
   const hide=line()?0:1;axis.querySelectorAll(':scope>span,:scope>i').forEach(e=>e.style.visibility=hide?'hidden':'');mark()}
 const flach=matchMedia('(min-width:560px) and (max-height:480px)');
 /* Karte ziehen */
@@ -1422,7 +1627,7 @@ function scaleView(){const v=$('sv'),on=view==='game'&&sk();v.hidden=!on;if(!on)
   /* Ziel für die Suchfahrt beim Aufdecken */
   if(G.phase==='shown'&&veil){const t=trueGap();skT.y=t===slot?y0:skB[t]}
   const ph=G.phase==='bet'||G.phase==='shown';for(const [p,e] of svChips)if(!ph||!G.bets.some(b=>b.p===p)){e.remove();svChips.delete(p)}
-  if(ph)for(const b of G.bets){let e=svChips.get(b.p);if(!e){e=document.createElement('button');e.className='chip pop';e.dataset.chip=b.p;e.dataset.on=1;e.style.setProperty('--c',col(G.players[b.p])[1]);v.append(e);svChips.set(b.p,e)}e.style.top=skB[b.gap]+'px';e.disabled=G.phase==='shown'||G.buzz!=null;e.setAttribute('aria-label',`Chip von ${G.players[b.p].name} noch einmal versetzen`);e.classList.toggle('hitc',shown&&G.won===b.p);e.classList.toggle('lost',shown&&G.won!==b.p)}
+  if(ph)for(const b of G.bets){let e=svChips.get(b.p);if(!e){e=document.createElement('button');e.className='chip pop';e.dataset.chip=b.p;e.dataset.on=1;e.style.setProperty('--c',col(G.players[b.p])[1]);v.append(e);svChips.set(b.p,e)}e.style.top=skB[b.gap]+'px';e.disabled=G.phase==='shown'||G.buzz!=null;e.setAttribute('aria-label',`Chip von ${G.players[b.p].name} noch einmal versetzen`);e.classList.toggle('hitc',shown&&G.won===b.p);e.classList.toggle('lost',shown&&G.won!==b.p&&!G.back?.includes(b.p));e.style.visibility=shown&&G.back?.includes(b.p)&&!zur.has(b.p)?'hidden':''}
   let mk=v.querySelector('.mk');const need=line()&&shown&&slot!==G.gap;if(need&&!mk){mk=document.createElement('i');mk.className='mk';v.append(mk)}if(!need)mk?.remove();else mk.style.top=skB[G.gap]+'px';
   if(G.phase!=='bet'||G.buzz==null)v.querySelector('.ghost')?.remove()}
 const svAt=y=>{const r=$('sv').getBoundingClientRect(),z=y-r.top;if(G.phase==='guess'){let k=0;own().forEach(c=>{const e=svEls.get(c.i);if(z>parseFloat(e.style.top)+parseFloat(e.style.height)/2)k++});return k}
@@ -1440,7 +1645,7 @@ function tone(){const wn=view==='game'&&G.phase==='won'&&line(),f=$('flood');doc
   if(wn){siegC=true;floodC=col(me());f.style.setProperty('--fc',floodC[1]);f.style.setProperty('--fd',floodC[3]||'#000');f.style.visibility='visible'}else if(siegC){siegC=false;floodC=null;f.style.visibility='hidden'}const b=document.body,g=view==='game',p=g&&line()?me():null,c=floodC||(p?col(p):['','#178a4a','#fff']);for(const [k,i] of [['--tc',1],['--tt',2]])c?b.style.setProperty(k,c[i]):b.style.removeProperty(k);b.style.setProperty('--fc',floodC?.[1]||'#000');b.style.setProperty('--fd',floodC?.[3]||'#000');b.style.setProperty('--td',c?.[3]||'#000');b.style.setProperty('--ft',floodC?.[2]||'#fff');b.toggleAttribute('data-flood',!!floodC);b.toggleAttribute('data-play',!!p);b.dataset.view=view;b.classList.toggle('start',!g);b.dataset.skin=skin();
   document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=floodC?floodC[1]:'#f3f3f5')}
 /* Oben sitzt für jedes Team eine echte Taste: Punktestand, Chips und Buzzer in einem */
-let bzKey='';const shownCards=i=>{const p=G.players[i],got=G.phase==='shown'&&(G.ok?i===G.cur:i===G.won);return p.cards.length-(got&&(veil||!G.ok&&!gone)?1:0)},shownChips=i=>G.players[i].chips-(flug&&i===G.cur?1:0);let flug=false;
+let bzKey='';const shownCards=i=>{const p=G.players[i],got=G.phase==='shown'&&(G.ok?i===G.cur:i===G.won);return p.cards.length-(got&&(veil||!G.ok&&!gone)?1:0)},shownChips=i=>G.players[i].chips-(flug&&i===G.cur?1:0)-(zur.has(i)?1:0);let flug=false;
 function score(){const s=$('score');if(view!=='game'||!line()){bzKey='';s.className='';s.innerHTML=`<h1>${view!=='game'?`${KUGEL}Ohrakel`:'Song '+G.round}</h1>`;return}
   const P=G.players,key=P.map(p=>p.name+p.c).join('|')+innerWidth;if(bzKey!==key){bzKey=key;s.className='bzs';s.style.setProperty('--n',P.length);s.innerHTML=P.map((p,i)=>`<button class="bz" data-bz="${i}" style="--c:${col(p)[1]};--t:${col(p)[2]}"><span class="cap"><span class="nm"><b>${esc(kurz(p.name))}</b><span class="mc"></span></span><span class="fan"></span></span></button>`).join('')}
   P.forEach((p,i)=>{const e=s.children[i],n=shownCards(i),k=shownChips(i),ct=e.querySelector('.fan'),arm=canBuzz(i),hit=G.phase==='bet'&&G.buzz===i;e.className='bz'+(hit?' hit':arm?' armed':i===G.cur&&G.phase!=='bet'?' on':'');if(ct.dataset.n!==''+n){const neu=ct.dataset.n!=null&&n>+ct.dataset.n;ct.dataset.n=n;const m=Math.min(10,n);ct.innerHTML=Array.from({length:m},(_,k)=>`<i style="--k:${m-1-k}">${k===m-1?`<b>${n}</b>`:''}</i>`).join('');ct.style.setProperty('--m',m-1);if(neu&&!calm.matches)ct.lastChild.classList.add('neu')}
@@ -1448,7 +1653,7 @@ function score(){const s=$('score');if(view!=='game'||!line()){bzKey='';s.classN
 let bandWas='';
 function band(){const b=$('bandrow');b.hidden=view!=='game';if(b.hidden)return;const p=me();if(G.phase==='won'){b.className='wide';b.dataset.h='';b.innerHTML=`<h2>Sieg für<br>${esc(kurz(p.name))}</h2>`;return}
   const shown=G.phase==='shown',z=G.phase==='bet'?G.buzz:null,wer=z!=null?esc(kurz(G.players[z].name)):'';let h='',small='',wide=true;
-  if(shown&&veil)h='';else if(shown){h=p?G.ok?'Richtig!':G.won!=null?`Karte für ${esc(kurz(G.players[G.won].name))}`:'Daneben':'So ist es'}
+  if(shown&&veil)h='';else if(shown){h=p?G.ok?G.back?.length===1?'Beide richtig!':'Richtig!':G.won!=null?`Karte für ${esc(kurz(G.players[G.won].name))}`:'Daneben':'So ist es'}
   else if(z!=null){h=`${wer} am Buzzer`;small=sk()?'Tippt an eure Stelle auf der Skala':'';wide=sk()}
   else if(G.phase==='bet'){const any=G.players.some((_,i)=>canBuzz(i));h=any?G.bets.length?'Noch jemand?':'Wer hält dagegen?':'Alle gesetzt'}
   else{h=p?`${esc(kurz(p.name))} am Zug`:'';wide=sk()}
@@ -1462,14 +1667,16 @@ function dock(){const d=$('dock');$('dockrow').hidden=view!=='game';if(view!=='g
   const k=h;if(d.dataset.h!==k){const f=document.activeElement?.dataset?.a;d.dataset.h=k;d.innerHTML=h;if(f)d.querySelector(`[data-a="${f}"]`)?.focus({preventScroll:true})}}
 function podium(){const e=$('podium'),on=false;e.hidden=!on;if(on&&!e.innerHTML){const r=[...G.players].sort((a,b)=>b.cards.length-a.cards.length),o=[r[2],r[0],r[1],r[3]].filter(Boolean),m=r[0].cards.length;e.innerHTML=o.map(p=>`<div class="pod" style="--c:${col(p)[1]};--t:${col(p)[2]};--p:${p.cards.length/m*100};--w:${r.indexOf(p)*.12}s">${p.cards.length}<span>${esc(kurz(p.name))}</span></div>`).join('')}if(!on)e.innerHTML=''}
 function msg(){const e=$('msg'),on=!!note&&!$('sheet').open;e.hidden=!on;if(on)e.innerHTML=`<span role="alert">${esc(note)}</span>${view==='game'&&!ready&&G.phase!=='won'?'<button class="alt" data-a="retry">Nochmal</button>':''}`}
-const KUGEL='<svg viewBox="7 3 50 58" class="kugel" aria-hidden="true"><defs><radialGradient id="bk" cx=".5" cy=".82" r=".85"><stop offset="0" stop-color="#ffb04d"/><stop offset=".45" stop-color="#8a3813"/><stop offset="1" stop-color="#1c0f0b"/></radialGradient><linearGradient id="ek" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ffdfa6"/></linearGradient><radialGradient id="dk" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9a7d"/><stop offset=".5" stop-color="#ff4b33"/><stop offset="1" stop-color="#c22312"/></radialGradient><linearGradient id="sk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3b98a"/><stop offset=".28" stop-color="#fff1da"/><stop offset=".55" stop-color="#e3b98a"/><stop offset="1" stop-color="#a8703c"/></linearGradient></defs><path d="M16.5 46.5h31l3.2 10.5c.4 1.6-.6 2.50-2.20 2.50h-33c-1.6 0-2.60-.9-2.20-2.50z" fill="url(#sk)"/><path d="M16.5 46.5h31l.45 1.70h-31.90z" fill="#fff" opacity=".45"/><circle cx="32" cy="28.5" r="23.5" fill="url(#bk)"/><circle cx="32" cy="28.5" r="23.0" fill="none" stroke="#ffcf96" stroke-width="1" opacity=".7"/><g transform="translate(32.6 29.5) scale(0.89) translate(-32.6 -32.5)"><path d="M18.6 32.6C15.6 20.8 22.2 12.6 32 12.6 41.9 12.6 48.6 19.3 48.6 28.10c0 7.2-4 10.2-6.7 14.70C39.4 46.8 38.6 52.4 31.7 52.40c-4.9 0-8.1-3.1-8.3-7.8-.1-1.5-.3-2.6-.8-3.7-.6-1.4.7-2.5.2-3.9-.6-1.7-3.5-1.9-4.2-4.40z" fill="url(#ek)"/><path d="M21.3 27.60C21.2 20.4 25.8 16.3 32 16.30c7 0 12.4 4.9 12.4 11.9 0 5.3-2.9 7.9-4.9 11" fill="none" stroke="#d9a462" stroke-width="1.8" stroke-linecap="round"/><path d="M26.7 28.60a5.9 5.9 0 1 1 9.1 5.10c-2.3 1.5-3.3 2.6-3.4 4.8" fill="none" stroke="#2a1109" stroke-width="4" stroke-linecap="round"/><circle cx="32.4" cy="44.2" r="2.6" fill="url(#dk)"/></g><path d="M11.79 22.86A20.91 20.91 0 0 1 23.54 9.46" fill="none" stroke="#fff" stroke-width="1.41" stroke-linecap="round" opacity=".85"/></svg>',
+const KUGEL='<svg viewBox="0 0 64 64" class="kugel" aria-hidden="true"><defs><linearGradient id="bgk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2a22"/><stop offset="1" stop-color="#100e0c"/></linearGradient><radialGradient id="glk" cx=".5" cy=".72" r=".6"><stop offset="0" stop-color="#e08a35" stop-opacity="0.42"/><stop offset="1" stop-color="#e08a35" stop-opacity="0"/></radialGradient><linearGradient id="ek" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="58"><stop offset="0" stop-color="#fff6e2"/><stop offset="1" stop-color="#ffd691"/></linearGradient><radialGradient id="dk" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8f70"/><stop offset=".55" stop-color="#ff4b33"/><stop offset="1" stop-color="#d92b17"/></radialGradient></defs><rect width="64" height="64" rx="14.5" fill="url(#bgk)"/><rect width="64" height="64" rx="14.5" fill="url(#glk)"/><g transform="translate(32 32) scale(0.88) translate(-31.6 -32.1)"><g fill="none" stroke="url(#ek)" stroke-linecap="round" stroke-width="5.5"><path d="M12.5 30.5C9.5 15.5 19.5 6.5 31.5 6.5 44 6.5 52 15 52 26c0 9.5-5.3 13.5-8.9 19.500C39.9 50.8 39 57.8 30.3 57.800c-6.3 0-10.5-4.1-10.7-10.1-.1-3-.9-5.2-2.6-7.6"/><path d="M23.5 25.600a8.3 8.3 0 1 1 12.8 7c-2.9 1.9-4.5 3.6-4.7 6.7"/></g><circle cx="31.3" cy="47.4" r="4.07" fill="url(#dk)"/></g></svg>',
+  TH=[['r','Rock','<path d="M13 3 5.500 13.500H11L10 21l8-11h-5.500z"/>'],['d','Deutsch','<path d="M20.500 11.500a7.500 7 0 0 1-10.800 6.300L4.500 19.500l1.400-4.300A7.500 7 0 1 1 20.500 11.500z"/><path d="M10.500 8.300v.1M15 8.300v.1M10.300 11v1.700a2.400 2.400 0 0 0 4.800 0V11"/>'],['p','Party','<path d="M4 20.2 8.6 8.4l7 7z"/><path d="M12.4 9.2c-.6-2.20.5-3.70 2-5.20M15 11.70c2.20.6 3.80-.4 5.30-1.90"/><path d="M18.3 5.70v.1M9.80 4.30v.1M19.70 14.70v.1"/>'],['f','Film','<rect x="3.500" y="9.500" width="17" height="10.500" rx="2"/><path d="M3.500 9.500 20 5.300M4 9.300l-.7-2.700a1.500 1.500 0 0 1 1.100-1.800L19.300 2.500"/>']].map(t=>[t[0],t[1],ico(t[2].replace(/(\.\d)00/g,'$1'))]),
   I={stift:ico('<path d="m5 19 .8-3.600L16 5.200a1.900 1.900 0 0 1 2.800 2.800L8.600 18.200z"/>'.replace(/00(?=\D)/g,'')),karten:ico('<rect x="3.5" y="7.5" width="10" height="13" rx="2"/><path d="M8.3 7.5 8.9 5a2 2 0 0 1 2.4-1.5l6.9 1.700a2 2 0 0 1 1.5 2.4L17.3 17a2 2 0 0 1-2.4 1.5l-1.4-.35"/>'),zettel:ico('<path d="M5 4.5h14v10l-5 5H5z"/><path d="M19 14.5h-5v5M8.5 9h7M8.5 12.5h4"/>'),plus:ico('<path d="M12 5v14M5 12h14"/>'),ok:ico('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),play:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>'},kurz=n=>n.replace(/^Team /,'');
 /* Vier feste Plätze, jeder ist an oder aus */
 const slots=()=>{if(!O.tm||O.tmv!==3){const def=n=>TC.some(t=>t[0]===n),a=O.tm?O.tm.filter(t=>t.on).map(t=>t.n):O.teams.map(t=>kurz(t.n));O.tm=TC.slice(0,4).map((t,i)=>({n:a[i]&&!def(a[i])?a[i]:'',on:i<(a.some(n=>!def(n))?Math.max(2,a.length):2)}));O.tmv=3;putTeams()}return O.tm},
   putTeams=()=>{O.teams=slots().map((t,c)=>({n:!t.n.trim()||t.n.trim()===TC[c][0]?'Team '+TC[c][0]:t.n.trim(),c,on:t.on})).filter(t=>t.on).map(({n,c})=>({n,c}));save('rj-opt',O)};
 function setup(){const e=$('setup');e.hidden=view==='game';if(e.hidden){e.innerHTML='';return}
-  if(view==='resume'){const P=line()?G.players:[];e.innerHTML=`<section><h3>${P.length?'Spielstand':'Song '+G.round}</h3>${P.length?`<div class="flds">${P.map(p=>`<div class="fld" style="--c:${col(p)[1]};--t:${col(p)[2]}"><i class="dot">${p.cards.length}</i><span>${esc(kurz(p.name))}</span></div>`).join('')}</div>`:''}</section><div class="btns"><button class="alt" data-a="neu">Neu</button><button class="go" data-a="resume">${I.play}Weiter</button></div>`;return}
+  if(view==='resume'){const P=line()?G.players:[];e.innerHTML=`<section><h3>${P.length?'Spielstand':'Song '+G.round}${(G.th||[]).length?' · '+TH.filter(t=>G.th.includes(t[0])).map(t=>t[1]).join(', '):''}</h3>${P.length?`<div class="flds">${P.map(p=>`<div class="fld" style="--c:${col(p)[1]};--t:${col(p)[2]}"><i class="dot">${p.cards.length}</i><span>${esc(kurz(p.name))}</span></div>`).join('')}</div>`:''}</section><div class="btns"><button class="alt" data-a="neu">Neu</button><button class="go" data-a="resume">${I.play}Weiter</button></div>`;return}
   const T=O.mode==='line',S=slots(),N=S.filter(t=>t.on).length;e.innerHTML=`<section><h3>Modus</h3>${seg('mode',[['line',I.karten+'Karten'],['table',I.zettel+'Zettel']],O.mode,'Modus')}</section>
+  <section><h3>Thema</h3><div class="thema">${TH.map(([k,n,s])=>`<label><input type="checkbox" name="th" value="${k}" ${O.th.includes(k)?'checked':''}>${s}${n}</label>`).join('')}</div></section>
   <section id="teambox" ${T?'':'inert'}><h3>Teams</h3><div class="flds">${S.map((t,i)=>t.on?`<label class="fld" style="--c:${TC[i][1]}"><i class="dot"></i><input id="n${i}" data-n="${i}" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Name von Team ${TC[i][0]}" placeholder="${TC[i][0]}" value="${esc(t.n)}">${N>2?`<button class="weg" data-a="del" data-v="${i}" aria-label="Team ${esc(t.n||TC[i][0])} entfernen">${ico('<path d="M7 7l10 10M17 7 7 17"/>')}</button>`:I.stift}</label>`:'').join('')}${N<4?`<button class="fld plus ${N===2?'breit':''}" data-a="add">${I.plus}Team</button>`:''}</div></section>
   <section id="goalbox" ${T?'':'inert'}><h3>Ziel</h3>${seg('goal',[10,7,5].map(n=>[n,I.karten+n]),O.goal,'Karten bis zum Sieg')}</section>
   <div class="btns">${G?`<button class="alt" data-a="back">Zurück</button>`:""}<button class="go" data-a="start">${I.play}Starten</button></div>`}
@@ -1478,34 +1685,39 @@ function sheet(){const S=O.src==='spotify',g=view==='game';$('sbody').innerHTML=
   <section><h3>Gerät</h3>${seg('skin',[['receiver',ico('<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M6 10h8M10 9v3"/><circle cx="17.5" cy="13.5" r="1.6"/>')+'Receiver'],['vinyl',ico('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>')+'Platte']],skin(),'Gerät')}</section>
   <div class="duo"><section><h3>Musik</h3>${seg('src',[['preview','Deezer'],['spotify','Spotify']],O.src,'Musikquelle')}</section>
   <section><h3>Dauer</h3>${seg('len',[[30,'30 s'],[20,'20 s'],...(S?[[0,'Ganz']]:[])],O.len,'Dauer')}</section></div>${S?`<section>${spot()}</section><section><h3>Beginn</h3>${seg('start',[['begin','Anfang'],['third','Mittendrin']],O.start,'Startstelle')}</section>`:''}
-  <section><h3>Jahrzehnte</h3><div class="dec">${DEC.map(d=>`<label><input type="checkbox" name="dec" value="${d}" ${O.dec.includes(d)?'checked':''} aria-label="${d}er">${I.ok}${String(d).slice(2)}er</label>`).join('')}</div></section>
+  <section><h3>Jahrzehnte</h3><div class="dec">${DEC.map(d=>`<label><input type="checkbox" name="dec" value="${d}" ${O.dec.includes(d)?'checked':''} aria-label="${d}er">${I.ok}${String(d).slice(2)}er</label>`).join('')}</div><p class="hint" id="knapp" role="alert" hidden></p></section>
   <label class="sw"><h3>Geräusche</h3><input type="checkbox" name="snd" aria-label="Geräusche" ${O.snd?'checked':''}><i></i></label>
-`;$('sfoot').hidden=!g;$('sfoot').innerHTML=g?'<div class="btns"><button class="alt" data-a="leave">Beenden</button><button class="go" data-a="close">Weiter</button></div>':''}
+`;knapp();$('sfoot').hidden=!g;$('sfoot').innerHTML=g?'<div class="btns"><button class="alt" data-a="leave">Beenden</button><button class="go" data-a="close">Weiter</button></div>':''}
+/* Zu wenige Songs für Thema und Jahrzehnte zusammen */
+const MIN=20,anzahl=()=>SONGS.filter(s=>passt(s,view==='game'?G.th:O.th)).length;
+function knapp(){const e=$('knapp'),n=anzahl();if(e){e.hidden=n>=MIN;e.textContent=`Nur ${n} ${n===1?'Song':'Songs'}. Nimm mehr Jahrzehnte dazu.`}return n<MIN}
 const spot=()=>note?`<p class="hint" role="alert">${esc(note)}</p>`+spot2():spot2();
 const spot2=()=>tok?`<label for="dev"><strong>Abspielen über</strong></label><select id="dev"><option value="">Dieser Browser</option>${devices.filter(d=>d.id&&d.id!==sdkDev).map(d=>`<option value="${esc(d.id)}" ${O.dev===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select><div class="btns"><button class="alt" style="flex:1" data-a="devs">Geräte suchen</button><button class="alt" style="flex:1" data-a="logout">Abmelden</button></div>`:
 `<strong>Spotify einmalig verbinden</strong><ol><li>Öffne <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a> und lege eine App mit „Web API“ und „Web Playback SDK“ an.</li><li>Trage diese Redirect URI ein:<code>${esc(HERE)}</code></li><li>Kopiere die Client ID hierher.</li></ol><input class="field" id="cid" aria-label="Client ID" placeholder="Client ID" autocomplete="off" value="${esc(O.cid)}"><button class="alt" data-a="login" ${/^[a-z0-9]{32}$/i.test(O.cid)&&location.protocol==='https:'?'':'disabled'}>Bei Spotify anmelden</button><p class="hint">Spotifys Entwicklerregeln erlauben keine Spiele. Der Zugang kann deshalb gesperrt werden.</p>`;
 function render(){tone();score();setup();device();band();podium();table();dock();msg();if($('sheet').open){const y=$('sbody').scrollTop;sheet();$('sbody').scrollTop=y}}
 let devices=[];
 /* Raus aus dem Spiel: Mit weiter bleibt der Spielstand liegen, erst ein neues Spiel ersetzt ihn */
-function weg(weiter){stop();encStop();clearInterval(hz);flug=false;prep++;pulls++;$('sheet').close();if(!weiter)G=null;veil=false;floodC=null;floodN++;$('flood').style.visibility='hidden';document.body.removeAttribute('data-sus');view=weiter?'resume':'setup';view0='setup';note='';ready=null;landed=true;rowKey='';held=null;keep();render();scrollTo(0,0)}
+function weg(weiter){stop();encStop();clearInterval(hz);flug=false;zur.clear();prep++;pulls++;$('sheet').close();if(!weiter)G=null;veil=false;floodC=null;floodN++;$('flood').style.visibility='hidden';document.body.removeAttribute('data-sus');view=weiter?'resume':'setup';view0='setup';note='';ready=null;landed=true;rowKey='';held=null;keep();render();scrollTo(0,0)}
 const act={play(){encStop();if(playing){snd('tipp',{g:.6});return stop()}snd(rx()?'tipp':'nadel');start()},lock,reveal(){if(G.phase==='bet'&&performance.now()-lockT<600)return;reveal()},next,cancel:()=>G.buzz!=null&&calmDown(),notch(v){if(G.buzz!=null)bet(G.buzz,+v)},
   bonus(){if(veil||flug)return;G.bonus=!G.bonus;me().chips+=G.bonus?1:-1;if(G.bonus)jubel();else snd('weg');keep();render()},retry:()=>prepare(),
   add(){const i=slots().findIndex(t=>!t.on);if(i<0)return;O.tm[i].on=true;putTeams();snd('rein');setup();$('n'+i).closest('.fld').animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'})},
   del(v){if(slots().filter(t=>t.on).length<3)return;O.tm[+v]={n:'',on:false};putTeams();snd('raus2');setup()},
-  start(){if(turning)return;tuneOff();if(O.src==='spotify'&&!tok){note='Melde dich zuerst bei Spotify an oder stell die Musik auf Deezer.';act.gear();return}note='';newGame();begin()},again(){newGame();begin()},
+  start(){if(turning)return;tuneOff();if(O.src==='spotify'&&!tok){note='Melde dich zuerst bei Spotify an oder stell die Musik auf Deezer.';act.gear();return}note='';if(anzahl()<MIN){act.gear();return}newGame();begin()},again(){newGame();begin()},
   resume(){view='game';initSdk();G.bets??=[];G.buzz??=null;veil=false;gone=G.phase==='shown'&&!G.ok;begin()},gear(){snd('tipp');tuneOff();sheet();$('sheet').showModal();msg()},close(){snd('tipp',{g:.7});$('sheet').close()},
   end(){weg()},leave(){snd('weg');weg(G.phase!=='won')},neu(){snd('tipp');view='setup';render()},back(){snd('tipp',{g:.7});view='resume';render()},login:()=>login(),logout(){tok=null;save('rj-tok',null);render()},
   async devs(){try{devices=(await sp('/me/player/devices')).devices||[];note=devices.length?'':'Kein Gerät gefunden. Öffne kurz die Spotify-App und suche noch einmal.'}catch{note='Die Geräte ließen sich nicht laden.'}render()}};
 /* Song gewusst: Der Chip fliegt im Bogen nach oben in den Stapel des Teams */
-function jubel(){snd('bonus');if(calm.matches)return;const i=G.cur,e=bzEl(i),von=document.querySelector('.bonus .chip')?.getBoundingClientRect(),z=e?.querySelector('.mc');if(!von||!z)return;flug=true;score();const l=z.lastElementChild?.getBoundingClientRect(),a=z.getBoundingClientRect(),zx=l?l.right+l.width*.2:a.left+a.height/2,zy=a.top+a.height/2,x=von.left+von.width/2,y=von.top+von.height/2,c=document.createElement('i'),r=G.round+':'+i;c.className='chip wurf';c.style.setProperty('--c',col(me())[1]);$('fx').append(c);const s=c.offsetWidth/2,m=a.height/(2*s),p=(q,h,k,w)=>({transform:`translate(${x+(zx-x)*q-s}px,${y+(zy-y)*h-s}px) scale(${k}) rotateX(${w}deg)`});
-  c.animate([{...p(0,0,.6,0),easing:'cubic-bezier(.2,.6,.4,1)'},{...p(.35,.72,1.7,540),offset:.5,easing:'cubic-bezier(.5,0,.8,.6)'},p(1,1,m,1080)],{duration:620}).finished.catch(()=>{}).then(()=>{c.remove();flug=false;if(!G||r!==G.round+':'+G.cur||view!=='game')return;score();const k=e.querySelector('.mc')?.lastElementChild;k?.animate([{scale:2.2},{scale:.85,offset:.5},{scale:1}],{duration:340});hop(e);burst(e,22,col(me())[1]);const t=document.createElement('b');t.className='plus1';t.textContent='+1';t.style.cssText=`left:${zx}px;top:${a.bottom+6}px`;$('fx').append(t);t.animate([{opacity:0,transform:'translate(-50%,-6px) scale(.5)'},{opacity:1,transform:'translate(-50%,8px) scale(1.15)',offset:.25},{opacity:1,transform:'translate(-50%,16px) scale(1)',offset:.7},{opacity:0,transform:'translate(-50%,34px) scale(1)'}],{duration:1150}).onfinish=()=>t.remove()})}
+function jubel(){snd('bonus');if(calm.matches)return;flug=true;wurf(document.querySelector('.bonus .chip')?.getBoundingClientRect(),G.cur,()=>flug=false)}
+function wurf(von,i,da){const e=bzEl(i),z=e?.querySelector('.mc');if(!von||!z){da();return score()}score();const l=z.lastElementChild?.getBoundingClientRect(),a=z.getBoundingClientRect(),zx=l?l.right+l.width*.2:a.left+a.height/2,zy=a.top+a.height/2,x=von.left+von.width/2,y=von.top+von.height/2,c=document.createElement('i'),r=G.round+':'+G.cur;c.className='chip wurf';c.style.setProperty('--c',col(G.players[i])[1]);$('fx').append(c);const s=c.offsetWidth/2,m=a.height/(2*s),p=(q,h,k,w)=>({transform:`translate(${x+(zx-x)*q-s}px,${y+(zy-y)*h-s}px) scale(${k}) rotateX(${w}deg)`});
+  c.animate([{...p(0,0,.6,0),easing:'cubic-bezier(.2,.6,.4,1)'},{...p(.35,.72,1.7,540),offset:.5,easing:'cubic-bezier(.5,0,.8,.6)'},p(1,1,m,1080)],{duration:620}).finished.catch(()=>{}).then(()=>{c.remove();da();if(!G||r!==G.round+':'+G.cur||view!=='game')return;score();const k=e.querySelector('.mc')?.lastElementChild;k?.animate([{scale:2.2},{scale:.85,offset:.5},{scale:1}],{duration:340});hop(e);burst(e,22,col(G.players[i])[1]);const t=document.createElement('b');t.className='plus1';t.textContent='+1';t.style.cssText=`left:${zx}px;top:${a.bottom+6}px`;$('fx').append(t);t.animate([{opacity:0,transform:'translate(-50%,-6px) scale(.5)'},{opacity:1,transform:'translate(-50%,8px) scale(1.15)',offset:.25},{opacity:1,transform:'translate(-50%,16px) scale(1)',offset:.7},{opacity:0,transform:'translate(-50%,34px) scale(1)'}],{duration:1150}).onfinish=()=>t.remove()})}
 /* Einschalten: Teamfarbe, dann geht das Gerät an und die Karten werden ausgeteilt */
 function begin(){const go=()=>{$('rx').classList.remove('on');$('rx').offsetWidth;$('rx').classList.add('on');nc.dataset.s='';if(G.phase==='bet'){arm();if(G.buzz!=null){held=G.buzz;flood(G.buzz)}}if(['guess','bet'].includes(G.phase))prepare();else render()};line()?curtain(go,G.phase==='won'?'gewinnt':'am Zug','an'):(snd('an'),go())}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act[b.dataset.a](b.dataset.v);else if(e.target===$('sheet'))$('sheet').close()});$('sheet').addEventListener('close',msg);
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.n!=null){slots()[+t.dataset.n].n=t.value;putTeams()}});document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.n!=null)e.target.blur()});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.n!=null)return;note='';const sg=t.closest('.seg');if(sg)sg.style.setProperty('--i',[...sg.querySelectorAll('input')].indexOf(t)),snd('tick');
   if(t.id==='cid'){O.cid=t.value.trim();save('rj-opt',O);return sheet()}if(t.id==='dev')O.dev=t.value;else if(t.name==='snd'){O.snd=t.checked;snd('chip')}
-  else if(t.name==='dec'){const d=+t.value;if(!t.checked&&O.dec.length===1){t.checked=true;return}O.dec=t.checked?[...O.dec,d]:O.dec.filter(x=>x!==d)}
+  else if(t.name==='th'){snd(t.checked?'fest':'tipp',{g:.7});O.th=t.checked?[...O.th,t.value]:O.th.filter(x=>x!==t.value)}
+  else if(t.name==='dec'){const d=+t.value;if(!t.checked&&O.dec.length===1){t.checked=true;return}snd('tick');O.dec=t.checked?[...O.dec,d]:O.dec.filter(x=>x!==d);knapp()}
   else if(t.name==='skin')O.skin=t.value;else if(t.name){O[t.name]=['goal','len'].includes(t.name)?+t.value:t.value;if(O.src==='preview'&&!O.len)O.len=30}save('rj-opt',O);
   if(t.name==='mode'){const T=O.mode==='line';$('teambox').inert=$('goalbox').inert=!T}
   if(t.name==='skin'){swap();$('sheet').querySelector(`[value="${skin()}"]`)?.focus({preventScroll:true})}
